@@ -1,0 +1,23 @@
+# Runtime data and secrets
+.env
+.env.*
+!.env.example
+data/
+media/
+backups/
+.logs/
+*.db
+*.db-wal
+*.db-shm
+
+# Dependencies and build outputs
+node_modules/
+dist/
+.astro/
+.turbo/
+coverage/
+
+# Local tooling
+.DS_Store
+.playwright-cli/
+.history/

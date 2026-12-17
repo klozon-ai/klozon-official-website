@@ -1,0 +1,143 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  getLocaleStaticPaths,
+  getMessages,
+  localizedPath,
+  resolveLocale,
+} from "../../lib/i18n";
+import { loadSiteData } from "../../lib/klozon";
+import { TEMPLATES, installCommand } from "../../lib/templates";
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const locale = resolveLocale(Astro.params.lang);
+const t = getMessages(locale);
+const data = await loadSiteData();
+const siteName = data.siteConfig.siteName;
+const isZh = locale === "zh";
+const copyLabel = isZh ? "复制" : "Copy";
+const viewLabel = isZh ? "查看详情" : "View details";
+
+const filters = [
+  { key: "all", label: isZh ? "全部" : "All" },
+  { key: "web", label: isZh ? "官网 / SaaS" : "Web / SaaS" },
+  { key: "content", label: isZh ? "内容站" : "Content" },
+  { key: "commerce", label: isZh ? "电商 / 会员" : "Commerce" },
+];
+
+function detailHref(id: string) {
+  const prefix = locale === "en" ? "/en" : "";
+  return `${prefix}/templates/${id}`;
+}
+---
+
+<BaseLayout
+  title={`${t.nav.templates} · ${siteName}`}
+  description={isZh ? "Klozon 官方模板市场：官网、内容站与电商模板，一条命令初始化可迁移的完整站点工作区。" : "Official Klozon template marketplace: web, content and commerce templates, initialized with one command."}
+  siteName={siteName}
+  locale={locale}
+  currentPage="templates"
+>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">{isZh ? "模板市场" : "Template marketplace"}</div>
+        <h1 class="display">
+          {
+            isZh
+              ? <>从模板开始，<span class="accent-text">几分钟上线</span>。</>
+              : <>Start from a template, <span class="accent-text">ship in minutes</span>.</>
+          }
+        </h1>
+        <p class="section-lead">
+          {
+            isZh
+              ? "每个模板都是一个可迁移的完整站点工作区：含前端、Schema、预设、视图与本地数据库。选一个，用一条命令初始化，然后交给 Agent 填充你的内容。"
+              : "Every template is a portable, complete site workspace: frontend, schemas, presets, views and a local database. Pick one, initialize it with a single command, then hand it to your agent to fill with your content."
+          }
+        </p>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="filter-bar" role="group" aria-label={isZh ? "按类别筛选" : "Filter by category"}>
+        {
+          filters.map((filter, i) => (
+            <button
+              class="filter-chip"
+              type="button"
+              data-filter={filter.key}
+              aria-pressed={i === 0 ? "true" : "false"}
+            >
+              {filter.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="tpl-grid" id="tpl-grid">
+        {
+          TEMPLATES.map((tpl) => {
+            const command = installCommand(tpl.id);
+            return (
+              <article class="tpl-card" data-category={tpl.category}>
+                <a class="tpl-preview" href={detailHref(tpl.id)} aria-label={`${viewLabel}: ${tpl.name[locale]}`}>
+                  <img src={`/previews/${tpl.previews[0]}`} alt={tpl.name[locale] + " preview"} loading="lazy" />
+                  <span class="tpl-preview-tag">v{tpl.version}</span>
+                </a>
+                <div class="tpl-body">
+                  <div class="tpl-top">
+                    <span class="tpl-cat">{tpl.categoryLabel[locale]}</span>
+                    <span class="tpl-view">{viewLabel} →</span>
+                  </div>
+                  <a class="tpl-title" href={detailHref(tpl.id)}>{tpl.name[locale]}</a>
+                  <p class="tpl-desc">{tpl.desc[locale]}</p>
+                  <div class="tpl-tags">
+                    {tpl.tags.map((tag) => <span class="tag">{tag}</span>)}
+                  </div>
+                  <div class="tpl-foot">
+                    <span class="tpl-cmd" title={command}>{command}</span>
+                    <button class="tpl-link" type="button" data-copy={`cmd-${tpl.id}`}>{copyLabel}</button>
+                    <span id={`cmd-${tpl.id}`} hidden>{command}</span>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <div class="callout">
+        <strong>{isZh ? "想要自己的品牌视觉？" : "Want your own brand look?"}</strong>{" "}
+        {
+          isZh
+            ? "用 klozon-starter 的空白脚手架从零设计，先锁定设计系统，再逐页搭建；CLI 也支持本地模板目录与离线精确版本。"
+            : "Use the klozon-starter blank scaffold to design from scratch — lock the design system first, then build page by page. The CLI also supports local template directories and pinned offline versions."
+        }{" "}
+        <a href={localizedPath(locale, "docs")} style="color:var(--color-accent);font-weight:600">
+          {isZh ? "查看文档 →" : "Read the docs →"}
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const chips = document.querySelectorAll(".filter-chip");
+    const cards = document.querySelectorAll(".tpl-card");
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        const key = chip.getAttribute("data-filter");
+        chips.forEach((c) => c.setAttribute("aria-pressed", "false"));
+        chip.setAttribute("aria-pressed", "true");
+        cards.forEach((card) => {
+          card.style.display = key === "all" || card.getAttribute("data-category") === key ? "" : "none";
+        });
+      });
+    });
+  })();
+</script>

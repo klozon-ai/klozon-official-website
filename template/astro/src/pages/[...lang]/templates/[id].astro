@@ -1,0 +1,361 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { getMessages, localizedPath, resolveLocale, type Locale } from "../../../lib/i18n";
+import { loadSiteData } from "../../../lib/klozon";
+import {
+  TEMPLATES,
+  getTemplate,
+  installCommand,
+  recommendations,
+} from "../../../lib/templates";
+
+export function getStaticPaths() {
+  const paths: { params: { lang: string | undefined; id: string } }[] = [];
+  for (const lang of [undefined, "en"] as const) {
+    for (const tpl of TEMPLATES) {
+      paths.push({ params: { lang, id: tpl.id } });
+    }
+  }
+  return paths;
+}
+
+const locale = resolveLocale(Astro.params.lang);
+const t = getMessages(locale);
+const isZh = locale === "zh";
+const data = await loadSiteData();
+const siteName = data.siteConfig.siteName;
+const id = Astro.params.id!;
+const tpl = getTemplate(id)!;
+const command = installCommand(id);
+const related = recommendations(id);
+
+function detailPath(l: Locale) {
+  return `${l === "en" ? "/en" : ""}/templates/${id}`;
+}
+const templatesHome = localizedPath(locale, "templates");
+const copyLabel = isZh ? "复制命令" : "Copy command";
+const codeCopyLabel = isZh ? "复制" : "Copy";
+
+/** README of the template scaffold (@klozon-ai/starter): how to run the site. */
+const runBlocks = {
+  tree: {
+    label: "workspace",
+    id: "rb-tree",
+    code: isZh
+      ? `my-site/
+└── template/             # Klozon 模板目录
+    ├── template.yaml     # 内容模型契约
+    ├── template.manifest.json
+    ├── styles/           # 风格变量
+    └── astro/            # 前端代码`
+      : `my-site/
+└── template/             # Klozon template dir
+    ├── template.yaml     # content model contract
+    ├── template.manifest.json
+    ├── styles/           # style tokens
+    └── astro/            # frontend code`,
+  },
+  setup: {
+    label: "terminal",
+    id: "rb-setup",
+    code: isZh
+      ? `# 就地接入服务端能力，保留当前 template/
+klz starter setup
+
+# 启动前后端开发环境
+klz dev`
+      : `# Add server capabilities in place, keeping template/
+klz starter setup
+
+# Start API + frontend dev environment
+klz dev`,
+  },
+  check: {
+    label: "terminal",
+    id: "rb-check",
+    code: isZh
+      ? `# 预览当前模板
+klz template preview ./template
+
+# 校验模板清单与契约
+klz template check ./template`
+      : `# Preview the current template
+klz template preview ./template
+
+# Check the template manifest and contract
+klz template check ./template`,
+  },
+  frontend: {
+    label: "terminal",
+    id: "rb-frontend",
+    code: `cd template/astro
+pnpm install
+pnpm dev`,
+  },
+  skills: {
+    label: "terminal",
+    id: "rb-skills",
+    code: `npx skills add klozon-ai/klozon-skills`,
+  },
+};
+
+const skillRoles: [string, string][] = isZh
+  ? [
+      ["klozon-fullstack", "建站、Schema 设计、业务路由、前后端集成与发布"],
+      ["klozon-growth", "内容发布、SEO/GEO、订单与数据统计"],
+      ["klozon-orchestrator", "Agent 权限治理与 MCP 集成"],
+    ]
+  : [
+      ["klozon-fullstack", "Site building, schema design, business routes, integration and release"],
+      ["klozon-growth", "Content publishing, SEO/GEO, orders and analytics"],
+      ["klozon-orchestrator", "Agent permission governance and MCP integration"],
+    ];
+---
+
+<BaseLayout
+  title={`${tpl.name[locale]} · ${t.nav.templates} · ${siteName}`}
+  description={tpl.desc[locale]}
+  siteName={siteName}
+  locale={locale}
+  currentPage="templates"
+  canonicalPath={detailPath(locale)}
+  zhPath={detailPath("zh")}
+  enPath={detailPath("en")}
+  ogImage={`/previews/${tpl.previews[0]}`}
+>
+  <main class="detail-page">
+    <div class="container">
+      <nav class="crumb" aria-label={isZh ? "面包屑" : "Breadcrumb"}>
+        <a href={templatesHome}>{t.nav.templates}</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-current">{tpl.name[locale]}</span>
+      </nav>
+
+      <header class="detail-head">
+        <div class="detail-intro">
+          <div class="detail-eyebrow">
+            <span class="tpl-cat">{tpl.categoryLabel[locale]}</span>
+            <span class="detail-dot">·</span>
+            <span class="mono">v{tpl.version}</span>
+          </div>
+          <h1 class="display detail-title">{tpl.name[locale]}</h1>
+          <p class="detail-desc">{tpl.desc[locale]}</p>
+          <div class="tpl-tags detail-tags">
+            {tpl.tags.map((tag) => <span class="tag">{tag}</span>)}
+          </div>
+        </div>
+        <div class="install-box">
+          <div class="install-label">{isZh ? "一条命令初始化" : "Initialize in one command"}</div>
+          <div class="install-row">
+            <code class="install-code" id="detail-cmd">{command}</code>
+            <button class="btn btn-primary install-copy" type="button" data-copy="detail-cmd-src">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              {copyLabel}
+            </button>
+          </div>
+          <span id="detail-cmd-src" hidden>{command}</span>
+          <p class="install-hint">
+            {isZh ? "随后把内容交给你的 AI Agent 自动填充。" : "Then let your AI agent fill in the content."}
+          </p>
+        </div>
+      </header>
+
+      <section class="carousel" aria-label={isZh ? "模板预览图" : "Template preview"}>
+        <div class="carousel-stage">
+          {
+            tpl.previews.map((src, i) => (
+              <img
+                class="carousel-slide"
+                data-slide={i}
+                src={`/previews/${src}`}
+                alt={`${tpl.name[locale]} — ${i === 0 ? (isZh ? "首页" : "Home") : i === 1 ? (isZh ? "内页" : "Inner page") : (isZh ? "移动视图" : "Mobile view")}`}
+                loading={i === 0 ? "eager" : "lazy"}
+                style={i === 0 ? "display:block" : "display:none"}
+              />
+            ))
+          }
+          <button class="carousel-arrow carousel-prev" type="button" aria-label={isZh ? "上一张" : "Previous"}>‹</button>
+          <button class="carousel-arrow carousel-next" type="button" aria-label={isZh ? "下一张" : "Next"}>›</button>
+          <span class="carousel-count"><b class="carousel-cur">1</b> / {tpl.previews.length}</span>
+        </div>
+        <div class="carousel-thumbs" role="tablist" aria-label={isZh ? "预览缩略图" : "Preview thumbnails"}>
+          {
+            tpl.previews.map((src, i) => (
+              <button class="carousel-thumb" type="button" role="tab" aria-selected={i === 0 ? "true" : "false"} data-thumb={i}>
+                <img src={`/previews/${src}`} alt="" loading="lazy" />
+                <span>{i === 0 ? (isZh ? "首页" : "Home") : i === 1 ? (isZh ? "内页" : "Inner") : (isZh ? "移动端" : "Mobile")}</span>
+              </button>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <div class="detail-section-main">
+          <div class="eyebrow">{isZh ? "模板说明" : "About this template"}</div>
+          <h2 class="detail-section-title">{isZh ? "为真实业务准备的完整工作区" : "A complete workspace, ready for real work"}</h2>
+          <p class="detail-prose">{tpl.overview[locale]}</p>
+        </div>
+        <aside class="detail-aside">
+          <div class="aside-card">
+            <h3>{isZh ? "包含页面" : "Included pages"}</h3>
+            <ul class="page-list">
+              {tpl.pages[locale].map((p) => <li><span class="page-check">✓</span>{p}</li>)}
+            </ul>
+          </div>
+          <div class="aside-card">
+            <h3>{isZh ? "可用风格" : "Available styles"}</h3>
+            <div class="tpl-tags">{tpl.styles.map((s) => <span class="tag">{s}</span>)}</div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="detail-runbook">
+        <div class="runbook-head">
+          <div class="eyebrow">{isZh ? "模板说明 · 如何运行" : "About · How to run"}</div>
+          <h2 class="detail-section-title">{isZh ? "创建后如何运行" : "How to run your new site"}</h2>
+          <p class="detail-prose">
+            {
+              isZh
+                ? "模板工程由 @klozon-ai/starter 生成。以下步骤摘自模板 README：两种运行方式任选其一，推荐就地接入 klz 服务端能力。"
+                : "Generated by @klozon-ai/starter. The steps below come from the template README: pick either path — adding klz server capabilities in place is recommended."
+            }
+          </p>
+        </div>
+
+        <div class="runbook-list">
+          <div class="runbook-item">
+            <div class="runbook-item-head">
+              <span class="runbook-num">01</span>
+              <div class="runbook-item-copy">
+                <h3>{isZh ? "目录结构" : "Directory layout"}</h3>
+                <p>{isZh ? "内容集中在 template/，整个工作区可整体移动。" : "Everything lives under template/; the whole workspace is portable."}</p>
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-block-head"><span>{runBlocks.tree.label}</span><button class="copy-btn" type="button" data-copy={runBlocks.tree.id}>{codeCopyLabel}</button></div>
+              <pre id={runBlocks.tree.id}><code>{runBlocks.tree.code}</code></pre>
+            </div>
+          </div>
+
+          <div class="runbook-item">
+            <div class="runbook-item-head">
+              <span class="runbook-num">02</span>
+              <div class="runbook-item-copy">
+                <h3>{isZh ? "方式一：就地接入 klz 服务端能力（推荐）" : "Path A: add klz server capabilities in place (recommended)"}</h3>
+                <p>{isZh ? "已安装 klz 时，在模板目录执行 klz starter setup，保留 template/ 并就地补齐数据库、API、Schema 与鉴权配置，然后直接启动。" : "With klz installed, run klz starter setup in the template directory to keep template/ and add database, API, schema and auth config in place, then start."}</p>
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-block-head"><span>{runBlocks.setup.label}</span><button class="copy-btn" type="button" data-copy={runBlocks.setup.id}>{codeCopyLabel}</button></div>
+              <pre id={runBlocks.setup.id}><code>{runBlocks.setup.code}</code></pre>
+            </div>
+            <p class="runbook-sublabel">{isZh ? "常用模板校验与预览命令" : "Useful validation & preview commands"}</p>
+            <div class="code-block">
+              <div class="code-block-head"><span>{runBlocks.check.label}</span><button class="copy-btn" type="button" data-copy={runBlocks.check.id}>{codeCopyLabel}</button></div>
+              <pre id={runBlocks.check.id}><code>{runBlocks.check.code}</code></pre>
+            </div>
+          </div>
+
+          <div class="runbook-item">
+            <div class="runbook-item-head">
+              <span class="runbook-num">03</span>
+              <div class="runbook-item-copy">
+                <h3>{isZh ? "方式二：仅独立运行前端模板" : "Path B: run the frontend template on its own"}</h3>
+                <p>{isZh ? "暂不需要服务端时，先开发预览前端页面；后续随时可回到项目根目录执行 klz starter setup 接入服务端。" : "When you don't need the server yet, develop and preview the frontend first; you can run klz starter setup later to add the server."}</p>
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-block-head"><span>{runBlocks.frontend.label}</span><button class="copy-btn" type="button" data-copy={runBlocks.frontend.id}>{codeCopyLabel}</button></div>
+              <pre id={runBlocks.frontend.id}><code>{runBlocks.frontend.code}</code></pre>
+            </div>
+          </div>
+
+          <div class="runbook-item">
+            <div class="runbook-item-head">
+              <span class="runbook-num">04</span>
+              <div class="runbook-item-copy">
+                <h3>{isZh ? "安装 Klozon Skills（AI 辅助建站推荐）" : "Install Klozon Skills (recommended for AI-assisted building)"}</h3>
+                <p>{isZh ? "在项目目录安装官方 Agent Skills 后，Claude Code、Cursor、Antigravity 等助手即可按规范完成全栈建站、Schema 设计、路由扩展与部署。" : "Install the official Agent Skills in your project so Claude Code, Cursor, Antigravity and others can build the full stack, design schemas, extend routes and deploy to spec."}</p>
+              </div>
+            </div>
+            <div class="code-block">
+              <div class="code-block-head"><span>{runBlocks.skills.label}</span><button class="copy-btn" type="button" data-copy={runBlocks.skills.id}>{codeCopyLabel}</button></div>
+              <pre id={runBlocks.skills.id}><code>{runBlocks.skills.code}</code></pre>
+            </div>
+            <ul class="skill-role-list">
+              {skillRoles.map(([role, desc]) => (
+                <li><code>{role}</code><span>{desc}</span></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-features">
+        <div class="eyebrow">{isZh ? "核心能力" : "Key capabilities"}</div>
+        <div class="feature-check-grid">
+          {tpl.features[locale].map((f) => (
+            <div class="feature-check"><span class="feature-check-mark">✓</span>{f}</div>
+          ))}
+        </div>
+      </section>
+
+      <section class="related">
+        <div class="related-head">
+          <div>
+            <div class="eyebrow">{isZh ? "继续探索" : "Keep exploring"}</div>
+            <h2 class="detail-section-title">{isZh ? "其他推荐模板" : "Other templates you may like"}</h2>
+          </div>
+          <a class="related-all" href={templatesHome}>{isZh ? "全部模板 →" : "All templates →"}</a>
+        </div>
+        <div class="related-grid">
+          {
+            related.map((r) => {
+              const href = `${locale === "en" ? "/en" : ""}/templates/${r.id}`;
+              return (
+                <a class="related-card" href={href}>
+                  <img src={`/previews/${r.previews[0]}`} alt={r.name[locale] + " preview"} loading="lazy" />
+                  <div class="related-body">
+                    <span class="tpl-cat">{r.categoryLabel[locale]}</span>
+                    <h3>{r.name[locale]}</h3>
+                    <p>{r.desc[locale]}</p>
+                  </div>
+                </a>
+              );
+            })
+          }
+        </div>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const stage = document.querySelector(".carousel");
+    if (!stage) return;
+    const slides = stage.querySelectorAll(".carousel-slide");
+    const thumbs = stage.querySelectorAll(".carousel-thumb");
+    const cur = stage.querySelector(".carousel-cur");
+    if (!slides.length) return;
+    let index = 0;
+    function show(i) {
+      index = (i + slides.length) % slides.length;
+      slides.forEach(function (s, n) { s.style.display = n === index ? "block" : "none"; });
+      thumbs.forEach(function (b, n) { b.setAttribute("aria-selected", n === index ? "true" : "false"); });
+      if (cur) cur.textContent = String(index + 1);
+    }
+    thumbs.forEach(function (b, n) { b.addEventListener("click", function () { show(n); }); });
+    const prev = stage.querySelector(".carousel-prev");
+    const next = stage.querySelector(".carousel-next");
+    if (prev) prev.addEventListener("click", function () { show(index - 1); });
+    if (next) next.addEventListener("click", function () { show(index + 1); });
+    document.addEventListener("keydown", function (e) {
+      const r = stage.getBoundingClientRect();
+      if (r.top > window.innerHeight || r.bottom < 0) return;
+      if (e.key === "ArrowLeft") show(index - 1);
+      if (e.key === "ArrowRight") show(index + 1);
+    });
+  })();
+</script>

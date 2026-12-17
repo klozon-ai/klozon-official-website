@@ -1,0 +1,29 @@
+schemaVersion: 1
+site: klozon-website-project
+starter:
+    id: local-starter
+    source: local:attach
+    requestedVersion: local
+    version: 0.0.0-local
+    integrity: sha256-local-development-only
+    industry: base
+    template: local-starter
+    framework: astro
+    style: unstyled
+    database: sqlite
+dev:
+    host: 127.0.0.1
+    apiPort: 8080
+    webPort: 4321
+public:
+    siteURL: http://127.0.0.1:4321
+paths:
+    schemas: ./schemas
+    presets: ./presets
+    views: ./views
+    content: ./content
+    data: ./data
+    media: ./media
+    backups: ./backups
+    logs: ./.logs
+    template: ./template/astro

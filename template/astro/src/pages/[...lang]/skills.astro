@@ -1,0 +1,497 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  getLocaleStaticPaths,
+  getMessages,
+  localizedPath,
+  resolveLocale,
+} from "../../lib/i18n";
+import { loadSiteData } from "../../lib/klozon";
+
+export function getStaticPaths() {
+  return getLocaleStaticPaths();
+}
+
+const locale = resolveLocale(Astro.params.lang);
+const t = getMessages(locale);
+const data = await loadSiteData();
+const siteName = data.siteConfig.siteName;
+const isZh = locale === "zh";
+const copyLabel = isZh ? "复制" : "Copy";
+
+const sidebar = isZh
+  ? [
+      {
+        group: "认识 Skills",
+        links: [
+          { label: "它是什么", href: "#what" },
+          { label: "为什么选择它", href: "#why" },
+          { label: "组成结构", href: "#structure" },
+        ],
+      },
+      {
+        group: "四个角色",
+        links: [
+          { label: "klozon · 路由入口", href: "#role-klozon" },
+          { label: "klozon-fullstack", href: "#role-fullstack" },
+          { label: "klozon-growth", href: "#role-growth" },
+          { label: "klozon-orchestrator", href: "#role-orchestrator" },
+        ],
+      },
+      {
+        group: "开始使用",
+        links: [
+          { label: "能力一览", href: "#capabilities" },
+          { label: "快速开始", href: "#quickstart" },
+          { label: "按角色提问", href: "#scenarios" },
+          { label: "安全须知", href: "#safety" },
+        ],
+      },
+    ]
+  : [
+      {
+        group: "About Skills",
+        links: [
+          { label: "What it is", href: "#what" },
+          { label: "Why Klozon Skills", href: "#why" },
+          { label: "Repository structure", href: "#structure" },
+        ],
+      },
+      {
+        group: "Four role Skills",
+        links: [
+          { label: "klozon · router", href: "#role-klozon" },
+          { label: "klozon-fullstack", href: "#role-fullstack" },
+          { label: "klozon-growth", href: "#role-growth" },
+          { label: "klozon-orchestrator", href: "#role-orchestrator" },
+        ],
+      },
+      {
+        group: "Get started",
+        links: [
+          { label: "Capabilities", href: "#capabilities" },
+          { label: "Quick start", href: "#quickstart" },
+          { label: "Prompts by role", href: "#scenarios" },
+          { label: "Safety notes", href: "#safety" },
+        ],
+      },
+    ];
+
+const roles = [
+  {
+    key: "klozon",
+    badge: isZh ? "入口 · 路由" : "Entry · Router",
+    title: isZh ? "轻量路由与全局基线" : "Lightweight router & global baseline",
+    desc: isZh
+      ? "唯一入口。识别任务后只加载对应的角色指南，并把全局约定带给所有角色：Skill 指令用英文、Agent 回复跟随你最近一次提问的语言、内容保持原语言、最小权限、高危写入先 dry-run。"
+      : "One entry point. It detects the task and loads only the matching role guide, while carrying global conventions to every role: English skill instructions, agent replies in the language of your latest request, content kept in its original language, least privilege, and dry-run before high-risk writes.",
+    refs: ["SKILL.md", "agents/openai.yaml"],
+  },
+  {
+    key: "klozon-fullstack",
+    badge: isZh ? "建站 · 架构" : "Build · Architecture",
+    title: isZh ? "站点、Schema 与发布" : "Site, schema & releases",
+    desc: isZh
+      ? "初始化站点、安全升级 Starter、启用能力、导入 SQL Schema、导出 TypeScript 类型；编写落地页与模板、声明式业务路由、命名视图、数据库迁移与发布校验。"
+      : "Initialize sites, upgrade starters safely, enable capabilities, import SQL schemas and export TypeScript types; build landing pages and templates, declarative routes, named views, DB migrations and release checks.",
+    refs: [
+      "new-site", "edit-site", "troubleshooting", "quickstart", "site-schema", "landing",
+      "template-sdk", "client-integration", "declarative-routes", "views", "db-permissions",
+      "release", "platform-workflows",
+    ],
+  },
+  {
+    key: "klozon-growth",
+    badge: isZh ? "内容 · 增长" : "Content · Growth",
+    title: isZh ? "内容、SEO 与经营" : "Content, SEO & operations",
+    desc: isZh
+      ? "校验与批量写入内容、上传媒体、审核草稿并受控发布；优化 SEO 与 AI 检索、搭建线索收集与客服知识、复核订单、只读对账与经营分析。"
+      : "Validate and bulk-apply content, upload media, review drafts and publish under control; improve SEO and AI retrieval, set up lead intake and support knowledge, review orders, and run read-only audits and analytics.",
+    refs: [
+      "content-write", "publishing", "seo", "ai-retrieval", "support-api", "orders",
+      "analytics", "audit",
+    ],
+  },
+  {
+    key: "klozon-orchestrator",
+    badge: isZh ? "协作 · 治理" : "Team · Governance",
+    title: isZh ? "Agent 团队与权限治理" : "Agent teams & governance",
+    desc: isZh
+      ? "注册 Agent、配置 RBAC、同步权限、管理最小权限 Token，并用 klz role 维护岗位角色；以 orchestrator / developer 分工，通过 goal / task 派发与验收工作。"
+      : "Register agents, configure RBAC, sync permissions, manage least-privilege tokens and maintain job roles with klz role; split work into orchestrator / developer roles and dispatch through goal / task.",
+    refs: ["governance", "agent-team-roles", "mcp"],
+  },
+];
+
+const capabilities = isZh
+  ? [
+      ["全新站点（快速路径）", "实时选择 Starter、批量导入内容、一次通过校验，端到端建站", "新站点"],
+      ["修改已有站点", "以最低成本层修改文案、样式、区块或字段，无需扫描大模板", "编辑站点"],
+      ["快速上手", "安装 klz、使用非默认或离线 Starter 源、运行 klz dev / build / preview", "Quickstart"],
+      ["站点架构", "初始化站点、安全升级 Starter、启用能力、导入 SQL Schema、导出类型", "Site & Schema"],
+      ["客户端集成", "把网站、App、小程序与其他 HTTP 客户端接到同一套受治理契约", "Client integration"],
+      ["Agent 治理", "注册 Agent、配置 RBAC、同步权限、管理 Token、维护岗位角色", "Governance"],
+      ["Agent 团队角色", "orchestrator / developer 分工，goal / task 派单与验收，遵守视图角色级别", "Agent team roles"],
+      ["内容编写", "校验、创建、局部修订与批量导入内容，上传媒体", "Content"],
+      ["发布", "审核草稿并安全发布、归档或批量更新", "Publishing"],
+      ["落地页", "搭建结构化的活动页、区块与转化 CTA", "Landing pages"],
+      ["MCP 集成", "配置 Cursor / Claude Desktop、工具白名单与两阶段写入", "MCP"],
+      ["命名 SQL 视图", "创建并运行可复用的 JOIN 与复杂聚合视图", "Views"],
+      ["数据分析", "聚合统计，分析经营表现与转化", "Analytics"],
+      ["跨域工作流", "协调内容、AI 客服、线索接入、客户端交付、治理与度量", "Platform workflows"],
+      ["订单", "复核电商订单，协助履约", "Orders"],
+      ["财务审计", "以只读方式对账订单、支付与审计日志", "Audit"],
+      ["客服与线索", "基于知识库回答问题，并通过接入流程提交线索", "Support API"],
+      ["AI 检索", "检索 AI 上下文、配置混合搜索、重建向量索引", "AI retrieval"],
+      ["SEO / GEO", "管理元数据、JSON-LD、Sitemap 与 llms.txt", "SEO / GEO"],
+      ["模板与 SDK", "用 @klozon-ai/core、框架适配器与 manifest 开发模板", "Template SDK"],
+      ["发布运维", "迁移数据库、校验构建、配置服务、存储与 Redis", "Release"],
+      ["声明式业务路由", "用 routes/*.yaml + sql/*.sql 声明接口、校验并调用 /api/v1/ext/{id}", "Declarative routes"],
+      ["数据库结构变更", "本地迁移、db:migrate 权限分层、保护引擎表、生产 DDL 门禁", "DB permissions"],
+    ]
+  : [
+      ["New site (fast path)", "Create a site end-to-end with live Starter selection, bulk content import and one-pass verification", "New site"],
+      ["Edit existing site", "Change copy, styles, sections or fields at the lowest-cost layer without scanning large templates", "Edit site"],
+      ["Quickstart", "Install klz, use non-default / offline Starter sources, and run klz dev / build / preview", "Quickstart"],
+      ["Site architecture", "Initialize sites, upgrade Starters safely, enable capabilities, import SQL schemas and export TS types", "Site & Schema"],
+      ["Client integration", "Connect web, app, mini-program and other HTTP clients to the same governed contracts", "Client integration"],
+      ["Agent governance", "Register agents, configure RBAC, sync permissions, manage tokens and maintain job roles", "Governance"],
+      ["Agent team roles", "Use orchestrator / developer roles, dispatch through goal / task, respect view role levels", "Agent team roles"],
+      ["Content authoring", "Validate, create, patch and bulk-import content; upload media", "Content"],
+      ["Publishing", "Review drafts and safely publish, archive or bulk-update content", "Publishing"],
+      ["Landing pages", "Build structured campaign pages, sections and conversion CTAs", "Landing pages"],
+      ["MCP integration", "Configure Cursor / Claude Desktop, tool allowlists and two-phase writes", "MCP"],
+      ["Named SQL views", "Create and run reusable views for JOINs and complex aggregation", "Views"],
+      ["Analytics", "Aggregate stats and analyze business performance or conversions", "Analytics"],
+      ["Cross-domain workflows", "Coordinate content, AI support, lead intake, client delivery, governance and measurement", "Platform workflows"],
+      ["Orders", "Review commerce orders and assist with fulfillment", "Orders"],
+      ["Financial audit", "Reconcile orders, payments and audit logs in read-only workflows", "Audit"],
+      ["Support & leads", "Answer from a knowledge base and submit leads through intake", "Support API"],
+      ["AI retrieval", "Retrieve AI context, configure hybrid search and rebuild vector indexes", "AI retrieval"],
+      ["SEO / GEO", "Manage metadata, JSON-LD, sitemaps and llms.txt", "SEO / GEO"],
+      ["Template & SDK", "Develop templates with @klozon-ai/core, framework adapters and manifests", "Template SDK"],
+      ["Release operations", "Migrate databases, validate builds, and configure services, storage and Redis", "Release"],
+      ["Declarative business routes", "Declare endpoints with routes/*.yaml + sql/*.sql, validate them, call /api/v1/ext/{id}", "Declarative routes"],
+      ["Database schema changes", "Site-local migrations, db:migrate tiers, engine-table protection, production DDL gates", "DB permissions"],
+    ];
+
+const scenarios = isZh
+  ? [
+      ["建站者", "从空目录搭建企业站、商城或会员站", "站点配置、数据库、初始内容结构与本地预览"],
+      ["开发者", "设计 Schema、构建模板、接通前端数据、校验发布", "Schema 文件、TS 类型、前端组件与构建检查"],
+      ["客户端集成方", "把网站、App 或小程序接到同一套 Klozon 契约", "不重复后端规则的客户端集成方案"],
+      ["内容运营", "创建与更新商品、文章、页面、媒体及发布流程", "可复核的草稿、落地页与受控发布"],
+      ["SEO / 增长运营", "提升搜索可见性、AI 检索与活动转化", "元数据、JSON-LD、Sitemap、llms.txt 与活动页"],
+      ["销售与获客", "构建商品与 FAQ 知识、线索页并接入收集流程", "可搜索的知识、线索表单与待处理线索"],
+      ["数据分析师", "查询经营数据、构建可复用的跨表报表", "统计汇总、命名 SQL 视图与异常报表"],
+      ["站点管理员", "配置 Agent 权限、MCP 访问、服务与部署", "限权 Token、客户端配置、审计与发布检查"],
+    ]
+  : [
+      ["Site creator", "Start a corporate, commerce or member site from an empty directory", "Site config, database, initial content structure and local preview"],
+      ["Developer", "Design schemas, build templates, connect frontend data and validate releases", "Schema files, TS types, frontend components and build checks"],
+      ["Client integrator", "Connect websites, apps or mini-programs to the same Klozon contracts", "Client integration without duplicating backend rules"],
+      ["Content operator", "Create and update products, articles, pages, media and publishing workflows", "Reviewable drafts, landing pages and controlled publishing"],
+      ["SEO / growth operator", "Improve search visibility, AI retrieval and campaign conversion", "Metadata, JSON-LD, Sitemap, llms.txt and campaign pages"],
+      ["Sales & lead generation", "Build product / FAQ knowledge, lead pages and connect intake", "Searchable knowledge, lead forms and pending leads"],
+      ["Analyst", "Query business data and build reusable cross-table reports", "Stats summaries, named SQL views and exception reports"],
+      ["Site administrator", "Configure agent permissions, MCP access, services and deployments", "Scoped tokens, client config, audit and release checks"],
+    ];
+
+const codeBlocks: Record<string, { label: string; id: string; code: string }> = {
+  installCli: {
+    label: "terminal",
+    id: "code-skills-cli",
+    code: `# verify the standalone klz command is on PATH
+klz version
+
+# or install the binary from klozon-ai/klozon-releases
+# place it at /usr/local/bin/klz, then:
+chmod +x /usr/local/bin/klz
+
+# upgrade an existing install
+klz upgrade`,
+  },
+  installSkills: {
+    label: "terminal",
+    id: "code-skills-add",
+    code: `# list every Skill in the repository
+npx skills add klozon-ai/klozon-skills --list
+
+# install all four role Skills
+npx skills add klozon-ai/klozon-skills --all
+
+# or install only a specific role Skill
+npx skills add klozon-ai/klozon-skills --skill klozon-growth`,
+  },
+  installManual: {
+    label: "directories",
+    id: "code-skills-manual",
+    code: `# global installation (per role)
+~/.agents/skills/klozon-fullstack/
+
+# current-project installation (per role)
+.agents/skills/klozon-growth/
+
+# each installed role directory must retain:
+#   SKILL.md, agents/, references/`,
+  },
+  ask: {
+    label: "prompt.md",
+    id: "code-skills-ask",
+    code: isZh
+      ? `使用 klozon Skill 在当前目录初始化一个
+corporate-showcase 站点，完成管理员引导
+与必要的 Agent 配置，并告诉我如何启动
+本地预览。`
+      : `Use the klozon Skill to initialize a standalone
+site in the current directory with the default
+corporate-showcase Starter. Complete admin
+bootstrap and Agent setup, then explain how
+to start the local preview.`,
+  },
+};
+
+const repoTree = `klozon-skills/
+└── skills/                       # no root SKILL.md → one multi-skill package
+    ├── klozon/                   # router + global baseline
+    │   ├── SKILL.md
+    │   └── agents/openai.yaml
+    ├── klozon-fullstack/         # site, schema, landing, templates, routes,
+    │   ├── SKILL.md              #   views, DB, releases
+    │   ├── agents/openai.yaml
+    │   └── references/           # new-site … platform-workflows
+    ├── klozon-growth/            # content, publishing, SEO, leads, orders,
+    │   ├── SKILL.md              #   analytics, audit
+    │   ├── agents/openai.yaml
+    │   └── references/           # content-write … audit
+    └── klozon-orchestrator/      # team roles, RBAC, tokens, MCP
+        ├── SKILL.md
+        ├── agents/openai.yaml
+        └── references/           # governance, agent-team-roles, mcp`;
+
+const checkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
+---
+
+<BaseLayout
+  title={`${t.nav.skills} · ${siteName}`}
+  description={isZh ? "Klozon Agent Skills 的组成与使用：klozon 路由入口、fullstack、growth、orchestrator 四个角色 Skill，安装命令、能力地图、按角色提问示例与安全须知。" : "Klozon Agent Skills explained: the klozon router plus fullstack, growth and orchestrator role Skills — composition, install commands, capability map, role prompts and safety notes."}
+  siteName={siteName}
+  locale={locale}
+  currentPage="skills"
+>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">{isZh ? "Agent Skills" : "Agent Skills"}</div>
+        <h1 class="display">
+          {
+            isZh
+              ? <>把整套平台能力，<span class="accent-text">装进你的 Agent</span>。</>
+              : <>Put the whole platform <span class="accent-text">inside your agent</span>.</>
+          }
+        </h1>
+        <p class="section-lead">
+          {
+            isZh
+              ? "Klozon Skills 是给 Claude Code、Cursor、Antigravity、Codex 等客户端的官方 Agent Skill。安装后，你的 Agent 就能用全局 klz CLI 初始化站点、设计 Schema、管理内容、连接 MCP 并处理发布——四套角色按需加载。"
+              : "Klozon Skills are the official Agent Skills for Claude Code, Cursor, Antigravity, Codex and other clients that support Agent Skills. Once installed, your agent can use the global klz CLI to initialize sites, design schemas, manage content, connect MCP and handle releases — four role Skills, loaded on demand."
+          }
+        </p>
+      </div>
+    </section>
+
+    <div class="container docs-layout">
+      <aside class="docs-sidebar">
+        {
+          sidebar.map((group) => (
+            <div class="docs-nav-group">
+              <h3>{group.group}</h3>
+              {group.links.map((link) => <a href={link.href}>{link.label}</a>)}
+            </div>
+          ))
+        }
+      </aside>
+
+      <div class="docs-content">
+        <section class="doc-block" id="what">
+          <h2>{isZh ? "它是什么" : "What it is"}</h2>
+          <p>
+            {
+              isZh
+                ? "一个 Skill 就是一份给 Agent 的工作说明。Klozon 把服务契约与治理集中在同一个后端，网站、App、小程序与 AI 客户端复用同一套站点数据和 API；Skills 则是让 Agent 操作这套后端的官方入口。"
+                : "A skill is a set of instructions for an agent. Klozon keeps service contracts and governance in one backend while websites, apps, mini-programs and AI clients reuse the same site data and APIs — Skills are the official entry point that lets an agent operate that backend."
+            }
+          </p>
+          <p>
+            {
+              isZh
+                ? "指令以英文编写，保证各客户端行为一致；Agent 的回复跟随你最近一次提问的语言，存储内容保持原语言，除非你要求翻译或本地化。"
+                : "Instructions are written in English for consistent behavior across clients. Agent replies follow the language of your latest request; stored content stays in its original language unless you request translation or localization."
+            }
+          </p>
+          <div class="callout">
+            <strong>{isZh ? "一个入口，按需加载" : "One entry, loaded on demand"}</strong>{" "}
+            {
+              isZh
+                ? "从 klozon 开始，它只加载与当前任务相关的指南，不会把整套文档塞进上下文。"
+                : "Start with klozon; it loads only the guide relevant to the task instead of pushing the whole manual into context."
+            }
+          </div>
+        </section>
+
+        <section class="doc-block" id="why">
+          <h2>{isZh ? "为什么选择它" : "Why Klozon Skills"}</h2>
+          <ul class="reason-list">
+            <li><strong>{isZh ? "统一入口" : "One entry point"}</strong>{isZh ? "从 klozon 进入，只加载相关任务指南。" : "Start with klozon; only the relevant guide is loaded."}</li>
+            <li><strong>{isZh ? "一套后端，多种客户端" : "Shared backend, many clients"}</strong>{isZh ? "网站、App、小程序与 AI 客户端消费同一套受治理契约。" : "Web, app, mini-program and AI clients consume the same governed contracts."}</li>
+            <li><strong>{isZh ? "覆盖完整生命周期" : "Full platform lifecycle"}</strong>{isZh ? "从初始化、Schema 设计到客户端集成、发布与运维。" : "From initialization and schema design to integration, publishing and operations."}</li>
+            <li><strong>{isZh ? "更安全的写入" : "Safer operations"}</strong>{isZh ? "最小权限 Token、dry-run 预览、高危写入显式确认。" : "Least-privilege tokens, dry-run previews and explicit confirmation for high-risk writes."}</li>
+            <li><strong>{isZh ? "访问方式灵活" : "Flexible access"}</strong>{isZh ? "既可在带终端的 Agent 中使用，也可通过 MCP 连接 AI 客户端。" : "Use it in a terminal-enabled agent or connect an AI client through MCP."}</li>
+          </ul>
+        </section>
+
+        <section class="doc-block" id="structure">
+          <h2>{isZh ? "组成结构" : "Repository structure"}</h2>
+          <p>
+            {
+              isZh
+                ? "全部 Skill 位于 skills/ 下，仓库根目录没有 SKILL.md，因此 npx skills add 会把它识别为多 Skill 包。每个角色目录保留自己的 SKILL.md、agents/ 与 references/。"
+                : "All skills live under skills/; there is no root SKILL.md, so npx skills add discovers the repo as a multi-skill package. Each role directory keeps its own SKILL.md, agents/ and references/."
+            }
+          </p>
+          <pre class="tree-block"><code>{repoTree}</code></pre>
+          <div class="callout">
+            <strong>{isZh ? "三层结构" : "Three-layer anatomy"}</strong>{" "}
+            {isZh
+              ? "SKILL.md 是入口说明，agents/ 提供客户端元数据，references/ 放按需加载的具体任务指南。"
+              : "SKILL.md is the entry instructions, agents/ holds client metadata, and references/ holds the on-demand task guides."}
+          </div>
+        </section>
+
+        <section class="doc-block" id="roles">
+          <h2>{isZh ? "四个角色 Skill" : "The four role Skills"}</h2>
+          <div class="role-grid">
+            {
+              roles.map((role) => (
+                <article class="role-card" id={`role-${role.key}`}>
+                  <div class="role-card-head">
+                    <span class="role-card-name">{role.key}</span>
+                    <span class="role-card-badge">{role.badge}</span>
+                  </div>
+                  <h3 class="role-card-title">{role.title}</h3>
+                  <p class="role-card-desc">{role.desc}</p>
+                  <div class="role-card-refs">
+                    {role.refs.map((ref) => <span class="tag">{ref}</span>)}
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+          <p style="margin-top:16px">
+            {isZh
+              ? "这些是使用角色，不是固定的人设——一个人可以同时使用全部角色；但每个 AI Agent 仍应持有自己的最小权限 Klozon Token。"
+              : "These are usage roles, not fixed personas — one person can use all of them. Each AI Agent should still have its own least-privilege Klozon token."}
+          </p>
+        </section>
+
+        <section class="doc-block" id="capabilities">
+          <h2>{isZh ? "能力一览" : "Capabilities"}</h2>
+          <p>{isZh ? "Agent 能帮你做什么，以及对应的任务指南。" : "What your agent can help with, and the guide behind it."}</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>{isZh ? "能力" : "Capability"}</th>
+                  <th>{isZh ? "Agent 可以帮你" : "What your agent can help with"}</th>
+                  <th>{isZh ? "指南" : "Guide"}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {capabilities.map((row) => (
+                  <tr><td>{row[0]}</td><td>{row[1]}</td><td><code>{row[2]}</code></td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="doc-block" id="quickstart">
+          <h2><span class="step-num">1</span>{isZh ? "安装 klz CLI" : "Install the klz CLI"}</h2>
+          <p>
+            {isZh
+              ? "确认全局 klz 命令可用；未安装时从 klozon-ai/klozon-releases 下载对应系统的二进制，已安装则用 klz upgrade 自更新。"
+              : "Make sure the standalone klz command is on PATH. If not installed, download the binary from klozon-ai/klozon-releases; if already installed, use klz upgrade."}
+          </p>
+          <div class="code-block">
+            <div class="code-block-head"><span>{codeBlocks.installCli.label}</span><button class="copy-btn" type="button" data-copy={codeBlocks.installCli.id}>{copyLabel}</button></div>
+            <pre id={codeBlocks.installCli.id}><code>{codeBlocks.installCli.code}</code></pre>
+          </div>
+
+          <h3><span class="step-num">2</span>{isZh ? "安装 Klozon Skills" : "Install Klozon Skills"}</h3>
+          <p>
+            {isZh
+              ? "用 npx skills add 列出、全量安装或只装某一个角色 Skill。CLI 不可用时，也可以克隆仓库，把角色目录复制到客户端的 Skills 目录。"
+              : "Use npx skills add to list, install all, or install a single role Skill. Without the CLI, clone the repo and copy a role directory into your client's skills folder."}
+          </p>
+          <div class="code-block">
+            <div class="code-block-head"><span>{codeBlocks.installSkills.label}</span><button class="copy-btn" type="button" data-copy={codeBlocks.installSkills.id}>{copyLabel}</button></div>
+            <pre id={codeBlocks.installSkills.id}><code>{codeBlocks.installSkills.code}</code></pre>
+          </div>
+          <div class="code-block">
+            <div class="code-block-head"><span>{codeBlocks.installManual.label}</span><button class="copy-btn" type="button" data-copy={codeBlocks.installManual.id}>{copyLabel}</button></div>
+            <pre id={codeBlocks.installManual.id}><code>{codeBlocks.installManual.code}</code></pre>
+          </div>
+
+          <h3><span class="step-num">3</span>{isZh ? "直接对 Agent 说出目标" : "Tell your agent the outcome"}</h3>
+          <p>{isZh ? "不需要背 klz 命令——选一个场景，把示例名字换成你自己的，然后描述想要的结果。" : "You don't need to memorize klz commands — pick a scenario, replace the example names with your own, and describe the outcome."}</p>
+          <div class="code-block">
+            <div class="code-block-head"><span>{codeBlocks.ask.label}</span><button class="copy-btn" type="button" data-copy={codeBlocks.ask.id}>{copyLabel}</button></div>
+            <pre id={codeBlocks.ask.id}><code>{codeBlocks.ask.code}</code></pre>
+          </div>
+        </section>
+
+        <section class="doc-block" id="scenarios">
+          <h2>{isZh ? "按角色提问" : "Prompts by role"}</h2>
+          <p>
+            {isZh
+              ? "同一个 Skill，服务不同角色。下面是八种典型用法与可期待的结果。"
+              : "The same Skills serve different roles. Here are eight typical uses and what you can expect back."}
+          </p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>{isZh ? "你的角色" : "Your role"}</th>
+                  <th>{isZh ? "AI 可以做什么" : "What AI can do"}</th>
+                  <th>{isZh ? "可期待的结果" : "Example outcome"}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {scenarios.map((row) => (
+                  <tr><td>{row[0]}</td><td>{row[1]}</td><td>{row[2]}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="doc-block" id="safety">
+          <h2>{isZh ? "安全须知" : "Safety notes"}</h2>
+          <ul class="check-list">
+            <li><span set:html={checkSvg}></span>{isZh ? "高危写入先用 --dry-run 预览并确认 Diff，再执行。" : "Preview high-risk writes with --dry-run and confirm the diff before execution."}</li>
+            <li><span set:html={checkSvg}></span>{isZh ? "每个 Agent 使用自己的最小权限 Token，绝不共享特权凭据。" : "Give each agent its own least-privilege token; never share privileged credentials."}</li>
+            <li><span set:html={checkSvg}></span>{isZh ? "通过 MCP 工具写入时保留显式确认，建议同时在宿主端开启人工审批。" : "Keep write confirmations explicit with MCP tools; enable host-level human approval as well."}</li>
+          </ul>
+          <div class="callout">
+            <strong>{isZh ? "完整说明" : "Full reference"}</strong>{" "}
+            {isZh ? "角色目录、命令参数与全部指南见官方仓库 " : "Role directories, command flags and every guide live in the official "}
+            <a href="https://github.com/klozon-ai/klozon-skills" target="_blank" rel="noopener" style="color:var(--color-accent);font-weight:600">klozon-ai/klozon-skills</a>
+            {" · "}
+            {isZh ? "需要 CLI 步骤时看 " : "for CLI steps see "}
+            <a href={localizedPath(locale, "docs")} style="color:var(--color-accent);font-weight:600">{isZh ? "使用文档" : "Docs"}</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
