@@ -17,6 +17,19 @@ dev:
     webPort: 4321
 public:
     siteURL: http://127.0.0.1:4321
+    mediaBaseURL: http://127.0.0.1:8080/media
+deploy:
+    envs:
+        prod:
+            mode: pm2
+            apiPort: 8080
+            webPort: 4321
+            outDir: ./deploy-out-prod
+        test:
+            mode: pm2
+            apiPort: 8080
+            webPort: 4321
+            outDir: ./deploy-out-test
 paths:
     schemas: ./schemas
     presets: ./presets
@@ -27,3 +40,5 @@ paths:
     backups: ./backups
     logs: ./.logs
     template: ./template/astro
+    webDist: ./template/astro/dist
+    manifest: ./template/template.manifest.json
