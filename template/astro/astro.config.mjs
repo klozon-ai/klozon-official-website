@@ -6,6 +6,9 @@ export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || "http://localhost:4321",
   integrations: [react()],
   vite: {
+    ssr: {
+      noExternal: true,
+    },
     plugins: [tailwindcss()],
   },
 });
