@@ -7,6 +7,7 @@ import {
   resolveLocale,
 } from "../../lib/i18n";
 import { loadSiteData } from "../../lib/klozon";
+import { highlight } from "../../lib/highlight";
 
 export function getStaticPaths() {
   return getLocaleStaticPaths();
@@ -231,7 +232,7 @@ klz serve / dev / build / preview`,
           </p>
           <div class="code-block">
             <div class="code-block-head"><span>{codeBlocks.install.label}</span><button class="copy-btn" type="button" data-copy={codeBlocks.install.id}>{copyLabel}</button></div>
-            <pre id={codeBlocks.install.id}><code>{codeBlocks.install.code}</code></pre>
+            <pre id={codeBlocks.install.id}><code set:html={highlight(codeBlocks.install.code)}></code></pre>
           </div>
         </section>
 
@@ -246,7 +247,7 @@ klz serve / dev / build / preview`,
           </p>
           <div class="code-block">
             <div class="code-block-head"><span>{codeBlocks.skills.label}</span><button class="copy-btn" type="button" data-copy={codeBlocks.skills.id}>{copyLabel}</button></div>
-            <pre id={codeBlocks.skills.id}><code>{codeBlocks.skills.code}</code></pre>
+            <pre id={codeBlocks.skills.id}><code set:html={highlight(codeBlocks.skills.code)}></code></pre>
           </div>
           <p>
             {isZh ? "然后在空目录里直接对 Agent 说：" : "Then, in an empty directory, tell your agent:"}
@@ -271,7 +272,7 @@ klz serve / dev / build / preview`,
           </p>
           <div class="code-block">
             <div class="code-block-head"><span>{codeBlocks.init.label}</span><button class="copy-btn" type="button" data-copy={codeBlocks.init.id}>{copyLabel}</button></div>
-            <pre id={codeBlocks.init.id}><code>{codeBlocks.init.code}</code></pre>
+            <pre id={codeBlocks.init.id}><code set:html={highlight(codeBlocks.init.code)}></code></pre>
           </div>
         </section>
 
@@ -286,7 +287,7 @@ klz serve / dev / build / preview`,
           </p>
           <div class="code-block">
             <div class="code-block-head"><span>{codeBlocks.mcp.label}</span><button class="copy-btn" type="button" data-copy={codeBlocks.mcp.id}>{copyLabel}</button></div>
-            <pre id={codeBlocks.mcp.id}><code>{codeBlocks.mcp.code}</code></pre>
+            <pre id={codeBlocks.mcp.id}><code set:html={highlight(codeBlocks.mcp.code)}></code></pre>
           </div>
         </section>
 
@@ -301,7 +302,7 @@ klz serve / dev / build / preview`,
           </p>
           <div class="code-block">
             <div class="code-block-head"><span>{codeBlocks.content.label}</span><button class="copy-btn" type="button" data-copy={codeBlocks.content.id}>{copyLabel}</button></div>
-            <pre id={codeBlocks.content.id}><code>{codeBlocks.content.code}</code></pre>
+            <pre id={codeBlocks.content.id}><code set:html={highlight(codeBlocks.content.code)}></code></pre>
           </div>
         </section>
 
@@ -316,7 +317,7 @@ klz serve / dev / build / preview`,
           </p>
           <div class="code-block">
             <div class="code-block-head"><span>{codeBlocks.sdk.label}</span><button class="copy-btn" type="button" data-copy={codeBlocks.sdk.id}>{copyLabel}</button></div>
-            <pre id={codeBlocks.sdk.id}><code>{codeBlocks.sdk.code}</code></pre>
+            <pre id={codeBlocks.sdk.id}><code set:html={highlight(codeBlocks.sdk.code)}></code></pre>
           </div>
         </section>
 
@@ -324,7 +325,7 @@ klz serve / dev / build / preview`,
           <h2>{isZh ? "常用命令" : "Command reference"}</h2>
           <div class="code-block">
             <div class="code-block-head"><span>{codeBlocks.commands.label}</span><button class="copy-btn" type="button" data-copy={codeBlocks.commands.id}>{copyLabel}</button></div>
-            <pre id={codeBlocks.commands.id}><code>{codeBlocks.commands.code}</code></pre>
+            <pre id={codeBlocks.commands.id}><code set:html={highlight(codeBlocks.commands.code)}></code></pre>
           </div>
           <div class="callout">
             <strong>{isZh ? "完整文档" : "Full reference"}</strong>{" "}

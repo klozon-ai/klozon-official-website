@@ -2,6 +2,7 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { getMessages, localizedPath, resolveLocale, type Locale } from "../../../lib/i18n";
 import { loadSiteData } from "../../../lib/klozon";
+import { highlight } from "../../../lib/highlight";
 import {
   TEMPLATES,
   getTemplate,
@@ -147,7 +148,7 @@ const skillRoles: [string, string][] = isZh
         <div class="install-box">
           <div class="install-label">{isZh ? "一条命令初始化" : "Initialize in one command"}</div>
           <div class="install-row">
-            <code class="install-code" id="detail-cmd">{command}</code>
+            <code class="install-code" id="detail-cmd" set:html={highlight(command)}></code>
             <button class="btn btn-primary install-copy" type="button" data-copy="detail-cmd-src">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
               {copyLabel}
@@ -234,7 +235,7 @@ const skillRoles: [string, string][] = isZh
             </div>
             <div class="code-block">
               <div class="code-block-head"><span>{runBlocks.tree.label}</span><button class="copy-btn" type="button" data-copy={runBlocks.tree.id}>{codeCopyLabel}</button></div>
-              <pre id={runBlocks.tree.id}><code>{runBlocks.tree.code}</code></pre>
+              <pre id={runBlocks.tree.id}><code set:html={highlight(runBlocks.tree.code)}></code></pre>
             </div>
           </div>
 
@@ -248,12 +249,12 @@ const skillRoles: [string, string][] = isZh
             </div>
             <div class="code-block">
               <div class="code-block-head"><span>{runBlocks.setup.label}</span><button class="copy-btn" type="button" data-copy={runBlocks.setup.id}>{codeCopyLabel}</button></div>
-              <pre id={runBlocks.setup.id}><code>{runBlocks.setup.code}</code></pre>
+              <pre id={runBlocks.setup.id}><code set:html={highlight(runBlocks.setup.code)}></code></pre>
             </div>
             <p class="runbook-sublabel">{isZh ? "常用模板校验与预览命令" : "Useful validation & preview commands"}</p>
             <div class="code-block">
               <div class="code-block-head"><span>{runBlocks.check.label}</span><button class="copy-btn" type="button" data-copy={runBlocks.check.id}>{codeCopyLabel}</button></div>
-              <pre id={runBlocks.check.id}><code>{runBlocks.check.code}</code></pre>
+              <pre id={runBlocks.check.id}><code set:html={highlight(runBlocks.check.code)}></code></pre>
             </div>
           </div>
 
@@ -267,7 +268,7 @@ const skillRoles: [string, string][] = isZh
             </div>
             <div class="code-block">
               <div class="code-block-head"><span>{runBlocks.frontend.label}</span><button class="copy-btn" type="button" data-copy={runBlocks.frontend.id}>{codeCopyLabel}</button></div>
-              <pre id={runBlocks.frontend.id}><code>{runBlocks.frontend.code}</code></pre>
+              <pre id={runBlocks.frontend.id}><code set:html={highlight(runBlocks.frontend.code)}></code></pre>
             </div>
           </div>
 
@@ -281,7 +282,7 @@ const skillRoles: [string, string][] = isZh
             </div>
             <div class="code-block">
               <div class="code-block-head"><span>{runBlocks.skills.label}</span><button class="copy-btn" type="button" data-copy={runBlocks.skills.id}>{codeCopyLabel}</button></div>
-              <pre id={runBlocks.skills.id}><code>{runBlocks.skills.code}</code></pre>
+              <pre id={runBlocks.skills.id}><code set:html={highlight(runBlocks.skills.code)}></code></pre>
             </div>
             <ul class="skill-role-list">
               {skillRoles.map(([role, desc]) => (

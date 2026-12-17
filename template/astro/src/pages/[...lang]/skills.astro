@@ -7,6 +7,7 @@ import {
   resolveLocale,
 } from "../../lib/i18n";
 import { loadSiteData } from "../../lib/klozon";
+import { highlight } from "../../lib/highlight";
 
 export function getStaticPaths() {
   return getLocaleStaticPaths();
@@ -359,7 +360,7 @@ const checkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
                 : "All skills live under skills/; there is no root SKILL.md, so npx skills add discovers the repo as a multi-skill package. Each role directory keeps its own SKILL.md, agents/ and references/."
             }
           </p>
-          <pre class="tree-block"><code>{repoTree}</code></pre>
+          <pre class="tree-block"><code set:html={highlight(repoTree)}></code></pre>
           <div class="callout">
             <strong>{isZh ? "三层结构" : "Three-layer anatomy"}</strong>{" "}
             {isZh
@@ -424,7 +425,7 @@ const checkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
           </p>
           <div class="code-block">
             <div class="code-block-head"><span>{codeBlocks.installCli.label}</span><button class="copy-btn" type="button" data-copy={codeBlocks.installCli.id}>{copyLabel}</button></div>
-            <pre id={codeBlocks.installCli.id}><code>{codeBlocks.installCli.code}</code></pre>
+            <pre id={codeBlocks.installCli.id}><code set:html={highlight(codeBlocks.installCli.code)}></code></pre>
           </div>
 
           <h3><span class="step-num">2</span>{isZh ? "安装 Klozon Skills" : "Install Klozon Skills"}</h3>
@@ -435,18 +436,18 @@ const checkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
           </p>
           <div class="code-block">
             <div class="code-block-head"><span>{codeBlocks.installSkills.label}</span><button class="copy-btn" type="button" data-copy={codeBlocks.installSkills.id}>{copyLabel}</button></div>
-            <pre id={codeBlocks.installSkills.id}><code>{codeBlocks.installSkills.code}</code></pre>
+            <pre id={codeBlocks.installSkills.id}><code set:html={highlight(codeBlocks.installSkills.code)}></code></pre>
           </div>
           <div class="code-block">
             <div class="code-block-head"><span>{codeBlocks.installManual.label}</span><button class="copy-btn" type="button" data-copy={codeBlocks.installManual.id}>{copyLabel}</button></div>
-            <pre id={codeBlocks.installManual.id}><code>{codeBlocks.installManual.code}</code></pre>
+            <pre id={codeBlocks.installManual.id}><code set:html={highlight(codeBlocks.installManual.code)}></code></pre>
           </div>
 
           <h3><span class="step-num">3</span>{isZh ? "直接对 Agent 说出目标" : "Tell your agent the outcome"}</h3>
           <p>{isZh ? "不需要背 klz 命令——选一个场景，把示例名字换成你自己的，然后描述想要的结果。" : "You don't need to memorize klz commands — pick a scenario, replace the example names with your own, and describe the outcome."}</p>
           <div class="code-block">
             <div class="code-block-head"><span>{codeBlocks.ask.label}</span><button class="copy-btn" type="button" data-copy={codeBlocks.ask.id}>{copyLabel}</button></div>
-            <pre id={codeBlocks.ask.id}><code>{codeBlocks.ask.code}</code></pre>
+            <pre id={codeBlocks.ask.id}><code set:html={highlight(codeBlocks.ask.code)}></code></pre>
           </div>
         </section>
 

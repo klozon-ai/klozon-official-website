@@ -7,6 +7,7 @@ import {
   resolveLocale,
 } from "../../lib/i18n";
 import { loadSiteData, pickLocalized } from "../../lib/klozon";
+import { highlight } from "../../lib/highlight";
 
 export function getStaticPaths() {
   return getLocaleStaticPaths();
@@ -305,7 +306,7 @@ const checkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
           </div>
           <div class="install-pill">
             <span class="prompt">$</span>
-            <code>npx skills add klozon-ai/klozon-skills --all</code>
+            <code set:html={highlight("npx skills add klozon-ai/klozon-skills --all")}></code>
             <button class="copy-btn" type="button" data-copy="hero-install" aria-label={copyLabel}>{copyLabel}</button>
           </div>
           <span id="hero-install" hidden>npx skills add klozon-ai/klozon-skills --all</span>
@@ -349,23 +350,23 @@ const checkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
             </button>
           </div>
           <div class="code-panels">
-            <pre class="code-panel" id="code-cli" data-active="true"><code>{`# macOS / Linux
+            <pre class="code-panel" id="code-cli" data-active="true"><code set:html={highlight(`# macOS / Linux
 curl -fsSL https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.sh | sh
 
 # verify
 klz version
-# Version: v0.1.18`}</code></pre>
+# Version: v0.1.18`)}></code></pre>
 
-            <pre class="code-panel" id="code-skill"><code>{`# list all available Skills
+            <pre class="code-panel" id="code-skill"><code set:html={highlight(`# list all available Skills
 npx skills add klozon-ai/klozon-skills --list
 
 # install every role Skill
 npx skills add klozon-ai/klozon-skills --all
 
 # or a single role
-npx skills add klozon-ai/klozon-skills --skill klozon-growth`}</code></pre>
+npx skills add klozon-ai/klozon-skills --skill klozon-growth`)}></code></pre>
 
-            <pre class="code-panel" id="code-mcp"><code>{`{
+            <pre class="code-panel" id="code-mcp"><code set:html={highlight(`{
   "mcpServers": {
     "klozon": {
       "command": "/path/to/klz",
@@ -375,9 +376,9 @@ npx skills add klozon-ai/klozon-skills --skill klozon-growth`}</code></pre>
       "env": { "KLZ_TOKEN": "klz_your_scoped_token" }
     }
   }
-}`}</code></pre>
+}`)}></code></pre>
 
-            <pre class="code-panel" id="code-agent"><code>{isZh
+            <pre class="code-panel" id="code-agent"><code set:html={highlight(isZh
               ? `> 使用 klozon Skill 在当前目录初始化一个
    corporate-showcase 站点，完成管理员
    引导与 Agent 配置，然后告诉我如何
@@ -385,7 +386,7 @@ npx skills add klozon-ai/klozon-skills --skill klozon-growth`}</code></pre>
               : `> Use the klozon Skill to initialize a
    corporate-showcase site in the current
    directory, complete admin bootstrap and
-   agent setup, then show me how to preview.`}</code></pre>
+   agent setup, then show me how to preview.`)}></code></pre>
 
             <span id="cw-code" hidden></span>
           </div>
@@ -403,7 +404,7 @@ npx skills add klozon-ai/klozon-skills --skill klozon-growth`}</code></pre>
                 <span class="eyebrow" style="color:var(--color-accent)">{step.n}</span>
                 <div>
                   <div class="band-title">{step.title}</div>
-                  <div class="band-sub mono">{step.code}</div>
+                  <div class="band-sub mono tok-inline" set:html={highlight(step.code)}></div>
                 </div>
               </div>
             ))
@@ -501,7 +502,7 @@ npx skills add klozon-ai/klozon-skills --skill klozon-growth`}</code></pre>
                 </div>
                 <h3 class="pillar-title">{pillar.title}</h3>
                 <p class="pillar-desc">{pillar.desc}</p>
-                <pre class="pillar-code"><code>{pillar.code}</code></pre>
+                <pre class="pillar-code"><code set:html={highlight(pillar.code)}></code></pre>
                 <ul class="check-list">
                   {pillar.checks.map((check) => <li><span set:html={checkSvg}></span>{check}</li>)}
                 </ul>
