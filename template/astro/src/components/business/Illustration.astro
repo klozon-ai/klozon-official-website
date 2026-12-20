@@ -1,0 +1,78 @@
+---
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<svg aria-hidden="true" viewBox="0 0 360 176" class="block w-full">
+  <rect
+    width="360"
+    height="176"
+    fill={id === 'company' ? '#e0e5ff' : id === 'commerce' ? '#fbe5cd' : '#d5f1e8'}
+  />
+  <ellipse cx="180" cy="144" rx="97" ry="8" fill="#171721" opacity=".09" />
+  {id === 'company' ? (
+    <g class="origin-center transition-transform duration-500 motion-safe:group-hover:-translate-y-1">
+      <rect
+        x="106"
+        y="35"
+        width="145"
+        height="106"
+        rx="12"
+        fill="#383296"
+        transform="rotate(-7 180 90)"
+      />
+      <rect x="107" y="34" width="145" height="106" rx="12" fill="white" />
+      <path d="M107 60V45q0-11 11-11h123q11 0 11 11v15z" fill="#5548d9" />
+      <path stroke="#262252" stroke-width="6" stroke-linecap="round" d="M139 26v17m82-17v17" />
+      {Array.from({ length: 15 }, (_, k) => (
+        <rect
+          x={122 + (k % 5) * 24}
+          y={70 + Math.floor(k / 5) * 21}
+          rx="4"
+          width="16"
+          height="15"
+          fill={k === 7 ? '#5548d9' : '#d9dcfb'}
+        />
+      ))}
+      <circle cx="240" cy="117" r="27" fill="#29225e" />
+      <path d="M228 117l8 8 16-18" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" />
+    </g>
+  ) : id === 'commerce' ? (
+    <g class="origin-center transition-transform duration-500 motion-safe:group-hover:rotate-3">
+      <path d="M112 57h110l17 87H102Z" fill="#d96230" />
+      <path d="M112 57l18-11h112l-20 11Z" fill="#ffaa71" />
+      <path d="M222 57l20-11 16 88-19 10Z" fill="#963611" />
+      <path
+        d="M142 69v-20a22 22 0 0 1 44 0v20"
+        stroke="#652913"
+        stroke-width="6"
+        fill="none"
+        stroke-linecap="round"
+      />
+      <g transform="translate(166 102)" fill="#fff6d1">
+        {Array.from({ length: 8 }, (_, k) => (
+          <ellipse rx="7" ry="13" cy="-12" transform={'rotate(' + k * 45 + ')'} />
+        ))}
+      </g>
+      <circle cx="166" cy="102" r="8" fill="#feaf32" />
+      <path d="M240 59l23 11-10 31-25-12-1-21z" fill="#fff9e9" />
+      <circle cx="238" cy="69" r="3" fill="#ad5121" />
+    </g>
+  ) : (
+    <g class="origin-center transition-transform duration-500 motion-safe:group-hover:-rotate-3">
+      <path d="M83 56q55-10 97 7 51-20 97-7v85q-64-5-97 4-48-10-97-4Z" fill="#18534f" />
+      <path d="M91 45q41-13 89 8 48-21 89-8v87q-45-9-89 8-42-17-89-8z" fill="#fffdf0" />
+      <path stroke="#cccab4" stroke-width="2" d="M180 53v86" />
+      <path
+        d="M106 63q33-5 58 5m-58 10q33-5 58 5m-58 10q33-5 58 5m-58 10q33-5 45 1m47-10q26-10 54-6m-54 22q26-10 54-6"
+        stroke="#70a29b"
+        stroke-width="4"
+        fill="none"
+        stroke-linecap="round"
+      />
+      <path d="M209 36l26-4v52l-13-9-13 12z" fill="#ed7043" />
+    </g>
+  )}
+</svg>

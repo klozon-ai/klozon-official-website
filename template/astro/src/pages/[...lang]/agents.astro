@@ -1,15 +1,17 @@
 ---
 import Shell from '../../layouts/Shell.astro';
-import EcoCode from '../../components/EcoCode.astro';
-import '../../styles/eco.css';
+import Hero from '../../components/business/Hero.astro';
+import { briefs } from '../../lib/solution-prompts';
+import '../../styles/business.css';
 const locale = Astro.params.lang === 'en' ? 'en' : 'zh';
 const t = (zh: string, en: string) => (locale === 'zh' ? zh : en);
 const prefix = t('', '/en');
-const title = t('让 Agent 接手网站', 'Give agents a website to run');
+const title = t('AI Agent 网站运营助手 · Klozon', 'AI agents for website operations · Klozon');
 const description = t(
-  '从一句目标开始，沿着站点契约拆分任务。每个执行者只拿到需要的输入，审核人能看到可验证的结果。',
-  'Start with a goal and split the work along site contracts. Each assignee gets scoped inputs and reviewers get results they can verify.',
+  '以咖啡店的周末体验课为例，看看 AI 如何帮你准备资料、起草活动页、检查报名入口。每一步都能提修改意见，最后由你决定是否发布。',
+  'Follow a café preparing for a weekend workshop. See how AI organizes details, drafts an invitation and checks the booking link. You decide what goes live.',
 );
+const plans = briefs(locale);
 const roles = [
   [
     'klozon',
@@ -63,7 +65,7 @@ const tasks = [
   [
     'attach',
     1,
-    t('接入现有前端', 'Attach a frontend'),
+    t('让 AI 接手已有网站', 'Connect my website'),
     t(
       '检查当前前端能否接入 Klozon。保留现有路由与历史，先在副本演练。已初始化则只诊断，缺少模板契约时列出需要补齐的文件。',
       'Check whether this frontend can attach to Klozon. Preserve routes and history and rehearse on a copy. Diagnose an initialized workspace without setting it up again. List missing template files.',
@@ -123,7 +125,7 @@ const tasks = [
   [
     'adapt',
     1,
-    t('评估 Schema 影响', 'Assess a schema change'),
+    t('改动栏目会影响哪些功能？', 'Check what a change affects'),
     t(
       '对比 changes/revise 中的提案与当前契约。列出受影响的模块字段、脚本、权限和工作流，提出最小适配方案，禁止直接覆盖本地修改。',
       'Compare changes/revise with the active contract. List affected module fields, scripts, grants and workflows. Propose minimal adaptations and preserve local edits.',
@@ -153,7 +155,7 @@ const tasks = [
   [
     'idle',
     3,
-    t('诊断无人接单', 'Diagnose an idle queue'),
+    t('查查为什么没人接手任务', 'Find unclaimed tasks'),
     t(
       '检查指定运行长期无人认领的原因。区分等待派发审批、宿主未轮询、令牌失效和租约过期。给出证据，不要代领。',
       'Investigate why this run remains unclaimed. Distinguish pending dispatch approval, absent host polling, invalid credentials and expired leases. Report evidence without claiming tasks.',
@@ -184,189 +186,206 @@ const tasks = [
 ---
 
 <Shell {locale} {title} {description} path="/agents">
-  <div class="wrap eco agents">
-    <header>
-      <small>AI Agents / Operation Contract 3</small>
-      <h1>{title}</h1>
-      <p>{description}</p>
-      <a href="#prompts">{t('选择一个任务', 'Choose a task')} ↓</a>
-    </header>
-    <ol class="rail">
-      {[
-        t('提出目标', 'Goal'),
-        t('理解契约', 'Inspect'),
-        t('建站与建模', 'Model'),
-        t('适配模块', 'Adapt'),
-        t('计划与分工', 'Delegate'),
-        t('审批与执行', 'Approve'),
-        t('观测与改进', 'Measure'),
-      ].map((label, i) => (
-        <li>
-          <small>0{i + 1}</small>
-          {label}
-        </li>
-      ))}
-    </ol>
-    <section class="eco-split">
-      <div>
-        <small>01 / Skills</small>
-        <h2>{t('四个 Skill 如何配合', 'How the four Skills fit together')}</h2>
-        <p>
-          {t(
-            '模型理解用户目标并作出建议。外部宿主选择模型、启动进程、保管凭证并通过 CLI 或 MCP 调用工具。KLZ 校验权限与契约，记录执行、审批和审计。',
-            'The model interprets goals and proposes actions. The external host chooses models, starts processes, holds credentials and calls tools through CLI or MCP. KLZ enforces contracts and permissions and records execution, approvals and audits.',
-          )}
-        </p>
-        <p>
-          {t(
-            'Skill 提供操作知识。每个执行身份仍需单独授权。',
-            'Skills supply operating knowledge. Authorize each execution identity separately.',
-          )}
-        </p>
-        <a href={prefix + '/docs/agents'}>{t('配置 Skills 和 MCP', 'Configure Skills and MCP')} →</a>
-      </div>
-      <div>
-        {roles.map(([id, name, def]) => (
-          <div class="role">
-            <a href={'https://github.com/klozon-ai/klozon-skills/tree/main/skills/' + id}>{id} ↗</a>
-            <p>
-              <strong>{name}</strong> · {def}
+  <main>
+    <Hero
+      {locale}
+      weekly
+      lead={t('忙着经营生意，', 'Busy running your business?')}
+      headline={t('让 AI 帮你打理网站', 'Let AI help with your site.')}
+      intro={description}
+    />
+    <section id="prompts" class="wrap max-w-5xl py-14 sm:py-20">
+      <h2 class="m-0 text-center text-3xl font-semibold tracking-tight sm:text-4xl">
+        {t('从一件小事开始', 'Start with one task')}
+      </h2>
+      <p class="mx-auto mb-8 mt-4 max-w-xl text-center leading-7 text-(--muted)">
+        {t(
+          '选择一项任务，换成你的业务信息，再复制给已接入 Klozon 的 AI 助手。这里不会自动发送或执行。',
+          'Pick a task, edit the brief and paste it into an assistant connected to Klozon. Nothing is sent or executed here.',
+        )}
+      </p>
+      <div class="grid gap-6 rounded-3xl bg-(--soft) p-4 sm:p-7 md:grid-cols-[1fr_2fr]">
+        <div
+          role="group"
+          aria-label={t('选择任务', 'Choose a task')}
+          class="grid grid-cols-2 content-start gap-2 md:grid-cols-1"
+        >
+          {(['company', 'editorial', 'leads', 'team'] as const).map((id, i) => (
+            <button
+              data-brief={id}
+              aria-controls={'brief-' + id}
+              aria-pressed={i === 1 ? 'true' : 'false'}
+              class="rounded-xl px-3 py-4 text-left text-sm font-semibold text-(--muted) aria-pressed:bg-(--paper) aria-pressed:text-(--accent) aria-pressed:shadow-sm sm:text-base"
+            >
+              {plans[id].goal}
+            </button>
+          ))}
+        </div>
+        {(['company', 'editorial', 'leads', 'team'] as const).map((id) => (
+          <div
+            id={'brief-' + id}
+            data-editor
+            hidden={id !== 'editorial'}
+            class="rounded-2xl bg-(--paper) p-5 sm:p-7"
+          >
+            <label class="font-semibold" for={'ask-' + id}>
+              {t('可以这样说', 'Try this brief')}
+            </label>
+            <textarea
+              id={'ask-' + id}
+              rows="7"
+              class="my-4 block w-full resize-y rounded-xl border border-solid border-(--line) bg-(--paper) p-4 font-sans text-base leading-7 text-(--ink)"
+            >{plans[id].request+'\n\n'+t('请先检查 Klozon 和站点权限。不清楚的地方先问我，只准备草稿，未经我确认不要发布、发送消息或付费。','Check Klozon and site access. Ask about missing details. Draft only. Do not publish, send or spend without my approval.')}</textarea>
+            <div class="flex flex-wrap items-center gap-3">
+              <button class="action primary">{t('复制给 AI', 'Copy brief')}</button>
+              <small role="status" class="text-(--muted)">
+                {t('把【】里的内容换成自己的信息', 'Replace the text in brackets.')}
+              </small>
+            </div>
+            <p class="mb-0 mt-5 text-sm leading-6 text-(--muted)">
+              {t('预期结果：', 'What to expect: ')}
+              {plans[id].result}
             </p>
           </div>
         ))}
       </div>
+      <p class="mt-6 text-center">
+        <a class="jump" href={prefix + '/solutions#choose'}>
+          {t('还有其他目标？查看全部 12 个场景', 'Explore all 12 scenarios')} →
+        </a>
+      </p>
     </section>
-    <section id="prompts">
-      <small>02 / Prompt library</small>
-      <h2>{t('复制目标，核对执行路径', 'Copy the goal and inspect the execution path')}</h2>
-      <p>
+    <section class="bg-(--soft) py-14 sm:py-20">
+      <div class="wrap">
+        <h2 class="m-0 text-center text-3xl font-semibold tracking-tight sm:text-4xl">
+          {t('第一次用 AI 助手？', 'New to AI assistants?')}
+        </h2>
+        <ol class="my-10 grid list-none gap-7 p-0 md:grid-cols-3">
+          {[
+            [
+              t('连接你的网站', 'Connect your site'),
+              t(
+                '打开能操作项目文件的 AI 工具，例如 Codex。请它检查 Klozon 和所需的操作指南是否已经安装。',
+                'Open an assistant with project access, such as Codex. Ask it to check Klozon and the required Skills.',
+              ),
+            ],
+            [
+              t('给资料，定范围', 'Set boundaries'),
+              t(
+                '提供可用的照片、营业时间或活动说明。说清哪些页面可以改，哪些只能看。不要在对话里粘贴密码。',
+                'Share approved images, hours or event notes. Specify which pages may be edited and keep passwords out of chat.',
+              ),
+            ],
+            [
+              t('看预览，再决定', 'Check the preview'),
+              t(
+                '让助手给你看修改前后的页面。先试一次，满意后再安排每周执行，并指定审核人。',
+                'Compare the draft against the original. Try one task before setting a schedule and naming a reviewer.',
+              ),
+            ],
+          ].map(([label, text], n) => (
+            <li>
+              <span class="inline-grid size-10 place-items-center rounded-full bg-(--paper) font-semibold text-(--accent)">
+                {n + 1}
+              </span>
+              <h3 class="mb-2 mt-4 text-xl">{label}</h3>
+              <p class="m-0 leading-7 text-(--muted)">{text}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="text-center">
+          <a class="action primary" href={prefix + '/docs/agents'}>
+            {t('查看首次接入指南', 'Set up your assistant')} →
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap max-w-5xl py-14">
+      <h2 class="m-0 text-3xl font-semibold">
+        {t('想让助手做得更多？', 'Go further with your assistant')}
+      </h2>
+      <p class="mb-7 mt-3 leading-7 text-(--muted)">
         {t(
-          '以下为可复制的示例提示词和命令参考。按任务核对前提后分步执行。使用运行 ID 时先设置 RUN_ID。页面不会执行命令。',
-          'Example prompts and command references. Check prerequisites before each step. Set RUN_ID for run-specific examples. This page does not execute commands.',
+          '你可以把以下任务直接交给助手。技术命令和权限要求放在每项任务的详细说明中。',
+          'Copy a task for your assistant. Open the implementation notes when you need commands or permissions.',
         )}
       </p>
-      {tasks.map(([id, role, label, prompt, code, check, doc], i) => (
-        <details id={id} open={i === 0}>
-          <summary>
-            <small>0{i + 1}</small>
-            <strong>{label}</strong>
-            <span>{roles[role][0]}</span>
-          </summary>
-          <div class="task">
-            <div>
-              <small>{t('交给 Agent', 'Send to an agent')}</small>
-              <EcoCode {locale} code={prompt} />
-              <a href={prefix + '/docs/' + doc}>{t('阅读操作指南', 'Read the guide')} →</a>
-            </div>
-            <div>
-              <small>{t('命令参考', 'Command reference')}</small>
-              <EcoCode {locale} {code} />
-              <p>{check}</p>
-            </div>
-          </div>
+      {tasks.map(([id, role, label, prompt, code, check, doc]) => (
+        <details id={id} class="border-0 border-t border-solid border-(--line) py-1">
+          <summary class="cursor-pointer py-4 font-semibold">{label}</summary>
+          <p class="mt-0 leading-7 text-(--muted)">{prompt}</p>
+          <button data-clip={prompt} class="action mb-4">
+            {t('复制任务', 'Copy task')}
+          </button>
+          <details class="mb-5 rounded-xl bg-(--soft) p-4">
+            <summary class="cursor-pointer text-sm">
+              {t('实施细节与权限', 'Implementation and permissions')} · {roles[role][0]}
+            </summary>
+            <pre class="overflow-auto rounded-xl bg-slate-950 p-4 text-sm text-white"><code>{code}</code></pre>
+            <button class="jump" data-clip={code}>
+              {t('复制命令', 'Copy commands')}
+            </button>
+            <p class="leading-7 text-(--muted)">{check}</p>
+            <a class="jump" href={prefix + '/docs/' + doc}>
+              {t('阅读操作指南', 'Read the guide')} →
+            </a>
+          </details>
         </details>
       ))}
+      <details class="border-0 border-t border-solid border-(--line) py-1">
+        <summary class="cursor-pointer py-4 font-semibold">
+          {t('四个 Klozon Skills 如何配合？', 'How do the four Klozon Skills work together?')}
+        </summary>
+        <p>
+          {t(
+            'AI 工具理解你的目标并执行操作，Klozon 负责检查权限、记录结果。安装指南不会自动授予任何权限。',
+            'The assistant interprets goals and takes action. Klozon checks permissions and records results. Installing a Skill grants no permissions.',
+          )}
+        </p>
+        {roles.map(([id, label, detail]) => (
+          <p class="leading-7 text-(--muted)">
+            <a class="jump" href={'https://github.com/klozon-ai/klozon-skills/tree/main/skills/' + id}>
+              {label} · {id} ↗
+            </a>
+            <br />
+            {detail}
+          </p>
+        ))}
+      </details>
     </section>
-  </div>
+  </main>
 </Shell>
-<style>
-  .agents a {
-    color: var(--accent);
+<script>
+  const selectors = document.querySelectorAll<HTMLButtonElement>('[data-brief]');
+  selectors.forEach(
+    (button) =>
+      (button.onclick = () =>
+        selectors.forEach((item) => {
+          item.setAttribute('aria-pressed', String(button === item));
+          document.getElementById(item.getAttribute('aria-controls')!)!.hidden = button !== item;
+        })),
+  );
+  for (const editor of document.querySelectorAll('[data-editor]')) {
+    const field = editor.querySelector('textarea')!;
+    const status = editor.querySelector('small')!;
+    const hint = status.textContent;
+    const en = document.documentElement.lang === 'en';
+    field.oninput = () => (status.textContent = hint);
+    editor.querySelector('button')!.onclick = async () => {
+      if (!field.value.trim()) {
+        field.focus();
+        status.textContent = en ? 'Enter a brief first.' : '请先填写需求。';
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(field.value);
+        status.textContent = en
+          ? 'Copied. Paste into your assistant.'
+          : '已复制，请粘贴给你的 AI 助手。';
+      } catch {
+        field.select();
+        status.textContent = en ? 'Text selected. Copy manually.' : '已选中，请手动复制。';
+      }
+    };
   }
-  .rail {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    border-block: 1px solid var(--line);
-    list-style: none;
-    padding: 0;
-    margin: 0 0 3rem;
-  }
-  .rail li {
-    padding: 1.3rem 0.65rem;
-    font-size: 0.95rem;
-  }
-  .rail li:not(:last-child) {
-    border-right: 1px solid var(--line);
-  }
-  .rail small {
-    display: block;
-    color: var(--accent);
-    margin-bottom: 1rem;
-  }
-  .role {
-    border-bottom: 1px solid var(--line);
-    padding-block: 0.75rem;
-  }
-  .role a {
-    font-family: monospace;
-  }
-  .role p {
-    margin: 0.45rem 0;
-    font-size: 0.94rem;
-  }
-  #prompts,
-  details {
-    scroll-margin-top: 6rem;
-  }
-  .agents details {
-    margin: 0;
-    border-top: 1px solid var(--line);
-  }
-  .agents summary {
-    display: flex;
-    gap: 1.3rem;
-    align-items: center;
-    padding: 1.55rem 0.4rem;
-    list-style: none;
-    color: var(--ink);
-  }
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  summary span {
-    margin-left: auto;
-    font: 0.84rem monospace;
-    color: var(--muted);
-  }
-  summary:after {
-    content: '+';
-    color: var(--accent);
-    font: 1.35rem monospace;
-  }
-  details[open] summary:after {
-    content: '−';
-  }
-  .task {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
-    padding: 0 0.4rem 1.8rem;
-  }
-  .task :global(.eco-code pre) {
-    font-size: 0.96rem;
-    line-height: 1.7;
-  }
-  .task > div:first-child :global(code) {
-    font-family: inherit;
-  }
-  @media (max-width: 820px) {
-    .rail {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .rail li:nth-child(2n) {
-      border: 0;
-    }
-    .rail small {
-      margin-bottom: 0.3rem;
-    }
-    .task {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    summary span {
-      display: none;
-    }
-    .agents summary:after {
-      margin-left: auto;
-    }
-  }
-</style>
+</script>

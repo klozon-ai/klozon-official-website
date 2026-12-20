@@ -1,0 +1,52 @@
+---
+import Demo from './Demo.astro';
+import type { Locale } from '../../lib/i18n';
+interface Props {
+  locale: Locale;
+  lead: string;
+  headline: string;
+  intro: string;
+  weekly?: boolean;
+}
+const { locale, lead, headline, intro, weekly = false } = Astro.props;
+const t = (z: string, e: string) => (locale === 'zh' ? z : e);
+const pre = t('', '/en');
+---
+
+<section class="bg-linear-to-b from-indigo-50/80 via-(--paper) to-(--paper) pt-7 pb-8 sm:pt-11 dark:from-indigo-950/50">
+  <div class="wrap">
+    <div class="mx-auto mb-7 max-w-6xl text-center">
+      <div class="inline-flex items-center gap-2 rounded-full border border-solid border-(--line) bg-(--paper) px-4 py-1.5 text-sm font-semibold text-(--accent)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="size-4 fill-current">
+          <path d="M10 2Q10 12 21 13Q10 14 10 24Q9 14 0 13Q9 12 10 2M19 0Q19 5 24 5Q19 5 19 10Q19 5 14 5Q19 5 19 0" />
+        </svg>
+        {weekly
+          ? t('AI Agent 运营助手', 'AI agents at work')
+          : t('Klozon · AI 建站与运营', 'Klozon · AI for websites')}
+      </div>
+      <h1 class="my-4 text-[clamp(1.8rem,5vw,3.9rem)] leading-[1.13] font-bold tracking-[-.055em]">
+        {lead}
+        <br class:list={{ 'lg:hidden': locale === 'zh' }} />
+        <span class="text-(--accent)">{headline}</span>
+      </h1>
+      <p class="mx-auto my-0 max-w-2xl text-[15px] leading-relaxed text-balance text-(--muted) sm:text-lg">
+        {intro}
+      </p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-sm font-semibold sm:text-base">
+        <a
+          class="rounded-full bg-indigo-600 px-5 py-3 text-white shadow-lg shadow-indigo-500/15 hover:bg-indigo-700 hover:text-white"
+          href={weekly ? '#prompts' : pre + '/solutions#choose'}
+        >
+          {weekly ? t('试写我的任务', 'Write a brief') : t('用 AI 开始建站', 'Plan my website')} →
+        </a>
+        <a
+          class="rounded-full border border-solid border-(--line) bg-(--paper) px-5 py-3"
+          href={weekly ? pre + '/solutions' : pre + '/agents'}
+        >
+          {weekly ? t('更多业务场景', 'More examples') : t('看看 AI 怎么做', 'Meet the agents')}
+        </a>
+      </div>
+    </div>
+    <Demo {locale} {weekly} />
+  </div>
+</section>

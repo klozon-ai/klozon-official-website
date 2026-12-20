@@ -1,0 +1,345 @@
+---
+import Bouquet from './Bouquet.astro';
+import type { Locale } from '../../lib/i18n';
+import { icons } from '../../lib/navigation';
+interface Props {
+  locale: Locale;
+  weekly?: boolean;
+}
+const { locale, weekly = false } = Astro.props;
+const t = (a: string, b: string) => (locale === 'zh' ? a : b);
+const pre = t('', '/en');
+const scenes = weekly
+  ? [
+      [
+        t('周一 · 选题', 'Mon · Plan'),
+        t(
+          '周末要办手冲体验课，先帮我列出要准备的资料。',
+          'We’re running a weekend coffee workshop. What do I need to prepare?',
+        ),
+        t('整理活动清单', 'Plan the event'),
+        t('等你补充上课时间和名额', 'Waiting for a time and class size'),
+        'team',
+      ],
+      [
+        t('周三 · 写稿', 'Wed · Draft'),
+        t(
+          '周六下午两点，限六人。帮我写一版预约页，先别发布。',
+          'Saturday at 2 pm, six seats. Draft a booking page and keep it private.',
+        ),
+        t('撰写体验课邀请', 'Draft an invitation'),
+        t('已生成预约页草稿', 'Booking page draft ready'),
+        'editorial',
+      ],
+      [
+        t('周五 · 复核', 'Fri · Review'),
+        t('帮我检查预约页，哪些地方还要确认？', 'What do I need to check before the page goes live?'),
+        t('比对时间和人数', 'Check time and capacity'),
+        t('报名链接还需要你确认', 'Please confirm the booking link'),
+        'discovery',
+      ],
+    ]
+  : [
+      [
+        t('搭建官网', 'Build a site'),
+        t(
+          '我开了一家花店，想让顾客看到当季花束，方便预约到店自取。',
+          'I run a flower shop. Show seasonal bouquets and help customers ask about pickup.',
+        ),
+        t('整理花束和门店信息', 'Organize bouquets and shop details'),
+        t('准备首页预览', 'Prepare a homepage preview'),
+        'company',
+      ],
+      [
+        t('每周上新', 'Update content'),
+        t(
+          '这周向日葵到店了，帮我写一段新品介绍，先让我看看。',
+          'Sunflowers arrived this week. Draft a product announcement for my review.',
+        ),
+        t('提炼新品亮点', 'Pick out product highlights'),
+        t('起草新品介绍', 'Draft a product announcement'),
+        'editorial',
+      ],
+      [
+        t('跟进咨询', 'Handle inquiries'),
+        t(
+          '帮我整理顾客的自取咨询，写好回复，等我确认再发。',
+          'Review pickup inquiries and prepare replies. Wait for my approval before sending.',
+        ),
+        t('整理已授权的咨询', 'Review authorized inquiries'),
+        t('标记需要补问的信息', 'Flag missing information'),
+        'leads',
+      ],
+    ];
+---
+
+<div data-showcase class="mx-auto max-w-[1140px]">
+  <div
+    role="group"
+    aria-label={t('选择示例', 'Choose a demo')}
+    class="mx-auto mb-4 flex w-fit max-w-full gap-1 rounded-full border border-solid border-(--line) bg-(--paper) p-1 shadow-sm"
+  >
+    {scenes.map(([name], i) => (
+      <button
+        type="button"
+        aria-controls={'scene-' + i}
+        aria-pressed={i === 0 ? 'true' : 'false'}
+        class="min-h-10 rounded-full px-2 py-2 text-xs font-semibold text-(--muted) aria-pressed:bg-(--ink) aria-pressed:text-(--paper) sm:px-6 sm:text-[15px]"
+      >
+        {name}
+      </button>
+    ))}
+  </div>
+  <div
+    class:list={[
+      'relative isolate grid overflow-hidden rounded-[26px] p-3 text-left sm:p-8 lg:px-14 lg:py-8',
+      weekly ? 'bg-[#235c58]' : 'bg-[#4940bb]',
+    ]}
+  >
+    <svg
+      class="pointer-events-none absolute inset-0 -z-10 size-full"
+      viewBox="0 0 1100 480"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="silk" x1="0" x2=".9" y1=".9" y2="0">
+          <stop stop-color={weekly ? '#123d44' : '#312894'} />
+          <stop offset=".48" stop-color={weekly ? '#70cab0' : '#a29af9'} />
+          <stop offset="1" stop-color={weekly ? '#165453' : '#5040c3'} />
+        </linearGradient>
+      </defs>
+      <path d="M0 0H1100V480H0Z" fill="url(#silk)" />
+      {Array.from({ length: 44 }, (_, i) => (
+        <path
+          d={`M-100 ${25 + i * 9} C300 ${370 + i * 8} 590 ${-370 + i * 12} 1200 ${120 + i * 12}`}
+          fill="none"
+          stroke="white"
+          opacity=".17"
+        />
+      ))}
+    </svg>
+    {scenes.map(([, ask, task, ready, id], i) => (
+      <div
+        id={'scene-' + i}
+        inert={i !== 0}
+        class="col-start-1 row-start-1 grid min-w-0 items-center overflow-hidden rounded-2xl bg-(--paper) shadow-xl inert:invisible md:grid-cols-[.93fr_1.07fr]"
+      >
+        <div class="p-5 sm:p-8 lg:p-10">
+          <div class="flex items-center gap-2 font-semibold">
+            <img src="/mark.svg" width="25" height="25" alt="" />
+            {weekly ? t('咖啡店的运营周', 'Café calendar') : t('花店助手', 'Florist assistant')}
+            <small class="ml-auto text-xs font-normal text-(--muted)">{t('场景演示', 'Example')}</small>
+          </div>
+          <p
+            data-beat
+            class="my-5 rounded-2xl rounded-br-sm bg-indigo-50 p-4 text-sm leading-relaxed text-indigo-950 sm:text-base dark:bg-indigo-400/15 dark:text-indigo-100"
+          >
+            {ask}
+          </p>
+          {[task, ready].map((line) => (
+            <div data-beat class="mb-2 flex items-center gap-2 text-sm text-(--muted)">
+              <svg
+                class="size-5 shrink-0 text-(--good)"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d={icons.check} />
+              </svg>
+              {line}
+            </div>
+          ))}
+          <a
+            href={pre + '/solutions#' + id}
+            class="mt-4 inline-block text-sm font-semibold text-(--accent) hover:underline"
+          >
+            {t('用这个场景写需求', 'Customize this brief')} →
+          </a>
+        </div>
+        <div class="grid max-md:row-start-1 min-w-0 self-stretch place-items-center bg-(--soft) p-4 sm:p-7">
+          <div
+            data-beat
+            class="w-full max-w-[490px] overflow-hidden rounded-xl border border-solid border-(--line) bg-(--paper) shadow-lg"
+          >
+            <div class="flex items-center gap-1.5 px-4 py-2 text-xs text-(--muted)">
+              {[1, 2, 3].map(() => (
+                <i class="size-2 rounded-full bg-(--line)" />
+              ))}
+              <span class="ml-auto">{t('预览 · 待确认', 'Preview · For review')}</span>
+            </div>
+            {weekly ? (
+              <div class="p-5 pt-0">
+                <div class="flex items-center justify-between rounded-xl bg-[#f8ecd8] px-5 py-3 text-[#56371f]">
+                  <div>
+                    <small>PINE COFFEE</small>
+                    <strong class="mt-1 block font-serif text-xl sm:text-2xl">
+                      {t('周末手冲体验课', 'Pour-over workshop')}
+                    </strong>
+                  </div>
+                  <svg class="w-1/3 max-w-28" viewBox="0 0 120 108" aria-hidden="true">
+                    <ellipse cx="58" cy="91" rx="52" ry="9" fill="#d4ae7c" />
+                    <path d="M87 42h12q31 0-8 30H74" fill="none" stroke="#308277" stroke-width="9" />
+                    <path d="M13 33h83Q92 98 55 93T13 33" fill="#19534b" />
+                    <ellipse cx="54" cy="33" rx="41" ry="13" fill="#fff9ed" />
+                    <ellipse cx="54" cy="34" rx="36" ry="9" fill="#793e1e" />
+                    <path d="M35 28q-12 6 19 12 32-12 6-12l-6 4q-13-8-19-4" fill="#f8d5a0" />
+                    <path
+                      data-steam
+                      d="M47 19q-10-6 0-15M63 19q-9-8 0-16"
+                      stroke="#bb855c"
+                      stroke-width="3"
+                      fill="none"
+                    />
+                  </svg>
+                </div>
+                <h3 class="mb-2 mt-4 text-lg">
+                  {
+                    [
+                      t('需要你提供', 'What we need'),
+                      t('邀请文案', 'Invitation'),
+                      t('发布前检查', 'Before publishing'),
+                    ][i]
+                  }
+                </h3>
+                {i === 1 ? (
+                  <p class="m-0 text-sm leading-7">
+                    {t(
+                      '这个周六下午两点，来店里亲手冲一杯咖啡。从选豆到注水，一起试出你喜欢的风味。六席小班，欢迎新手。',
+                      'Join us Saturday at 2 pm. From choosing beans to pouring, find your favorite flavor. Six seats, beginners welcome.',
+                    )}
+                  </p>
+                ) : (
+                  (i === 0
+                    ? [
+                        t('课程主题 · 手冲入门', 'Topic · Pour-over basics'),
+                        t('上课时间 · 待补充', 'Time · Needed'),
+                        t('开放名额 · 待补充', 'Seats · Needed'),
+                      ]
+                    : [
+                        t('时间 · 周六 14:00', 'Time · Saturday 2 pm'),
+                        t('人数 · 6 人', 'Capacity · 6'),
+                        t('预约入口 · 待核对', 'Booking link · Check required'),
+                      ]
+                  ).map((line, n) => (
+                    <div
+                      data-beat
+                      class:list={[
+                        'border-0 border-t border-solid border-(--line) py-2 text-sm',
+                        n === 2 ? 'text-(--accent)' : 'text-(--muted)',
+                      ]}
+                    >
+                      {line}
+                    </div>
+                  ))
+                )}
+              </div>
+            ) : i === 2 ? (
+              <div class="px-6 pb-7">
+                <h3>{t('顾客想周六取花', 'Saturday pickup')}</h3>
+                <p class="text-sm text-(--muted)">
+                  {t(
+                    '“想订一束向日葵，周六可以来拿吗？”',
+                    '“Can I pick up a sunflower bouquet this Saturday?”',
+                  )}
+                </p>
+                <div data-beat class="rounded-xl bg-(--soft) p-5">
+                  <strong class="text-sm text-(--accent)">
+                    {t('回复草稿 · 未发送', 'Draft · Not sent')}
+                  </strong>
+                  <p class="mb-0 text-sm">
+                    {t(
+                      '您好！请问您想几点来取花？有偏好的配色和预算吗？我先帮您核对花材和时间，再给您确认。',
+                      'What time would you like to collect it? Any colors or budget in mind? I’ll check availability before confirming.',
+                    )}
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <div class="bg-[#fff9ec] text-[#452c1b]">
+                <div class="flex items-center justify-between px-5 py-3 font-serif text-lg font-bold">
+                  Flora Studio{' '}
+                  <span class="text-xs font-normal">
+                    {t('花束 · 门店 · 联系', 'Flowers · Visit · Contact')}
+                  </span>
+                </div>
+                <div class="relative flex min-h-44 items-center overflow-hidden bg-[#f9dfbc] px-5 sm:min-h-56 sm:px-7">
+                  <div class="relative z-10 w-[52%]">
+                    <small class="text-xs tracking-wider">{i ? 'NEW IN' : 'FLOWER SHOP'}</small>
+                    <strong class="my-3 block font-serif text-xl leading-tight sm:text-3xl">
+                      {i
+                        ? t('这周，送一束阳光', 'A sunny new arrival')
+                        : t('让花开进日常', 'Flowers for every day')}
+                    </strong>
+                    <span class="inline-block rounded-full bg-[#3a5235] px-3 py-1.5 text-xs text-white">
+                      {i ? t('向日葵系列', 'Sunflowers') : t('预约自取', 'Plan a pickup')}
+                    </span>
+                  </div>
+                  <div class="absolute -right-[2%] bottom-0 w-[55%] max-w-[250px]">
+                    <Bouquet index={i} />
+                  </div>
+                </div>
+                <div class="px-5 py-3 text-xs">
+                  {i
+                    ? t(
+                        '向日葵到店了。为日常添一点明亮，也可以留给周末的自己。',
+                        'Fresh sunflowers for a bright weekend.',
+                      )
+                    : t(
+                        '当季花束　 /　 花礼定制　 /　 到店自取',
+                        'Seasonal bouquets · Custom gifts · Pickup',
+                      )}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+<script>
+  for (const demo of document.querySelectorAll('[data-showcase]')) {
+    const buttons = demo.querySelectorAll('button');
+    function play(panel: Element) {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      panel.querySelectorAll('[data-beat]').forEach((el, i) =>
+        el.animate(
+          [
+            { opacity: 0, transform: 'translateY(10px)' },
+            { opacity: 1, transform: 'translateY(0)' },
+          ],
+          { duration: 440, delay: 220 * i, fill: 'backwards' },
+        ),
+      );
+      panel.querySelectorAll<SVGElement>('[data-bloom]').forEach((el, i) =>
+        el.animate([{ transform: 'scale(.1)' }, { transform: 'scale(1)' }], {
+          duration: 620,
+          delay: 740 + i * 75,
+          easing: 'cubic-bezier(.2,.8,.3,1.3)',
+          fill: 'backwards',
+        }),
+      );
+      panel.querySelector('[data-steam]')?.animate(
+        [
+          { opacity: 0, transform: 'translateY(8px)' },
+          { opacity: 1, transform: 'translateY(-2px)' },
+        ],
+        { duration: 1600, iterations: 2 },
+      );
+    }
+    buttons.forEach(
+      (button) =>
+        (button.onclick = () => {
+          buttons.forEach((item) => {
+            const panel = document.getElementById(item.getAttribute('aria-controls')!)!;
+            panel.inert = item !== button;
+            item.setAttribute('aria-pressed', String(item === button));
+            if (!panel.inert) play(panel);
+          });
+        }),
+    );
+    play(demo.querySelector('[id^=scene-]')!);
+  }
+</script>

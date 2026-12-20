@@ -17,7 +17,8 @@ export function catalog(locale: Locale): Entry[] {
     'product',
     '/',
     'Klozon',
-    t('为 AI Agent 构建的网站与数字业务运行引擎', 'The website engine for AI agents'),
+    t('用 AI 搭建官网、每周上新、跟进咨询', 'Build a site, update products and draft replies with AI'),
+    '花店 Flower shop Flora Studio',
   );
   add(
     'docs',
@@ -35,7 +36,7 @@ export function catalog(locale: Locale): Entry[] {
     'product',
     '/agents',
     t('AI Agent 与 Skills', 'AI agents & Skills'),
-    t('了解角色协作与任务提示词', 'Agent roles, collaboration and prompts'),
+    t('从咖啡店的一周学会委派任务，编辑并复制需求', 'Plan a café workshop and personalize a task brief'),
     'MCP klozon-fullstack klozon-growth klozon-orchestrator',
   );
   add(

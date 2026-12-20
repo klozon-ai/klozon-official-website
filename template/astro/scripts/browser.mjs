@@ -59,6 +59,22 @@ try {
       ]);
       if (layout[0] > width + 1 || layout[1] !== theme) errors.push([path, width, layout]);
       checked.push([width, path || '/']);
+      if (route === '/' || route === '/agents') {
+        const demo = page.locator('[data-showcase]');
+        const scenes = demo.locator('[id^=scene-]:visible');
+        for (const n of [1, 2, 0]) {
+          await demo.locator('button').nth(n).click();
+          assert.equal(await scenes.count(), 1);
+          assert.equal(await scenes.getAttribute('id'), 'scene-' + n);
+          assert(await scenes.evaluate((el) => el.scrollWidth <= el.clientWidth));
+          await scenes.evaluate((el) =>
+            el.getAnimations({ subtree: true }).forEach((a) => {
+              a.finish();
+            }),
+          );
+        }
+        await page.evaluate(() => window.scrollTo(0, 0));
+      }
       if (route === '/solutions') {
         await page.locator('.moment:visible').evaluate((el) =>
           el.getAnimations({ subtree: true }).forEach((a) => {
@@ -123,6 +139,7 @@ try {
             ),
           );
         }
+        await page.locator('details:has(.install) > summary').click();
         await page.locator('.traceSteps button').nth(3).click();
         assert.match(await page.locator('.terminal:visible').innerText(), /Reviewer/);
         await page.locator('.install button').click();
@@ -137,6 +154,23 @@ try {
         }
         await page.click('#language');
         await page.waitForURL(base + (prefix ? '/' : '/en'));
+      }
+      if (route === '/agents') {
+        await page.locator('a[href="#prompts"]').first().click();
+        for (const btn of await page.locator('[data-brief]').all()) {
+          await btn.click();
+          const editor = page.locator('[data-editor]:visible');
+          assert.equal(await editor.count(), 1);
+          assert.equal(await editor.getAttribute('id'), await btn.getAttribute('aria-controls'));
+          const textarea = editor.locator('textarea');
+          assert.match(await textarea.inputValue(), /Klozon/);
+          await textarea.fill('Custom brief ' + width);
+          await editor.locator('button').click();
+          assert.equal(
+            await page.evaluate(() => navigator.clipboard.readText()),
+            'Custom brief ' + width,
+          );
+        }
       }
       if (route === '/docs') {
         await page.fill('#search', 'klz content list');

@@ -8,7 +8,7 @@ const prefix = en ? '/en' : '';
 const cards = [
   {
     id: 'team',
-    title: t('多个 Agent，分工协作', 'Agents working in parallel'),
+    title: t('多个助手，各有分工', 'Agents working in parallel'),
     copy: t(
       '研究员和编辑并行处理任务，汇总结果后交给独立审核人。',
       'Delegate research and editing in parallel, then send both results to an independent reviewer.',
@@ -24,17 +24,17 @@ const cards = [
   },
   {
     id: 'schema',
-    title: t('用 Schema 约束内容', 'Schema validation'),
+    title: t('上架前查漏补缺', 'Check for missing details'),
     copy: t(
-      '写入前，校验字段类型和必填项。',
+      '提前设好规则，发现漏填的名称或价格。',
       'Define types and required fields. Validate every record before writing.',
     ),
   },
   {
     id: 'modules',
-    title: t('模块随站点而变', 'Editable modules'),
+    title: t('按需增加新功能', 'Editable modules'),
     copy: t(
-      '模块源码归站点所有，可按需修改和测试。',
+      '把页面检查、咨询整理等工具加入网站。',
       'Install source you own. Let agents adapt it to your site and rerun its tests.',
     ),
   },
@@ -56,9 +56,9 @@ const wires = [
 ---
 
 <section id="capabilities" class="wrap band features" aria-labelledby="caps-title">
-  <div class="eyeline">01 / {t('核心能力', 'Core capabilities')}</div>
+  <div class="eyeline">{t('核心能力', 'Core capabilities')}</div>
   <div class="heading">
-    <h2 id="caps-title">{t('Agent 如何协作运营网站？', 'How agents run a website')}</h2>
+    <h2 id="caps-title">{t('网站交给 AI，哪些事由我决定？', 'What stays in your hands?')}</h2>
     <a class="jump" href={prefix + '/product'}>
       {t('全部产品能力', 'Explore all capabilities')} →
     </a>
@@ -175,10 +175,10 @@ const wires = [
             <svg viewBox="0 0 320 174">
               <rect x="39" y="16" width="242" height="142" rx="11" class="panel" />
               <text x="57" y="41" class="code">
-                page.yaml
+                {t('商品信息','Product details')}
               </text>
               <path d="M39 54H281" stroke="var(--line)" />
-              {['title', 'slug', 'content'].map((field, k) => (
+              {[t('商品名','Item'), t('价格','Price'), t('库存','Stock')].map((field, k) => (
                 <g transform={'translate(51 ' + (60 + 31 * k) + ')'}>
                   <rect
                     width="218"
@@ -192,7 +192,7 @@ const wires = [
                     {field}
                   </text>
                   <text class="code type" x="110" y="18">
-                    {k === 2 ? 'json' : 'string'}
+                    {[t('花束','Flowers'),'¥ 99','12'][k]}
                   </text>
                   <path
                     d="M193 13l4 4 8-9"

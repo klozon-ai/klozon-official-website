@@ -1,10 +1,22 @@
 {
-  "title":"Klozon · 为 AI Agent 设计的网站与数字业务运行引擎",
-  "summary":"从创建网站、修改内容到多智能体协作，让每次变更都能预览、审核和追溯。",
-  "seoTitle":"Klozon | AI Agent 原生网站与数字业务运行引擎",
-  "seoDescription":"用 CLI、MCP 和 SDK 接入自托管网站。通过站点契约、权限与工作流，让多个 AI Agent 安全地协作运营。",
-  "content":{
-    "zh":{"lead":"让 AI Agent","headline":"建站，也能持续运营。","intro":"Klozon 是为 AI Agent 设计的网站与数字业务运行引擎。用一套契约连接内容、模块与工作流，让每次修改都能预览、审批和追溯。","product":"从一条命令到持续运营","solutions":"你想让 AI 帮你做什么？"},
-    "en":{"lead":"AI agents that","headline":"build and run sites.","intro":"Klozon is a self-hosted engine for websites and digital operations. Give agents a shared contract for content, modules and workflows, with previews, approvals and an audit trail.","product":"From a command to continuous operations","solutions":"What would you like AI to do?"}
+  "title": "Klozon · 用 AI 建站和运营网站",
+  "summary": "说出业务需求，先看网站预览，再让 AI 助手协助更新内容、整理客户咨询。",
+  "seoTitle": "Klozon | 用 AI 建站和运营网站",
+  "seoDescription": "从创建品牌官网到每周上新，让 AI 助手根据你的资料准备网站、更新文案、整理咨询。你审核草稿，决定何时发布。",
+  "content": {
+    "zh": {
+      "lead": "把想法变成网站，",
+      "headline": "让 AI 帮你持续运营",
+      "intro": "说说你做什么生意，想吸引哪些客户。接入 Klozon 的 AI 助手会准备网站预览，还能帮你每周上新、整理咨询。发布前，由你确认。",
+      "product": "从一条命令到持续运营",
+      "solutions": "你想让 AI 帮你做什么？"
+    },
+    "en": {
+      "lead": "Bring your website to life.",
+      "headline": "Keep it growing with AI.",
+      "intro": "Describe your business and your customers. An AI assistant connected to Klozon can draft your site, prepare weekly updates and organize inquiries. You decide what goes live.",
+      "product": "From a command to continuous operations",
+      "solutions": "What would you like AI to do?"
+    }
   }
 }

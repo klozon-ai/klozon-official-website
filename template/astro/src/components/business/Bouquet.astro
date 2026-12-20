@@ -1,0 +1,69 @@
+---
+const { index } = Astro.props;
+---
+
+<svg viewBox="0 0 330 290" aria-hidden="true" class="block w-full">
+  <defs>
+    <linearGradient id={'vase' + index}>
+      <stop stop-color="#8b4325" />
+      <stop offset=".32" stop-color="#c47349" />
+      <stop offset=".8" stop-color="#f4ac76" />
+      <stop offset="1" stop-color="#cd8658" />
+    </linearGradient>
+    <path id={'leaf' + index} d="M0 0Q-38-38-5-92Q18-47 0 0" />
+  </defs>
+  <ellipse cx="180" cy="268" rx="111" ry="10" fill="#863723" opacity=".15" />
+  <g stroke="#435a36" stroke-width="3" fill="none">
+    <path d="M174 215Q158 118 73 93M175 230Q193 121 263 65M161 216Q132 115 158 48M185 215L224 103M192 191L100 32" />
+  </g>
+  {[
+    [145, 180, -54],
+    [145, 134, -38],
+    [194, 159, 58],
+    [188, 167, 12],
+    [149, 197, -76],
+    [181, 176, 82],
+    [100, 108, -70],
+    [219, 120, 42],
+    [160, 147, -7],
+  ].map(([x, y, r], i) => (
+    <use
+      href={'#leaf' + index}
+      transform={`translate(${x} ${y}) rotate(${r})`}
+      fill={['#4b693e', '#748a47', '#254b34'][i % 3]}
+    />
+  ))}
+  <path d="M138 174h68v12q42 23 9 76-40 17-86 0-30-54 9-76Z" fill={'url(#vase' + index + ')'} />
+  <path
+    d="M142 184h60M129 206q40 7 87 0M128 244q45 8 89 0"
+    stroke="#ffc291"
+    stroke-width="2"
+    fill="none"
+  />
+  {[
+    [104, 45, 0.69, '#fcf6df'],
+    [179, 55, 1, '#f27643'],
+    [255, 82, 0.82, '#fff6e0'],
+    [93, 109, 1.03, '#ec5023'],
+    [209, 127, 0.97, '#ff9a3f'],
+    [145, 131, 0.81, '#fff6de'],
+    [276, 155, 0.52, '#ed5e37'],
+  ].map(([x, y, s, color]) => (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <g data-bloom>
+        {Array.from({ length: 10 }, (_, n) => (
+          <ellipse
+            cy="-25"
+            rx="12.5"
+            ry="24"
+            fill={String(color)}
+            stroke="#9b3a171a"
+            transform={`rotate(${n * 36})`}
+          />
+        ))}
+        <circle r="15" fill="#582e1c" />
+        <circle r="12" stroke="#f8b541" stroke-width="4" stroke-dasharray="2 3" fill="#76331b" />
+      </g>
+    </g>
+  ))}
+</svg>
