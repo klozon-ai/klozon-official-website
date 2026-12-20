@@ -1,20 +1,22 @@
 {
-  "name": "blank",
-  "version": "0.1.0",
-  "description": "Klozon AI unstyled blank starter template contract",
+  "name": "klozon",
+  "version": "1.0.0",
+  "description": "Klozon developer portal",
   "requires": {
     "site_config": {
       "singleton": true,
       "fields": {
         "siteName": "string",
-        "capabilities": "object"
+        "capabilities": "object",
+        "navigation": "json"
       }
     },
     "page": {
       "fields": {
         "title": "string",
         "slug": "string",
-        "summary": "text"
+        "summary": "text",
+        "content": "json"
       }
     }
   }

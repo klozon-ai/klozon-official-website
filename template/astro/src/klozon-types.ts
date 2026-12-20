@@ -8,6 +8,8 @@ export interface Page {
   deleted_at?: string;
   id?: string;
   published_at?: string;
+  seoDescription?: string;
+  seoTitle?: string;
   site?: string;
   /** URL path slug for the page */
   slug: string;
@@ -23,17 +25,22 @@ export interface Page {
 
 /** Singleton site configuration and capabilities */
 export interface SiteConfig {
+  brandName?: string;
   /** Feature flags map (auth, commerce, leadForm, aiSupport) */
   capabilities?: Record<string, unknown>;
   created_at?: string;
   deleted_at?: string;
   /** Bilingual site description map */
   description?: Record<string, unknown>;
+  footerNav?: Record<string, unknown>;
+  headerNav?: Record<string, unknown>;
   id?: string;
+  navigation?: Record<string, unknown>;
   published_at?: string;
   site?: string;
   /** Site display name */
   siteName: string;
+  siteType?: string;
   slug?: string;
   sort_order?: number;
   status?: string;

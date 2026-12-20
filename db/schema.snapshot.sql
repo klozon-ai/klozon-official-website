@@ -25,6 +25,16 @@ CREATE TABLE api_tokens (
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+CREATE TABLE artifact_parts (
+ artifact_id VARCHAR(36) NOT NULL, part_no INTEGER NOT NULL, encoded TEXT NOT NULL,
+ PRIMARY KEY(artifact_id,part_no)
+);
+
+CREATE TABLE artifact_readers (
+ artifact_id VARCHAR(36) NOT NULL, agent VARCHAR(191) NOT NULL,
+ PRIMARY KEY(artifact_id,agent)
+);
+
 CREATE TABLE audit_logs (
     id TEXT PRIMARY KEY,
     agent_name TEXT NOT NULL DEFAULT '',
@@ -63,6 +73,18 @@ CREATE TABLE carts (
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+CREATE TABLE change_records (
+    id VARCHAR(36) PRIMARY KEY,
+    site VARCHAR(128) NOT NULL,
+    phase VARCHAR(32) NOT NULL,
+    creator VARCHAR(191) NOT NULL,
+    reviewer VARCHAR(191) NOT NULL,
+    approver VARCHAR(191) NOT NULL,
+    digest VARCHAR(64) NOT NULL,
+    created BIGINT NOT NULL,
+    payload TEXT NOT NULL
+);
+
 CREATE TABLE content_embeddings (
     content_id TEXT PRIMARY KEY,
     site TEXT NOT NULL,
@@ -72,6 +94,16 @@ CREATE TABLE content_embeddings (
     content_hash TEXT NOT NULL,
     embedding TEXT NOT NULL,
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE content_revisions (
+    id VARCHAR(36) PRIMARY KEY,
+    content_id VARCHAR(191) NOT NULL,
+    state VARCHAR(16) NOT NULL,
+    author VARCHAR(191) NOT NULL,
+    created_at VARCHAR(40) NOT NULL,
+    base_record TEXT NOT NULL,
+    snapshot TEXT NOT NULL
 );
 
 CREATE TABLE contents (
@@ -107,6 +139,12 @@ CREATE TABLE 'contents_fts_docsize'(id INTEGER PRIMARY KEY, sz BLOB);
 
 CREATE TABLE 'contents_fts_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID;
 
+CREATE TABLE event_deliveries (
+    event_id VARCHAR(191) NOT NULL,
+    subscriber VARCHAR(64) NOT NULL,
+    PRIMARY KEY (event_id, subscriber)
+);
+
 CREATE TABLE events_outbox (
     id TEXT PRIMARY KEY,
     event_type TEXT NOT NULL,
@@ -116,7 +154,7 @@ CREATE TABLE events_outbox (
     payload TEXT NOT NULL DEFAULT '{}',
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     processed_at TEXT
-, retry_count INTEGER NOT NULL DEFAULT 0, last_error TEXT NOT NULL DEFAULT '', next_retry_at TEXT);
+, retry_count INTEGER NOT NULL DEFAULT 0, last_error TEXT NOT NULL DEFAULT '', next_retry_at TEXT, lease_id VARCHAR(36) NULL);
 
 CREATE TABLE klz_meta (
     key TEXT PRIMARY KEY,
@@ -201,14 +239,123 @@ CREATE TABLE users (
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+CREATE TABLE workflow_alerts (
+ id VARCHAR(64) PRIMARY KEY, site VARCHAR(128) NOT NULL, owner_id VARCHAR(191) NOT NULL,
+ kind VARCHAR(64) NOT NULL, active INTEGER NOT NULL, acknowledged INTEGER NOT NULL,
+ escalated INTEGER NOT NULL DEFAULT 0, revision BIGINT NOT NULL, opened BIGINT NOT NULL, updated BIGINT NOT NULL, quantity BIGINT NOT NULL
+);
+
+CREATE TABLE workflow_artifacts (
+ id VARCHAR(36) PRIMARY KEY, site VARCHAR(128) NOT NULL, run_id VARCHAR(36) NOT NULL,
+ step_name VARCHAR(64) NOT NULL, producer VARCHAR(191) NOT NULL, label VARCHAR(128) NOT NULL,
+ version_no INTEGER NOT NULL, digest VARCHAR(64) NOT NULL, byte_count BIGINT NOT NULL,
+ location VARCHAR(64) NOT NULL, media_type VARCHAR(128) NOT NULL, created BIGINT NOT NULL, expires BIGINT NOT NULL,
+ UNIQUE(run_id,step_name,producer,label,version_no)
+);
+
+CREATE TABLE workflow_controls (
+ site VARCHAR(128) PRIMARY KEY, paused INTEGER NOT NULL, revision BIGINT NOT NULL
+);
+
+CREATE TABLE workflow_history (
+    run_id VARCHAR(36) NOT NULL,
+    revision BIGINT NOT NULL,
+    recorded BIGINT NOT NULL,
+    actor VARCHAR(191) NOT NULL,
+    operation VARCHAR(32) NOT NULL,
+    phase VARCHAR(32) NOT NULL,
+    step_index INTEGER NOT NULL,
+    step_name VARCHAR(64) NOT NULL,
+    attempts INTEGER NOT NULL,
+    used_units BIGINT NOT NULL,
+    elapsed_seconds BIGINT NOT NULL,
+    reason_code VARCHAR(64) NOT NULL,
+    PRIMARY KEY(run_id,revision)
+);
+
+CREATE TABLE workflow_metrics (
+    event_id VARCHAR(64) PRIMARY KEY,
+    run_id VARCHAR(36) NOT NULL,
+    step_name VARCHAR(64) NOT NULL,
+    metric VARCHAR(64) NOT NULL,
+    unit VARCHAR(64) NOT NULL,
+    reading DOUBLE PRECISION NOT NULL,
+    observed BIGINT NOT NULL,
+    recorded BIGINT NOT NULL,
+    actor VARCHAR(191) NOT NULL
+);
+
+CREATE TABLE workflow_polls (
+    site VARCHAR(128) NOT NULL,
+    token_id VARCHAR(191) NOT NULL,
+    poll_mode VARCHAR(16) NOT NULL,
+    polled BIGINT NOT NULL,
+    processed INTEGER NOT NULL,
+    PRIMARY KEY(site,token_id,poll_mode)
+);
+
+CREATE TABLE workflow_quota (
+ site VARCHAR(128) NOT NULL, scope_key VARCHAR(64) NOT NULL, period_key VARCHAR(16) NOT NULL,
+ units BIGINT NOT NULL, PRIMARY KEY(site,scope_key,period_key)
+);
+
+CREATE TABLE workflow_runs (
+    id VARCHAR(36) PRIMARY KEY,
+    site VARCHAR(128) NOT NULL,
+    flow VARCHAR(64) NOT NULL,
+    agent VARCHAR(191) NOT NULL,
+    token_id VARCHAR(191) NOT NULL,
+    digest VARCHAR(64) NOT NULL,
+    trigger_id VARCHAR(128) NOT NULL,
+    phase VARCHAR(32) NOT NULL,
+    revision BIGINT NOT NULL,
+    due BIGINT NOT NULL,
+    created BIGINT NOT NULL,
+    updated BIGINT NOT NULL,
+    assigned VARCHAR(191) NOT NULL,
+    payload TEXT NOT NULL,
+    UNIQUE(site,flow,trigger_id)
+);
+
+CREATE TABLE workflow_schedules (
+    site VARCHAR(128) NOT NULL,
+    flow VARCHAR(64) NOT NULL,
+    agent VARCHAR(191) NOT NULL,
+    token_id VARCHAR(191) NOT NULL,
+    digest VARCHAR(64) NOT NULL,
+    enabled INTEGER NOT NULL,
+    next_due BIGINT NOT NULL,
+    event_type VARCHAR(128) NOT NULL,
+    entity_type VARCHAR(128) NOT NULL,
+    PRIMARY KEY(site,flow)
+);
+
+CREATE TABLE workflow_tasks (
+    run_id VARCHAR(36) NOT NULL,
+    assignee VARCHAR(64) NOT NULL,
+    expires BIGINT NOT NULL,
+    PRIMARY KEY(run_id,assignee)
+);
+
+CREATE TABLE workflow_usage (
+    site VARCHAR(128) NOT NULL,
+    day_utc VARCHAR(10) NOT NULL,
+    units BIGINT NOT NULL,
+    PRIMARY KEY(site,day_utc)
+);
+
 CREATE INDEX idx_agents_status
     ON agents (status);
+
+CREATE INDEX idx_alert_owner ON workflow_alerts(site,owner_id,active);
 
 CREATE INDEX idx_api_tokens_agent_name
     ON api_tokens (agent_name);
 
 CREATE INDEX idx_api_tokens_hash
     ON api_tokens (token_hash);
+
+CREATE INDEX idx_artifact_expiry ON workflow_artifacts(site,expires);
 
 CREATE INDEX idx_audit_logs_agent_name
     ON audit_logs (agent_name);
@@ -221,6 +368,8 @@ CREATE UNIQUE INDEX idx_cart_items_cart_product
 
 CREATE UNIQUE INDEX idx_carts_site_user
     ON carts (site, user_id);
+
+CREATE INDEX idx_change_site ON change_records(site,created);
 
 CREATE INDEX idx_content_embeddings_site_type_model
     ON content_embeddings (site, content_type, model);
@@ -261,8 +410,30 @@ CREATE INDEX idx_orders_status
 CREATE INDEX idx_payments_order_id
     ON payments (order_id);
 
+CREATE INDEX idx_revisions_content ON content_revisions(content_id, created_at);
+
 CREATE UNIQUE INDEX idx_users_site_email
     ON users (site, email);
+
+CREATE INDEX idx_workflow_admission ON workflow_runs(site,agent,token_id,phase,flow,due,id);
+
+CREATE INDEX idx_workflow_delivery ON workflow_runs(site,agent,token_id,flow,phase,updated);
+
+CREATE INDEX idx_workflow_due ON workflow_runs(site,phase,due);
+
+CREATE INDEX idx_workflow_events ON workflow_schedules(site,event_type,enabled);
+
+CREATE INDEX idx_workflow_evidence ON workflow_metrics(run_id,observed);
+
+CREATE INDEX idx_workflow_inbox ON workflow_tasks(assignee,expires,run_id);
+
+CREATE INDEX idx_workflow_metric_lookup ON workflow_metrics(metric,observed);
+
+CREATE INDEX idx_workflow_metric_time ON workflow_metrics(run_id,observed,event_id);
+
+CREATE INDEX idx_workflow_report ON workflow_runs(site,created,flow);
+
+CREATE INDEX idx_workflow_step_event ON workflow_history(run_id,operation,revision);
 
 CREATE TRIGGER contents_fts_ad AFTER DELETE ON contents BEGIN
     INSERT INTO contents_fts(contents_fts, rowid, title, summary, slug, payload)

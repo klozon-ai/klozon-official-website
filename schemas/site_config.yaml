@@ -15,3 +15,13 @@ fields:
   capabilities:
     type: object
     description: Feature flags map (auth, commerce, leadForm, aiSupport)
+  brandName:
+    type: string
+  siteType:
+    type: string
+  headerNav:
+    type: json
+  footerNav:
+    type: json
+  navigation:
+    type: json
