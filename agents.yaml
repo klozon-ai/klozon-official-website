@@ -1,0 +1,120 @@
+{
+  "agents": [
+    {
+      "name": "web-runner",
+      "role": "reader",
+      "allowedSites": [
+        "klozon-website-project"
+      ],
+      "allowedTypes": [
+        "page"
+      ],
+      "extraPermissions": [
+        "workflow:read",
+        "workflow:run"
+      ],
+      "deniedPermissions": [
+        "db:*",
+        "agent:manage",
+        "schema:write",
+        "token:manage"
+      ]
+    },
+    {
+      "name": "web-research",
+      "role": "reader",
+      "allowedSites": [
+        "klozon-website-project"
+      ],
+      "allowedTypes": [
+        "page"
+      ],
+      "extraPermissions": [
+        "workflow:task"
+      ],
+      "deniedPermissions": [
+        "db:*",
+        "agent:manage",
+        "schema:write",
+        "token:manage"
+      ]
+    },
+    {
+      "name": "web-growth",
+      "role": "reader",
+      "allowedSites": [
+        "klozon-website-project"
+      ],
+      "allowedTypes": [
+        "page"
+      ],
+      "extraPermissions": [
+        "workflow:task"
+      ],
+      "deniedPermissions": [
+        "db:*",
+        "agent:manage",
+        "schema:write",
+        "token:manage"
+      ]
+    },
+    {
+      "name": "web-writer",
+      "role": "drafter",
+      "allowedSites": [
+        "klozon-website-project"
+      ],
+      "allowedTypes": [
+        "page"
+      ],
+      "extraPermissions": [
+        "workflow:task"
+      ],
+      "deniedPermissions": [
+        "db:*",
+        "agent:manage",
+        "schema:write",
+        "token:manage"
+      ]
+    },
+    {
+      "name": "web-gate",
+      "role": "reader",
+      "allowedSites": [
+        "klozon-website-project"
+      ],
+      "allowedTypes": [
+        "page"
+      ],
+      "extraPermissions": [
+        "workflow:approve"
+      ],
+      "deniedPermissions": [
+        "db:*",
+        "agent:manage",
+        "schema:write",
+        "token:manage"
+      ]
+    },
+    {
+      "name": "web-observer",
+      "role": "reader",
+      "allowedSites": [
+        "klozon-website-project"
+      ],
+      "allowedTypes": [
+        "page"
+      ],
+      "extraPermissions": [
+        "workflow:observe",
+        "workflow:measure"
+      ],
+      "deniedPermissions": [
+        "db:*",
+        "agent:manage",
+        "schema:write",
+        "token:manage"
+      ]
+    }
+  ]
+}

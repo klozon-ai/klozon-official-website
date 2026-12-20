@@ -1,0 +1,14 @@
+{
+  "modules": {
+    "page-review": {
+      "version": "1.0.0",
+      "source": "local",
+      "digest": "sha256:b2050c8ebdcc865c1468b62215ee44a4a7db1acd6d111c5f63242c7a28b46d8d"
+    },
+    "seo-audit": {
+      "version": "1.0.0",
+      "source": "local",
+      "digest": "sha256:b1a0ffb83432c21d3a041fdc07e1c7f28bcc862cec34318b457dd3360900c396"
+    }
+  }
+}

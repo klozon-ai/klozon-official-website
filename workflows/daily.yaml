@@ -1,0 +1,12 @@
+schemaVersion: 1
+name: daily
+agent: web-runner
+budget: 6
+cron: "0 8 * * *"
+timezone: Asia/Shanghai
+steps:
+  - id: checks
+    task: web-research
+    reviewer: web-gate
+    params: {brief: "Check release drift, bilingual coverage and broken links. Return commit and report reference."}
+    output: {type: string}

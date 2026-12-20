@@ -1,0 +1,29 @@
+schemaVersion: 1
+name: editorial
+agent: web-runner
+budget: 12
+cron: "0 9 * * 1"
+timezone: Asia/Shanghai
+inputs:
+  topic: {type: string, default: "Review CLI, SDK, templates and modules against the latest release. Draft bilingual notes and a tutorial."}
+steps:
+  - id: metadata
+    run: seo-audit.audit
+    params: {maxTitle: 60, maxDescription: 160}
+  - id: pages
+    run: page-review.audit
+    params: {maxTitle: 60}
+  - id: review
+    reviewer: web-gate
+    parallel:
+      web-research:
+        params: {brief: "${input.topic}"}
+        output: {type: string}
+      web-growth:
+        params: {seo: "${metadata}", pages: "${pages}"}
+        output: {type: string}
+  - id: draft
+    task: web-writer
+    reviewer: web-gate
+    params: {evidence: "${review.web-research}", findings: "${review.web-growth}"}
+    output: {type: string}
