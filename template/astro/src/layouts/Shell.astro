@@ -2,7 +2,7 @@
 import '../styles/portal.css';
 import Footer from '../components/Footer.astro';
 import release from '../lib/release.json';
-import { menu } from '../lib/klozon';
+import PrimaryNav from '../components/PrimaryNav.astro';
 import { absoluteUrl } from '../lib/seo';
 interface Props {
   locale: 'zh' | 'en';
@@ -12,8 +12,7 @@ interface Props {
 }
 const { locale, title, description, path } = Astro.props;
 const zh = locale === 'zh',
-  prefix = zh ? '' : '/en',
-  nav = await menu(locale, Astro.isPrerendered);
+  prefix = zh ? '' : '/en';
 const url = (p: string) => absoluteUrl(p, Astro.site);
 const enPath = path === '/' ? '/en' : '/en' + path;
 const canonical = url(zh ? path : enPath);
@@ -92,13 +91,7 @@ const schema = [
           <img src="/mark.svg" alt="" width="31" height="31" />
           Klozon
         </a>
-        <nav id="primary" aria-label={zh ? '主导航' : 'Main'}>
-          {nav.map(([id, name]) => (
-            <a aria-current={path.split('/')[1] === id ? 'page' : undefined} href={prefix + '/' + id}>
-              {name}
-            </a>
-          ))}
-        </nav>
+        <PrimaryNav {locale} {path} />
         <div class="tools">
           <a class="find" aria-label={zh ? '搜索文档' : 'Search docs'} href={prefix + '/docs#search'}>
             <svg
@@ -124,11 +117,12 @@ const schema = [
           </a>
           <button
             id="burger"
-            aria-label={zh ? '展开导航' : 'Open menu'}
+            aria-label={zh ? '导航菜单' : 'Navigation menu'}
             aria-controls="primary"
             aria-expanded="false"
           >
-            ☰
+            <span aria-hidden="true">☰</span>
+            <span aria-hidden="true">×</span>
           </button>
         </div>
       </div>
@@ -143,15 +137,6 @@ const schema = [
         try {
           localStorage.setItem('theme', root.dataset.theme);
         } catch {}
-      });
-      const burger = document.querySelector('#burger')!;
-      function toggle(open: boolean) {
-        burger.setAttribute('aria-expanded', String(open));
-        document.querySelector('.top')?.classList.toggle('open', open);
-      }
-      burger.addEventListener('click', () => toggle(burger.getAttribute('aria-expanded') !== 'true'));
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') toggle(false);
       });
       document.querySelector('#language')?.addEventListener('click', (e) => {
         const el = e.currentTarget as HTMLAnchorElement;
