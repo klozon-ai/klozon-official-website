@@ -11,7 +11,8 @@
       ],
       "extraPermissions": [
         "workflow:read",
-        "workflow:run"
+        "workflow:run",
+        "workflow:schedule"
       ],
       "deniedPermissions": [
         "db:*",

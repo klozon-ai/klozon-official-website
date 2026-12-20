@@ -47,7 +47,7 @@ def main():
     KEYS.mkdir(mode=0o700,parents=True,exist_ok=False)
     for a in ROSTER:
         name=a['name']
-        data=call('agent','register','--name',name,'--role',a['role'],'--sites',SITE,'--types','page','--emit-token','--ttl','24h')
+        data=call('agent','register','--name',name,'--role',a['role'],'--sites',SITE,'--types','page','--emit-token','--ttl','2160h')
         with (KEYS/name).open('x') as f:
             f.write(data['token']['token'])
         for perm in a['deniedPermissions']:

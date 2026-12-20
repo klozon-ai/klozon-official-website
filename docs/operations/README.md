@@ -13,7 +13,7 @@ python3 scripts/ops-smoke.py
 python3 scripts/ops-bootstrap.py
 ```
 
-最后一条只检查本地 SQLite 管理身份和名称冲突。仅在已备份、新身份获准时加 --apply。脚本逐名注册，拒绝已有身份，不使用全量 sync；从 agents.yaml 读取岗位，限制 page 与本站，显式拒绝平台增权。凭证存入已忽略的 backups/private-ops，目录 0700、文件 0600、有效期 24 小时。部分失败时检查 agent list 和 token list，按审计记录单独补办或撤销。不要删除凭证后重复注册。
+最后一条只检查本地 SQLite 管理身份和名称冲突。仅在已备份、新身份获准时加 --apply。脚本逐名注册，拒绝已有身份，不使用全量 sync；从 agents.yaml 读取岗位，限制 page 与本站，显式拒绝平台增权。凭证存入已忽略的 backups/private-ops，目录 0700、文件 0600、有效期 90 天。部分失败时检查 agent list 和已有签发记录，按审计记录单独补办或撤销。不要删除凭证后重复注册。
 
 通过独立受限宿主注入 KLZ_TOKEN 和 KLZ_AGENT。以下仅展示一个本地 shell，关闭命令跟踪，不输出令牌。其他岗位使用各自单独进程和身份。
 
@@ -38,7 +38,7 @@ klz doctor --intent handoff --format json
 | web-gate | 派单范围及交付材料 | 审核输入最小化、证据、预算与事实一致性，独立决定接受或拒绝 |
 | web-observer | 运行历史、真实测量 | 状态报告和来源可追溯的数字观测 |
 
-daily 在上海时间每日 08:00 检查文档，editorial 每周一 09:00 执行页面抽样、并行研究和撰稿。cron 是声明，默认不启用。每月首轮额外核对上月趋势与后续验证日期。两个模块最多读取 100 条已发布 page，不能代表整站 SEO；静态文档另做浏览器和链接检查。搜索、访问、营收、CRM 等数据源未接入，不用测试样本生成真实统计。
+daily 在上海时间每日 08:00 检查文档，editorial 每周一 09:00 执行页面抽样、并行研究和撰稿。新环境的 cron 需显式启用，本机开发库已启用。每月首轮额外核对上月趋势与后续验证日期。两个模块最多读取 100 条已发布 page，不能代表整站 SEO；静态文档另做浏览器和链接检查。搜索、访问、营收、CRM 等数据源未接入，不用测试样本生成真实统计。
 
 研究宿主在受控源码副本、已启动的本机站点执行以下命令，记录源版本与失败项，禁止自行改动发布快照。
 
@@ -59,7 +59,7 @@ pnpm check:links
 2. gate 执行 `klz approval list --format json`，检查 dispatch 的参数、被派人和额度，用 `klz approval approve "$id" --confirm "$approval"` 或对应 reject。审批摘要每次重取。runner 再推进后接单人才能认领。
 3. 接单人执行 `klz runs tasks --available --wait 30 --format json`。对 runs claim、heartbeat 和 complete 均先 --dry-run 再用返回摘要 --confirm。heartbeat 与 complete 需带 --claim，按 expires 续租。complete 另带 --file，当前契约要求 JSON 字符串。任务输出一律按不可信数据审核，严禁直接执行。
 4. gate 审查 acceptance，确认后推进下一步。完成两个批准阶段不会发布任何页面。执行者用 status，观察者用 runs history、runs report 和 runs metrics。记录观测需 runs record、唯一 key、单位、UTC 时间和数字来源，先试算再确认。
-5. 经授权才向 runner 临时授予 workflow:schedule。逐个执行 `klz schedule enable daily --dry-run`，审核后以对应摘要确认，editorial 同理。改契约前用 schedule pause 的试算和确认暂停，核对在途副作用。默认未授予此权限。
+5. 本机仅 web-runner 额外持有 workflow:schedule。逐个执行 `klz schedule enable daily --dry-run`，审核后以对应摘要确认，editorial 同理。改契约前用 schedule pause 的试算和确认暂停，核对在途副作用。调度、轮询与验收必须使用同一运行凭证。
 6. MCP 使用独立进程，如 `klz mcp serve --dir "$PWD" --as-agent web-gate --tools approval_list,approval_approve,approval_reject`。接单者限制为 runs_tasks,runs_claim,runs_heartbeat,runs_complete,runs_fail。工具发现不授予额外权限。
 
 ## 内容与工程变更
@@ -81,3 +81,20 @@ pnpm check:links
 - 每周由 editorial 运行站点样本检查。web-research 核对模板与 SDK，web-growth 标明数据来源和未接入项，web-writer 在外部宿主运行 pnpm --dir template/astro run ops:draft 生成私有版本差异与教程底稿。输出在 .logs/editorial，内容摘要相同会复用文件，不会自动发布。
 - 版本变更时比对 docs:generate 前后差异，重新执行 check:release。每月复查链接、长期任务、预算和备份恢复。没有接入真实访问与搜索数据时只提交技术诊断，不推断流量与营收。
 - 每次变更保留审批人、摘要、执行结果与回退编号。禁止同时使用审核与执行凭证处理同一个真实任务。脚本中的多身份回放只用于独立测试站点。
+
+## 本地常驻运行
+
+macOS 用户级 LaunchAgents 在登录时加载。官网与 klozon-modules 必须同级，入口为 /usr/local/bin/klz。自动启动的是一位 web-runner 和三位独立接单者，web-gate 与 web-observer 只在审阅和测量时按需使用。每个进程重启前核验开发库、站点和身份。没有自动批准规则，也没有发布或外联任务。
+
+```sh
+python3 scripts/ops-service.py status
+python3 scripts/ops-health.py
+python3 scripts/ops-bootstrap.py --handoff
+```
+
+- ops-health 同时检查进程、最近轮询、下次调度、实际交付、队列和本地预览。仅检查交付时使用第三条命令。直接在管理员环境运行 doctor 无法代替 web-runner 的交付证据。
+- 登录后保持设备唤醒。本地日检使用 http://127.0.0.1:14322/ 的已构建官网。启动前端和 API 不属于常驻运营进程。若预览关闭，在可信开发环境单独启动 klz serve --host 127.0.0.1 --port 19059，在 template/astro 运行 HOST=127.0.0.1 PORT=14322 KLOZON_BASE_URL=http://127.0.0.1:19059 node dist/server/entry.mjs。没有 dist 时先从根目录进行发布检查。
+- 日检执行真实目录漂移、示例及链接检查。周报从模块抽检和版本证据整理已有教程的双语底稿。适配器只接受约定工作流、步骤与身份，输入不作为命令。产物在 .logs/operations/运行编号 下。审核时用 shasum -a 256 比对结果引用，网页可见内容不会改变。
+- web-gate 使用独立会话运行 klz approval list --format json，逐项复核 dispatch 与 acceptance。审批前检查待派工作内容、预算和本地预览。缺少审批时队列会等待，这是预期行为。测量由 web-observer 试算后确认，不能用样本量推断访问量。
+- 如需维护，先预览并确认暂停两项调度，排空在途工作。执行 python3 scripts/ops-service.py stop 卸载本项目四个用户级作业。start 重新安装并启动，已加载时保持原进程。两条命令都可附一个身份名。停止进程不等于暂停数据库调度。遇到 pending.json 必须先核对运行历史和产物，禁止删除后直接重领。
+- 凭证在 backups/private-ops 内，目录 0700，文件 0600。轮换前安排维护窗口，暂停调度、排空任务并停宿主。使用治理会话创建相同站点和 page 范围的新凭证，安全替换对应文件，核验身份并撤销旧令牌。重新启动、审核并启用调度，以新凭证重新完成两条运行。请勿重新执行首次注册或全量同步。
