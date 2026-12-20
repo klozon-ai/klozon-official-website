@@ -1,0 +1,632 @@
+---
+import CampScene from './CampScene.astro';
+import { icons } from '../../lib/navigation';
+import type { Locale } from '../../lib/i18n';
+interface Props {
+  locale: Locale;
+}
+const t = (zh: string, en: string) => (Astro.props.locale === 'zh' ? zh : en);
+const moments = [
+  {
+    id: 'company',
+    icon: icons.browser,
+    title: t('搭建官网', 'Build a site'),
+    request: t(
+      '我们在湖边开了一家露营地。帮我做个官网，让带孩子的家庭能看到营位、了解设施、咨询周末空位。',
+      'We run a lakeside campsite. Build a site where families can see the pitches, check amenities and ask about weekends.',
+    ),
+    tasks: [
+      t('按家庭出游需求规划首页', 'Plan the homepage for families'),
+      t('整理营位、设施和交通信息', 'Organize pitches, facilities and directions'),
+      t('准备首页预览，等你确认', 'Prepare a preview for your review'),
+    ],
+    cta: t('我也要建官网', 'Plan my website'),
+  },
+  {
+    id: 'editorial',
+    icon: icons.pen,
+    title: t('更新内容', 'Update'),
+    request: t(
+      '这周六有亲子观星夜。帮我写一页活动介绍，提醒大家带外套。时间和费用等我确认。',
+      'We’re hosting a family stargazing night on Saturday. Draft an event page, remind guests to bring a coat and leave the time and price open.',
+    ),
+    tasks: [
+      t('提炼活动亮点和出行提醒', 'Summarize highlights and packing tips'),
+      t('标出待确认的时间和费用', 'Flag missing times and fees'),
+      t('保存草稿，保留当前官网', 'Prepare a draft, leaving the live site intact'),
+    ],
+    cta: t('帮我准备新内容', 'Plan my next update'),
+  },
+  {
+    id: 'leads',
+    icon: icons.inbox,
+    title: t('跟进咨询', 'Inquiries'),
+    request: t(
+      '帮我整理这周的咨询。先看周末想来的家庭，列出还要问清楚的事，回复写好先给我看。',
+      'Review this week’s inquiries. Start with families planning a weekend trip. List what we still need to ask and draft replies for my review.',
+    ),
+    tasks: [
+      t('核对已获授权的咨询记录', 'Check authorized inquiries'),
+      t('按出行意向标记跟进顺序', 'Prioritize by travel plans'),
+      t('拟好回复，等你审核后再发送', 'Draft a reply and wait for approval'),
+    ],
+    cta: t('帮我整理咨询', 'Organize my inquiries'),
+  },
+];
+---
+
+<div class="story-demo">
+  <div class="modes" role="group" aria-label={t('切换演示场景', 'Choose a demo')}>
+    {moments.map((m, i) => (
+      <button type="button" aria-controls={'demo-' + m.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d={m.icon} />
+        </svg>
+        {m.title}
+      </button>
+    ))}
+  </div>
+  <div class="studio">
+    {moments.map((m, i) => (
+      <div class="moment" id={'demo-' + m.id} inert={i !== 0}>
+        <div class="chat">
+          <div class="who">
+            <img src="/mark.svg" width="23" height="23" alt="" />
+            {t('AI 助手', 'AI assistant')} <span>{t('场景演示', 'Illustrative demo')}</span>
+          </div>
+          <p class="bubble">{m.request}</p>
+          <ol>
+            {m.tasks.map((task, n) => (
+              <li style={'--delay:' + (n * 0.35 + 0.4) + 's'}>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M5 10l3.5 3.5L15 6.5" />
+                </svg>
+                {task}
+              </li>
+            ))}
+          </ol>
+          <a class="action primary" href={'#' + m.id}>
+            {m.cta} <span>→</span>
+          </a>
+        </div>
+        <div class="stage">
+          <div class="window">
+            <div class="chrome">
+              <i></i>
+              <i></i>
+              <i></i>
+              <span>
+                {
+                  [
+                    t('首页预览', 'Homepage preview'),
+                    t('活动草稿', 'Event draft'),
+                    t('咨询整理', 'Inquiry review'),
+                  ][i]
+                }
+              </span>
+            </div>
+            {i !== 2 ? (
+              <div class="mock">
+                <div class="mast">
+                  <b>
+                    <svg viewBox="0 0 28 22">
+                      <path d="M2 19 12 3l9 16ZM14 19l6-10 6 10Z" />
+                    </svg>
+                    {t('松野营地', 'Pine Cove')}
+                  </b>
+                  <span>{t('营位', 'Stay')}</span>
+                  <span>{t('活动', 'Events')}</span>
+                  <span>{t('联系我们', 'Contact')}</span>
+                </div>
+                {i === 0 ? (
+                  <>
+                    <div class="poster">
+                      <CampScene />
+                      <div class="headline">
+                        <strong>
+                          {t('去湖边，', 'Lakeside days,')}
+                          <br />
+                          {t('住进山野里。', 'starlit nights.')}
+                        </strong>
+                        <span>{t('咨询周末营位', 'Ask about weekends')} ↗</span>
+                      </div>
+                    </div>
+                    <div class="perks">
+                      <span>{t('湖畔营位', 'Lake views')}</span>
+                      <span>{t('亲子体验', 'Family activities')}</span>
+                      <span>{t('到达指南', 'Directions')}</span>
+                    </div>
+                  </>
+                ) : (
+                  <div class="event">
+                    <div class="stars">
+                      <svg viewBox="0 0 500 130" preserveAspectRatio="xMidYMid slice">
+                        {Array.from({ length: 45 }, (_, n) => (
+                          <circle
+                            cx={(n * 107) % 500}
+                            cy={(n * n * 47) % 124}
+                            r={n % 3 === 0 ? 1.5 : 0.8}
+                            fill="white"
+                            opacity=".7"
+                          />
+                        ))}
+                        <path fill="#ffdf9f" d="M409 20a25 25 0 1 0 26 33 27 27 0 0 1-26-33" />
+                        <path fill="#495584" d="M0 119l181-27 58 15 88-48 73 45 100-34v60H0z" />
+                        <path fill="#202d4e" d="M0 117l125-13 168 19 106-36 101 22v21H0z" />
+                      </svg>
+                      <strong>{t('亲子观星夜', 'Family stargazing')}</strong>
+                    </div>
+                    <div class="event-copy">
+                      {t('周六，一起找北斗七星', 'Find the Big Dipper this Saturday')}
+                      <small>
+                        {t(
+                          '湖边入夜后会降温，记得为孩子带一件外套。',
+                          'Pack a warm coat for the little ones. Nights by the lake get chilly.',
+                        )}
+                      </small>
+                      <mark>{t('等你确认：集合时间、活动费用', 'Needs review · Time and price')}</mark>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div class="inquiry">
+                <b>{t('周末营位咨询', 'Weekend inquiry')}</b>
+                <span>{t('待跟进', 'To review')}</span>
+                <p>
+                  {t(
+                    '“两个大人带孩子，周末还有靠湖的营位吗？”',
+                    '“We’re two adults traveling with kids. Any lakeside pitches this weekend?”',
+                  )}
+                </p>
+                <div class="reply">
+                  <small>{t('回复草稿 · 未发送', 'Draft reply · Not sent')}</small>
+                  {t(
+                    '您好！请问计划哪天入住、住几晚？确认日期和孩子人数后，我们再帮您查询合适的营位。',
+                    'Which day would you arrive, how many nights will you stay and how many children are coming? We can then check suitable pitches.',
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+          <div class="badge">
+            <svg viewBox="0 0 24 24">
+              <path d={icons.check} />
+            </svg>
+            {t('等你确认', 'Awaiting review')}
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+<script>
+  const modes = document.querySelectorAll<HTMLButtonElement>('.story-demo .modes button');
+  modes.forEach((button) =>
+    button.addEventListener('click', () => {
+      modes.forEach((item) => {
+        item.setAttribute('aria-pressed', String(item === button));
+        document.getElementById(item.getAttribute('aria-controls')!)!.inert = item !== button;
+      });
+    }),
+  );
+</script>
+<style>
+  .story-demo {
+    max-width: 1070px;
+    margin: auto;
+    text-align: left;
+  }
+  .modes {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 5px;
+    border-radius: 40px;
+    width: fit-content;
+    margin: 0 auto 22px;
+    box-shadow: 0 3px 10px #28235408;
+  }
+  button {
+    -webkit-tap-highlight-color: transparent;
+    padding: 9px 23px;
+    border-radius: 36px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-weight: 550;
+    font-size: 15px;
+  }
+  button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  button:hover:not([aria-pressed='true']) {
+    background: var(--soft);
+    color: var(--ink);
+  }
+  svg {
+    width: 19px;
+    height: 19px;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  /* Reserve the largest preview so switching scenes doesn't move the goal picker. */
+  .studio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px;
+    border-radius: 30px;
+    background: color-mix(in srgb, var(--paper) 58%, transparent);
+    box-shadow: 0 25px 65px -26px #3a319344;
+    border: 1px solid color-mix(in srgb, var(--accent) 15%, var(--paper));
+  }
+  .moment[inert] {
+    visibility: hidden;
+  }
+  .moment[inert] :global(*) {
+    animation: none;
+  }
+  .moment {
+    grid-area: 1/1;
+    display: grid;
+    grid-template-columns: 41% 59%;
+    border-radius: 22px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .chat {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: clamp(24px, 2.5vw, 34px);
+    font-size: 15px;
+    min-height: 395px;
+    justify-content: center;
+  }
+  .who {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 8px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    font-size: 17px;
+  }
+  .who span {
+    font-size: 12px;
+    margin-left: auto;
+    color: var(--muted);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .bubble {
+    padding: 14px 18px;
+    margin: 22px 0 16px;
+    line-height: 1.75;
+    border-radius: 15px 15px 3px 15px;
+    background: color-mix(in srgb, var(--accent) 8%, var(--paper));
+    animation: enter 0.45s both;
+  }
+  ol {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 0;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    animation: enter 0.45s var(--delay) both;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  li svg {
+    color: var(--good);
+    background: color-mix(in srgb, var(--good) 11%, var(--paper));
+    border-radius: 50%;
+  }
+  .action {
+    margin-top: 4px;
+    min-height: 42px;
+    border-radius: 30px;
+  }
+  .stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 28px 9% 50px 7%;
+    background-color: color-mix(in srgb, var(--accent) 6%, var(--paper));
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--accent) 14%, transparent) 0.9px,
+      transparent 1px
+    );
+    background-size: 16px 16px;
+  }
+  .window {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+    color: #193a35;
+    border: 1px solid #1b224f1a;
+    box-shadow: 0 18px 42px -16px #241e7850;
+    animation: enter 0.65s 0.3s both;
+    container-type: inline-size;
+  }
+  .chrome {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 30px;
+    gap: 5px;
+    padding: 0 13px;
+    border-bottom: 1px solid #ededf0;
+    color: #626373;
+    font-size: 11px;
+    background: #fbfbfd;
+  }
+  .chrome i {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #d4d4df;
+  }
+  .chrome span {
+    position: absolute;
+    inset-inline: 25%;
+    text-align: center;
+  }
+  .mast,
+  .mast b,
+  .perks {
+    display: flex;
+    align-items: center;
+  }
+  .mast {
+    gap: 5%;
+    font-size: 2.35cqw;
+    padding: 2.3% 5%;
+  }
+  .mast b {
+    margin-right: auto;
+    gap: 6px;
+    font-family: Georgia, serif;
+    font-size: 3.2cqw;
+  }
+  .mast svg {
+    width: 5cqw;
+    height: auto;
+  }
+  .poster {
+    position: relative;
+  }
+  .headline {
+    position: absolute;
+    top: 20%;
+    left: 7%;
+    color: #fff;
+  }
+  .headline strong,
+  .stars strong {
+    font:
+      600 6cqw/1.25 Georgia,
+      serif;
+    letter-spacing: -0.03em;
+  }
+  .headline span {
+    display: block;
+    width: fit-content;
+    background: #fff7db;
+    color: #233d32;
+    padding: 1.4cqw 2.6cqw;
+    border-radius: 30px;
+    font-size: 2.3cqw;
+    margin-top: 4cqw;
+  }
+  .perks {
+    padding: 3.1% 0;
+    justify-content: space-around;
+    font-size: 2.55cqw;
+    font-weight: 600;
+  }
+  .badge {
+    position: absolute;
+    bottom: 12px;
+    right: 5%;
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: 0 7px 22px #24235b1a;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    animation: enter 0.5s 1.6s both;
+  }
+  .badge svg {
+    color: var(--good);
+  }
+  .event {
+    font-size: 3.6cqw;
+    font-weight: 600;
+  }
+  .stars {
+    position: relative;
+    background: #323769;
+  }
+  .stars svg {
+    display: block;
+    width: 100%;
+    height: 30cqw;
+    stroke: none;
+  }
+  .stars strong {
+    position: absolute;
+    left: 6%;
+    top: 27%;
+    color: white;
+  }
+  .event-copy {
+    padding: 4% 6% 6%;
+  }
+  .event small,
+  .event mark {
+    font-size: 2.85cqw;
+    display: block;
+    margin-top: 1.2cqw;
+    font-weight: 400;
+  }
+  .event mark {
+    color: #79511b;
+    background: #fff1cd;
+    padding: 1.2cqw 2cqw;
+    width: fit-content;
+    border-radius: 6px;
+    margin-top: 3cqw;
+    animation: enter 0.7s 1s both;
+  }
+  .inquiry {
+    padding: 7% 7% 10%;
+    color: #232640;
+    font-size: 3.3cqw;
+  }
+  .inquiry b {
+    font-size: 4cqw;
+  }
+  .inquiry span {
+    float: right;
+    font-size: 2.5cqw;
+    padding: 1cqw 2cqw;
+    color: #285044;
+    background: #dff7ed;
+    border-radius: 6px;
+  }
+  .inquiry p {
+    color: #53536a;
+    margin: 4% 0;
+  }
+  .reply {
+    padding: 4% 5%;
+    background: #f3f3ff;
+    border-radius: 10px;
+    animation: enter 0.6s 0.85s both;
+  }
+  .reply small {
+    display: block;
+    color: #4b43bc;
+    margin-bottom: 2%;
+    font-weight: 600;
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(11px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @media (max-width: 850px) {
+    .moment {
+      grid-template-columns: 1fr;
+    }
+    .chat {
+      display: contents;
+    }
+    .who {
+      padding: 20px 20px 0;
+    }
+    .chat .bubble {
+      margin: 14px 18px 18px;
+    }
+    .stage {
+      grid-row: 3;
+    }
+    .chat ol {
+      margin: 16px 20px 4px;
+    }
+    .chat .action {
+      margin: 4px 18px 18px;
+      justify-content: center;
+    }
+    .stage {
+      padding: 25px 7% 48px;
+    }
+    .window {
+      max-width: 500px;
+    }
+    .badge {
+      bottom: 8px;
+    }
+    .modes {
+      margin-bottom: 20px;
+    }
+  }
+  @media (max-width: 550px) {
+    .studio {
+      padding: 4px;
+      border-radius: 22px;
+    }
+    .moment {
+      border-radius: 18px;
+    }
+    .chat {
+      font-size: 14px;
+    }
+    .modes {
+      width: 100%;
+      gap: 2px;
+    }
+    .modes button {
+      font-size: 13px;
+      flex: 1;
+      padding: 8px 0;
+      gap: 4px;
+      line-height: 1.3;
+      min-height: 38px;
+    }
+    .modes svg {
+      width: 15px;
+      height: 15px;
+    }
+    .chat .bubble {
+      margin: 12px 16px 16px;
+      padding: 12px 14px;
+    }
+    li {
+      font-size: 13px;
+    }
+    .stage {
+      padding: 16px 5% 42px;
+    }
+    .badge {
+      font-size: 12px;
+      padding: 6px 10px;
+    }
+    .action {
+      font-size: 14px;
+    }
+    .who {
+      font-size: 15px;
+    }
+    .chrome {
+      height: 21px;
+      font-size: 9px;
+    }
+  }
+</style>

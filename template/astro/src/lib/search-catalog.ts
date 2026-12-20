@@ -2,6 +2,7 @@ import type { Locale } from './i18n';
 import type { Entry } from './site-search';
 import { products } from './products';
 import { labels, templates, modules } from './eco';
+import { briefs } from './solution-prompts';
 import { panels } from './navigation';
 
 // Documentation and CLI records already live in each locale's docs/search.json.
@@ -116,8 +117,17 @@ export function catalog(locale: Locale): Entry[] {
       detail(item.name),
       item.actions.map((a) => item.name + '.' + a.id + ' ' + a.permission).join(' '),
     );
+  const goals = briefs(locale);
   for (const column of nav.solutions.columns)
-    for (const item of column.items)
-      add('solutions', item.href, item.label, item.detail, column.heading);
+    for (const item of column.items) {
+      const plan = goals[item.href.split('#')[1] as keyof typeof goals];
+      add(
+        'solutions',
+        item.href,
+        plan.goal,
+        plan.result,
+        [column.heading, item.label, item.detail, plan.materials].join(' '),
+      );
+    }
   return entries;
 }

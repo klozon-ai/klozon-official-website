@@ -1,330 +1,585 @@
 ---
 import { homepage } from '../../lib/klozon';
+import { panels, icons } from '../../lib/navigation';
+import { briefs } from '../../lib/solution-prompts';
+import { guides } from '../../lib/solution-guides';
+import Story from '../../components/solutions/Story.astro';
 import Shell from '../../layouts/Shell.astro';
-import '../../styles/eco.css';
 const locale = Astro.params.lang === 'en' ? 'en' : 'zh';
 const t = (zh: string, en: string) => (locale === 'zh' ? zh : en);
 const prefix = t('', '/en');
-const title =
-  (await homepage(locale).catch(() => null))?.copy.solutions ??
-  t('从业务目标选择方案', 'Choose a path by goal');
-const description = t(
-  '先确定交付物，再组合模板、模块和独立服务。以下是可搭建的方案，每项都列出了仍需配置的部分。',
-  'Define a deliverable first, then combine templates, modules and services. These implementation paths show what each setup still needs.',
+const title = t(
+  '用 AI 建站与运营网站 · Klozon 解决方案',
+  'AI website building and operations · Klozon solutions',
 );
-const scenarios = [
-  [
-    'company',
-    t('企业官网', 'Company website'),
-    'corporate-standard',
-    ['page-review'],
-    'fullstack',
-    'tutorials/company',
-    t(
-      '用产品分类组织目录，从详情页引导读者发起询盘。让 Agent 检查产品摘要，提交修订交由发布者复核。',
-      'Group products into categories and guide readers from detail pages to inquiries. Have an agent check summaries and submit revisions for publisher review.',
-    ),
-    t(
-      '配置表单契约、隐私告知与处理身份。使用测试询盘确认待处理记录仅授权人员可见。',
-      'Configure intake, privacy notices and the handling identity. Send a test inquiry and verify only authorized staff can see pending records.',
-    ),
-  ],
-  [
-    'saas',
-    t('SaaS 产品网站', 'SaaS marketing site'),
-    'saas-landing',
-    ['seo-audit'],
-    'growth',
-    'content',
-    t(
-      '用功能、价格和版本记录解释套餐。每次发布前检查标题和摘要，让运营审核页面修订。',
-      'Explain plans through features, pricing and release notes. Audit metadata and review revisions before each launch.',
-    ),
-    t(
-      '对齐 page 的 SEO 字段。试用注册和计费由产品服务处理，逐个验证套餐按钮的目标地址。',
-      'Map page SEO fields. Use your product service for trials and billing, then verify each plan link.',
-    ),
-  ],
-  [
-    'docs',
-    t('开发者文档', 'Developer documentation'),
-    'docs-blog',
-    [],
-    'fullstack',
-    'tutorials/website',
-    t(
-      '将技术参考与代码一起提交。让 Agent 从正式命令目录生成参数表，用站点内容模型维护发布说明。',
-      'Commit technical references with source. Generate flag tables from the released CLI catalog and manage release announcements as site content.',
-    ),
-    t(
-      '补充版本化路径、搜索索引和示例检查。让新环境按文档完成一次构建，核对双语锚点。',
-      'Add versioned routes, search indexing and example tests. Build in a clean environment using the guide and verify localized anchors.',
-    ),
-  ],
-  [
-    'knowledge',
-    t('内容与知识站', 'Knowledge publishing'),
-    'docs-blog',
-    ['page-review'],
-    'growth',
-    'tutorials/publication',
-    t(
-      '为文章定义主题与发布状态，按主题组织长文和短讯。将页面检查动作适配到文章模型。',
-      'Define topics and publication states for articles. Group essays and updates by topic. Adapt the page review action to the article model.',
-    ),
-    t(
-      '更新读取字段和类型权限。用一篇草稿和一篇公开文章验证列表、检索和关联查询的可见性。',
-      'Adapt read fields and type permissions. Compare a draft and a published article across lists, search and related queries.',
-    ),
-  ],
-  [
-    'commerce',
-    t('电商独立站', 'Independent storefront'),
-    'ecommerce-store',
-    ['revenue'],
-    'fullstack',
-    'tutorials/service',
-    t(
-      '用模板陈列商品，内容走 core，购物和订单走 storefront 与独立 klz-shop。按币种复核已结算流水。',
-      'Use core for the catalog. Route shopping and orders through storefront and the separate klz-shop service. Reconcile settled transactions per currency.',
-    ),
-    t(
-      '需要独立部署、凭证、支付配置与结算数据源。在隔离环境验证库存、回调幂等和退款，不进行真实扣款。',
-      'Requires service deployment, credentials, payment setup and a settlement feed. Verify inventory, callback idempotency and refunds without live charges.',
-    ),
-  ],
-  [
-    'fleet',
-    t('多品牌运营', 'Multi-brand operations'),
-    '',
-    [],
-    'orchestrator',
-    'security/fleet',
-    t(
-      '每个品牌使用独立工作区、数据库和身份。把相同的巡检目标分发至各站点，按站点汇总结果。',
-      'Give each brand an isolated workspace, database and identity. Distribute a common review goal and aggregate per-site outcomes.',
-    ),
-    t(
-      '配置 fleet 清单与每站凭证。先预检一个分组，确认单站失败不会被当成全组成功。',
-      'Configure fleet inventory and per-site credentials. Preflight one group and confirm a failed site remains visible in group results.',
-    ),
-  ],
-  [
-    'editorial',
-    t('AI 内容运营', 'AI editorial operations'),
-    '',
-    ['page-review'],
-    'growth',
-    'tutorials/agent',
-    t(
-      '抽查已发布页面的摘要。新内容用草稿，已有页面用修订，审阅隔离预览后再交给发布者。',
-      'Sample published page summaries. Use drafts for new material and revisions for existing pages. Review isolated previews before publisher handoff.',
-    ),
-    t(
-      '配置外部 Agent 宿主与独立发布身份。核验草稿不出现在公开 API，演练恢复旧版本。',
-      'Configure an external agent host and separate publisher. Verify drafts stay out of public APIs and rehearse restoring an older revision.',
-    ),
-  ],
-  [
-    'discovery',
-    t('SEO 与 AI 检索', 'SEO and AI discovery'),
-    '',
-    ['seo-audit'],
-    'growth',
-    'tutorials/adapt',
-    t(
-      '从元数据缺失报告生成修订清单。站点构建时输出规范链接、双语站点地图与 Markdown 索引。',
-      'Turn missing metadata into a revision list. Generate canonical links, bilingual sitemaps and a Markdown index at build time.',
-    ),
-    t(
-      '需要站点级渲染和抓取检查。抽检返回的 HTML 与索引链接。没有搜索数据时不推断排名变化。',
-      'Implement rendering and crawl checks in the site. Inspect HTML responses and index links. Measure ranking changes only with real search data.',
-    ),
-  ],
-  [
-    'leads',
-    t('线索复核与跟进', 'Lead review and follow-up'),
-    'agency-services',
-    ['lead-triage', 'crm', 'outreach'],
-    'growth',
-    'modules',
-    t(
-      '将授权表单转成匿名意向信号，按优先级人工复核。根据同意状态、退订和冷却期生成候选队列。',
-      'Convert authorized submissions to anonymous intent signals, prioritize human review and filter candidates by consent, opt-outs and cooldown.',
-    ),
-    t(
-      'CRM 写回与发送需独立审批及连接器。用虚构数据确认退订者被排除，重复请求不会重复发送。',
-      'CRM writes and delivery need separate approval and connectors. Test suppression and deduplication with synthetic data.',
-    ),
-  ],
-  [
-    'conversion',
-    t('转化分析与优化', 'Conversion analysis'),
-    '',
-    ['analytics', 'funnel-review', 'cmo'],
-    'growth',
-    'workflows/metrics',
-    t(
-      '按渠道汇总匿名会话，再为同一批用户比较阶段流失。用相同币种和周期的活动成本制定实验建议。',
-      'Summarize anonymized sessions by channel. Compare drop-off within one cohort and propose experiments using campaign costs for one currency and period.',
-    ),
-    t(
-      '需自有采集与成本来源。检查去重、分母和预算上限。建议需人工审核，模块不购买流量。',
-      'Supply instrumentation and cost data. Check duplicates, denominators and budget caps. Review proposals manually. Modules do not buy traffic.',
-    ),
-  ],
-  [
-    'team',
-    t('多 Agent 运营团队', 'Multi-agent operations'),
-    '',
-    [],
-    'orchestrator',
-    'tutorials/team',
-    t(
-      '用 team 工作流拆分资料核对和数据检查，由独立审核人验收后移交给汇总者。',
-      'Use the team workflow to split source checks and data review. An independent reviewer accepts results before the writer receives them.',
-    ),
-    t(
-      '配置独立身份、宿主、预算与输出契约。核对派发、心跳和验收历史，模拟一次租约到期。',
-      'Configure separate identities, hosts, budgets and output contracts. Inspect dispatch, heartbeat and acceptance history. Rehearse lease expiry.',
-    ),
-  ],
-  [
-    'custom',
-    t('自定义行业应用', 'Custom applications'),
-    '',
-    [],
-    'fullstack',
-    'tutorials/route',
-    t(
-      '从无前端工作区起步。用 Schema 定义内容，命名视图提供聚合，声明式路由在事务中修改站点自有表。',
-      'Start headless. Define content with schemas, aggregate with named views and use declarative routes to update site-owned tables in a transaction.',
-    ),
-    t(
-      '提供站点迁移、路由权限和测试数据。验证越权拒绝、失败回滚与审计。原生依赖或私有服务表交给独立服务。',
-      'Provide site migrations, route grants and test fixtures. Verify denial, rollback and audit records. Delegate native dependencies and private service tables to standalone services.',
-    ),
-  ],
-] as const;
+const description = t(
+  '想搭官网、更新内容，还是跟进客户咨询？选一个场景，把需求发给接入 Klozon 的 AI 助手，先看草稿，再决定是否发布。',
+  'Build a website, update a page or review inquiries. Choose a task, adapt a brief for your AI assistant and review the result before publishing.',
+);
+const question =
+  (await homepage(locale).catch(() => null))?.copy.solutions ??
+  t('你想让 AI 帮你做什么？', 'What would you like AI to do?');
+const cases = guides(locale);
+const plans = briefs(locale);
+const choices = panels(locale).solutions.columns.flatMap((column) => column.items);
+const review = t(
+  '先检查你是否已接入 Klozon，并告诉我需要提供哪些资料。信息不够请先问我。只给我看方案或草稿，未经确认不要发布、联系客户或执行付费操作。',
+  'First check your Klozon connection. Tell me what materials you need and ask about missing details. Share a plan or draft only. Do not publish, contact customers or incur charges without my approval.',
+);
 ---
 
 <Shell {locale} {title} {description} path="/solutions">
-  <div class="wrap eco solutions">
-    <header>
-      <small>Solutions / 12</small>
-      <h1>{title}</h1>
-      <p>{description}</p>
-    </header>
-    <div class="playbook">
-      <aside>
-        <nav aria-label={title}>
-          {scenarios.map(([id, name], i) => (
-            <a href={'#' + id}>
-              <small>{String(i + 1).padStart(2, '0')}</small>
-              {name}
-            </a>
-          ))}
-        </nav>
-      </aside>
-      <div>
-        {scenarios.map(([id, name, starter, modules, skill, guide, summary, verify], i) => (
-          <section id={id}>
-            <small>
-              {String(i + 1).padStart(2, '0')} / <a href={prefix + '/agents'}>klozon-{skill}</a>
-            </small>
-            <h2>{name}</h2>
-            <p>{summary}</p>
-            <div class="parts">
-              {starter ? (
-                <a href={prefix + '/templates/' + starter}>{starter} ↗</a>
-              ) : (
-                <span>{id === 'custom' ? 'Headless' : t('现有站点', 'Existing site')}</span>
-              )}
-              {modules.map((m) => (
-                <a href={prefix + '/modules/' + m}>{m} ↗</a>
-              ))}
-              {(id === 'commerce' || id === 'custom') && (
-                <a href={prefix + '/services'}>{t('独立服务', 'Services')} ↗</a>
-              )}
-            </div>
-            <p class="verify">
-              <strong>{t('接入与验收', 'Setup and checks')}</strong> · {verify}
-            </p>
-            <a href={prefix + '/docs/' + guide}>{t('查看实施指南', 'Read the guide')} →</a>
-          </section>
-        ))}
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="headline">
+          <span class="label">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 3Q11 12 19 13Q11 14 10 23Q9 14 1 13Q9 12 10 3ZM19 1V8M15.5 4.5H22.5" />
+            </svg>
+            {t('AI 网站助手', 'AI website assistant')}
+          </span>
+          <h1>
+            {t('说出你的需求，', 'Tell AI your goal. ')}
+            <wbr />
+            <em>{t('让 AI 帮你建站和运营', 'Build and run your site.')}</em>
+          </h1>
+          <p>
+            {t(
+              '从搭建官网到每周更新，接入 Klozon 的 AI 助手先给你看草稿，发布由你决定。',
+              'Connect your AI assistant to Klozon. Review a draft of your site or next update before it goes live.',
+            )}
+          </p>
+        </div>
+        <Story {locale} />
+        <a class="explore" href="#choose">
+          {t('找到适合我的场景', 'Find my use case')} <span>↓</span>
+        </a>
       </div>
-    </div>
-  </div>
+    </section>
+    <section class="planner wrap" id="choose">
+      <h2>{question}</h2>
+      <p class="subtitle">
+        {t(
+          '选一个目标，改成自己的需求，再复制给 AI 助手。你填写的内容不会自动发送。',
+          'Choose a goal, personalize the brief and copy it into your AI assistant.',
+        )}
+      </p>
+      <nav class="choices" aria-label={t('选择业务目标', 'Choose a goal')}>
+        {cases.map(([id]) => {
+          const item = choices.find((choice) => choice.href === '/solutions#' + id)!;
+          return (
+            <a href={'#' + id}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={icons[item.icon]} />
+              </svg>
+              {plans[id].goal}
+            </a>
+          );
+        })}
+      </nav>
+      <div class="plans">
+        {cases.map(([id, name, starter, modules, skill, guide, summary, verify]) => {
+          const plan = plans[id];
+          return (
+            <article id={id} tabindex="-1">
+              <div class="brief">
+                <div class="outcome">
+                  <span class="label">{name}</span>
+                  <h3>{plan.goal}</h3>
+                  <h4>{t('你会拿到', 'What you get')}</h4>
+                  <p>{plan.result}</p>
+                  <h4>{t('可以先准备', 'What to bring')}</h4>
+                  <p>{plan.materials}</p>
+                  <a class="jump" href="#choose">
+                    {t('换个目标', 'Change goal')} ↑
+                  </a>
+                </div>
+                <div class="compose">
+                  <label for={'request-' + id}>{t('这样告诉 AI', 'Tell your AI assistant')}</label>
+                  <textarea
+                    id={'request-' + id}
+                    rows="8"
+                    spellcheck="false"
+                  >{plan.request+'\n\n'+review}</textarea>
+                  <div class="controls">
+                    <button type="button" class="action primary" data-copy>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="8" y="8" width="13" height="13" rx="2" />
+                        <path d="M15 5V3H3v12h2" />
+                      </svg>
+                      {t('复制需求', 'Copy brief')}
+                    </button>
+                    <small role="status">
+                      {t('把【】里的内容换成你的信息', 'Replace the text in brackets.')}
+                    </small>
+                  </div>
+                </div>
+              </div>
+              <details>
+                <summary>
+                  {t('实施细节：需要哪些工具和配置？', 'Implementation details and requirements')}
+                </summary>
+                <div class="technical">
+                  <p>{summary}</p>
+                  <div class="parts">
+                    <a href={prefix + '/agents'}>klozon-{skill} ↗</a>
+                    {starter ? (
+                      <a href={prefix + '/templates/' + starter}>{starter} ↗</a>
+                    ) : (
+                      <span>{id === 'custom' ? 'Headless' : t('现有站点', 'Existing site')}</span>
+                    )}
+                    {modules.map((m) => (
+                      <a href={prefix + '/modules/' + m}>{m} ↗</a>
+                    ))}
+                    {(id === 'commerce' || id === 'custom') && (
+                      <a href={prefix + '/services'}>{t('独立服务', 'Independent services')} ↗</a>
+                    )}
+                  </div>
+                  <p>{verify}</p>
+                  <a class="jump" href={prefix + '/docs/' + guide}>
+                    {t('查看实施指南', 'Read the guide')} →
+                  </a>
+                </div>
+              </details>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+    <section class="next wrap">
+      <h2>{t('复制之后，怎么开始？', 'What happens next?')}</h2>
+      <ol>
+        {[
+          [
+            t('选好 AI 助手', 'Choose your assistant'),
+            t(
+              '打开能读写项目文件的 AI 助手，例如 Codex。让它先检查 Klozon 是否已安装，以及它能操作哪个网站。',
+              'Open an assistant with project access, such as Codex. Ask it to check whether Klozon is installed and which site it can work on.',
+            ),
+            '/docs/agents',
+            t('查看接入方法', 'Connect your assistant'),
+          ],
+          [
+            t('发送需求和资料', 'Send the brief'),
+            t(
+              '粘贴刚才的需求，补充品牌和业务信息。先让 AI 列出计划，只提供必要且允许使用的资料。',
+              'Paste your brief and add context. Ask for a plan and share only the materials needed for the task.',
+            ),
+            '/agents#prompts',
+            t('更多对话示例', 'More examples'),
+          ],
+          [
+            t('看过效果，再做决定', 'Review the result'),
+            t(
+              '在手机和电脑上看预览，核对文案、链接和联系方式。需要调整就告诉 AI，确认后再交给有权限的人发布。',
+              'Preview on desktop and mobile. Check links and details. Ask for edits before handing off to a publisher.',
+            ),
+            '/showcase/klozon',
+            t('看 Klozon 官网如何做', 'See how we do it'),
+          ],
+        ].map(([label, body, url, cta], n) => (
+          <li>
+            <span>{n + 1}</span>
+            <h3>{label}</h3>
+            <p>{body}</p>
+            <a class="jump" href={prefix + url}>
+              {cta} →
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </main>
 </Shell>
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('.choices a');
+  function update() {
+    const current = Array.from(links).find((link) => link.hash === location.hash) ?? links[0];
+    for (const link of links) {
+      if (link === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  window.addEventListener('hashchange', update);
+  update();
+  const en = document.documentElement.lang === 'en';
+  for (const editor of document.querySelectorAll<HTMLElement>('.compose')) {
+    const field = editor.querySelector('textarea')!;
+    const status = editor.querySelector('small')!;
+    const hint = status.textContent;
+    field.addEventListener('input', () => {
+      status.textContent = hint;
+    });
+    editor.querySelector('button')!.addEventListener('click', async () => {
+      if (!field.value.trim()) {
+        field.focus();
+        status.textContent = en ? 'Enter a brief first.' : '请先填写你的需求。';
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(field.value);
+        status.textContent = en
+          ? 'Copied. Paste into your AI assistant.'
+          : '已复制，粘贴给你的 AI 助手即可。';
+      } catch {
+        field.focus();
+        field.select();
+        status.textContent = en ? 'Text selected. Copy it manually.' : '已选中，请手动复制。';
+      }
+    });
+  }
+</script>
 <style>
-  .playbook {
-    display: grid;
-    grid-template-columns: 17rem minmax(0, 1fr);
-    gap: clamp(2rem, 8vw, 8rem);
+  .hero {
+    text-align: center;
+    padding: clamp(36px, 3.4vw, 56px) 0 30px;
+    background:
+      radial-gradient(
+        ellipse 74% 62% at 50% 63%,
+        color-mix(in srgb, var(--accent) 13%, transparent),
+        transparent
+      ),
+      linear-gradient(var(--paper), var(--soft) 68%, var(--paper));
   }
-  .solutions nav {
-    position: sticky;
-    top: 6rem;
-    max-height: calc(100vh - 7rem);
-    overflow: auto;
+  .headline {
+    margin-bottom: 28px;
   }
-  .solutions nav a {
-    display: flex;
+  .label {
+    font-size: 14px;
+    display: inline-flex;
     align-items: center;
-    gap: 1rem;
-    padding: 0.6rem 0.3rem;
-    border-bottom: 1px solid var(--line);
-    font-size: 0.94rem;
+    gap: 7px;
+    color: var(--accent);
+    font-weight: 600;
   }
-  .solutions section {
-    padding: 1.6rem 0 3.2rem;
-    border-top: 1px solid var(--line);
-    max-width: 47rem;
+  svg {
+    width: 19px;
+    height: 19px;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
   }
-  .solutions section:target {
-    border-color: var(--accent);
+  h1,
+  h2,
+  h3,
+  h4,
+  p {
+    margin: 0;
+    text-wrap: pretty;
   }
-  .solutions section > a {
+  h1 {
+    margin: 13px 0 18px;
+    font-size: clamp(38px, 4.5vw, 66px);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  em {
+    font-style: normal;
     color: var(--accent);
   }
-  .solutions section h2 {
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
+  .headline p,
+  .subtitle {
+    font-size: clamp(16px, 1.35vw, 19px);
+    color: var(--muted);
+    line-height: 1.75;
   }
+  .explore {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .explore span {
+    color: var(--accent);
+  }
+  .planner,
+  .next {
+    max-width: 1070px;
+    padding: 62px 0 84px;
+  }
+  h2 {
+    font-size: clamp(29px, 3.25vw, 44px);
+    letter-spacing: -0.04em;
+    line-height: 1.3;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .subtitle {
+    text-align: center;
+  }
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 34px 0 22px;
+  }
+  .choices a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 15px;
+    font-weight: 550;
+    padding: 15px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    line-height: 1.4;
+  }
+  .choices a svg {
+    color: var(--accent);
+  }
+  .choices a:is(:hover, [aria-current]) {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 6%, var(--paper));
+  }
+  article {
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    box-shadow: 0 12px 38px #17174409;
+    overflow: hidden;
+    outline-offset: 3px;
+  }
+  article:not(:first-child) {
+    display: none;
+  }
+  article:target {
+    display: block;
+  }
+  .plans:has(:target) article:first-child:not(:target) {
+    display: none;
+  }
+  .brief {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+  }
+  .outcome,
+  .compose {
+    padding: clamp(23px, 3vw, 40px);
+  }
+  .outcome {
+    background: var(--soft);
+  }
+  h3 {
+    font-size: clamp(23px, 2vw, 30px);
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+    margin-top: 14px;
+  }
+  h4 {
+    margin: 23px 0 4px;
+    font-size: 15px;
+  }
+  p {
+    color: var(--muted);
+  }
+  .jump {
+    font-size: 14px;
+  }
+  .outcome .jump {
+    display: inline-block;
+    margin-top: 25px;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    font-size: 18px;
+  }
+  textarea {
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.8;
+    resize: vertical;
+    min-height: 160px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--ink);
+    padding: 15px 18px;
+    margin: 15px 0;
+    width: 100%;
+    display: block;
+  }
+  .controls,
   .parts {
     display: flex;
-    gap: 0.45rem;
     flex-wrap: wrap;
-    margin-bottom: 1.2rem;
+    align-items: center;
+    gap: 16px;
+  }
+  .controls small {
+    color: var(--muted);
+  }
+  .controls button {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  details {
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  summary {
+    padding: 18px clamp(23px, 3vw, 40px);
+    cursor: pointer;
+    font-weight: 550;
+  }
+  .technical {
+    padding: 0 clamp(23px, 3vw, 40px) 26px;
+  }
+  .parts {
+    margin: 17px 0;
+    gap: 10px;
   }
   .parts > * {
+    padding: 5px 12px;
     background: var(--soft);
-    padding: 0.35rem 0.7rem;
-    border-radius: 5px;
-    font: 0.85rem/1.5 var(--font-mono);
+    border-radius: 8px;
   }
-  .verify {
-    border-left: 2px solid var(--line);
-    padding-left: 1rem;
+  .technical .jump {
+    display: inline-block;
+    margin-top: 16px;
   }
-  .verify strong {
-    color: var(--ink);
+  .next {
+    border-top: 1px solid var(--line);
   }
-  @media (max-width: 790px) {
-    .playbook {
+  .next ol {
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 42px;
+    list-style: none;
+    margin: 45px 0 0;
+  }
+  .next li {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+  .next li span {
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    font-weight: 650;
+    background: var(--soft);
+    color: var(--accent);
+  }
+  .next h3 {
+    font-size: 22px;
+  }
+  .next p {
+    margin: 12px 0 18px;
+  }
+  .next a {
+    margin-top: auto;
+  }
+  @media (max-width: 960px) {
+    .choices {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .next ol {
+      gap: 22px;
+    }
+  }
+  @media (max-width: 760px) {
+    .brief,
+    .next ol {
+      grid-template-columns: 1fr;
+    }
+    .choices {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .choices a {
+      gap: 8px;
+      font-size: 14px;
+      padding: 12px;
+    }
+    .planner,
+    .next {
+      padding: 42px 0 55px;
+    }
+    .outcome,
+    .compose {
+      padding: 22px;
+    }
+    .outcome .jump {
+      margin-top: 12px;
+    }
+    .next ol {
+      margin-top: 24px;
+      gap: 30px;
+    }
+    em {
       display: block;
     }
-    .solutions nav {
-      position: static;
-      max-height: none;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.4rem;
-      margin-bottom: 2rem;
+    .controls {
+      gap: 8px;
     }
-    .solutions nav a {
-      gap: 0.5rem;
-      font-size: 0.84rem;
+    .controls button {
+      justify-content: center;
+      width: 100%;
+    }
+    .controls small {
+      width: 100%;
+      text-align: center;
+    }
+    .next li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 6px 14px;
+    }
+    .next h3 {
+      margin: 0;
+    }
+    .next p,
+    .next a {
+      grid-column: 2;
+      margin: 0;
+    }
+    .headline {
+      margin-bottom: 20px;
+    }
+  }
+  @media (max-width: 550px) {
+    h1 {
+      font-size: clamp(28px, 8.4vw, 40px);
+      margin: 10px 0 14px;
+    }
+    .hero {
+      padding: 26px 0 5px;
+    }
+    .headline p {
+      font-size: 15px;
+      text-wrap: balance;
+    }
+    .choices a {
+      font-size: 13px;
+      padding: 11px 8px;
+      min-height: 50px;
+    }
+    .choices a svg {
+      width: 16px;
+    }
+    .choices {
+      margin-top: 24px;
+    }
+    textarea {
+      font-size: 16px;
+    }
+    .explore {
+      margin-top: 15px;
     }
   }
 </style>

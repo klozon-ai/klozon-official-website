@@ -4,7 +4,7 @@
   "seoTitle":"Klozon | AI Agent 原生网站与数字业务运行引擎",
   "seoDescription":"用 CLI、MCP 和 SDK 接入自托管网站。通过站点契约、权限与工作流，让多个 AI Agent 安全地协作运营。",
   "content":{
-    "zh":{"lead":"让 AI Agent","headline":"建站，也能持续运营。","intro":"Klozon 是为 AI Agent 设计的网站与数字业务运行引擎。用一套契约连接内容、模块与工作流，让每次修改都能预览、审批和追溯。","product":"从一条命令到持续运营","solutions":"从业务目标选择组件"},
-    "en":{"lead":"AI agents that","headline":"build and run sites.","intro":"Klozon is a self-hosted engine for websites and digital operations. Give agents a shared contract for content, modules and workflows, with previews, approvals and an audit trail.","product":"From a command to continuous operations","solutions":"Choose components for your use case"}
+    "zh":{"lead":"让 AI Agent","headline":"建站，也能持续运营。","intro":"Klozon 是为 AI Agent 设计的网站与数字业务运行引擎。用一套契约连接内容、模块与工作流，让每次修改都能预览、审批和追溯。","product":"从一条命令到持续运营","solutions":"你想让 AI 帮你做什么？"},
+    "en":{"lead":"AI agents that","headline":"build and run sites.","intro":"Klozon is a self-hosted engine for websites and digital operations. Give agents a shared contract for content, modules and workflows, with previews, approvals and an audit trail.","product":"From a command to continuous operations","solutions":"What would you like AI to do?"}
   }
 }

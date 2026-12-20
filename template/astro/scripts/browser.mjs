@@ -59,6 +59,13 @@ try {
       ]);
       if (layout[0] > width + 1 || layout[1] !== theme) errors.push([path, width, layout]);
       checked.push([width, path || '/']);
+      if (route === '/solutions') {
+        await page.locator('.moment:visible').evaluate((el) =>
+          el.getAnimations({ subtree: true }).forEach((a) => {
+            a.finish();
+          }),
+        );
+      }
       if (
         (width === 1440 || width === 390) &&
         ['/', '/product', '/templates', '/docs', '/modules', '/agents', '/solutions'].includes(route)
