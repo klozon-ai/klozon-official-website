@@ -194,7 +194,7 @@ const entries = [
     '只在可信站点运行构建和样例。检查结果不等于已上线，目标环境另行注入凭证。',
     'Only run builds and fixtures on trusted sites. Checks do not deploy. Inject credentials at the destination.',
   ],
-];
+] as const;
 export const products = entries.map(
   ([id, zh, en, cn, summary, flow, command, permission, doc, note, limit]) => ({
     id,

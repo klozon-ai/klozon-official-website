@@ -75,6 +75,13 @@ try {
         }
         await page.evaluate(() => window.scrollTo(0, 0));
       }
+      if (route === '/product' || route === '/product/schema') {
+        await page.locator('[data-case]').evaluate((el) =>
+          el.getAnimations({ subtree: true }).forEach((a) => {
+            a.finish();
+          }),
+        );
+      }
       if (route === '/solutions') {
         await page.locator('.moment:visible').evaluate((el) =>
           el.getAnimations({ subtree: true }).forEach((a) => {

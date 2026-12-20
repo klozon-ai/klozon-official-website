@@ -1,0 +1,229 @@
+---
+import type { Locale } from '../../lib/i18n';
+import { stories, type Feature } from '../../lib/product-stories';
+import Bouquet from './Bouquet.astro';
+interface Props {
+  locale: Locale;
+  ids: Feature[];
+}
+const { locale, ids } = Astro.props;
+const t = (zh: string, en: string) => (locale === 'zh' ? zh : en);
+const data = stories(locale);
+const shops = {
+  bakery: t('街角面包店', 'Corner Bakery'),
+  flowers: t('春日花店', 'Flora Studio'),
+  camp: t('松野营地', 'Pine Cove'),
+};
+---
+
+<div data-case class="w-full min-w-0 text-left">
+  {ids.length > 1 && (
+    <div
+      class="mx-auto mb-5 flex w-fit max-w-full rounded-full border border-solid border-(--line) bg-(--paper) p-1 shadow-sm"
+      role="group"
+      aria-label={t('切换案例', 'Choose a case')}
+    >
+      {ids.map((id, i) => (
+        <button
+          data-shop
+          aria-controls={'example-' + id}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          class="min-h-10 rounded-full px-3 text-sm font-semibold text-(--muted) aria-pressed:bg-(--ink) aria-pressed:text-(--paper) sm:px-6"
+        >
+          {shops[data[id].shop]}
+        </button>
+      ))}
+    </div>
+  )}
+  <div class="grid grid-cols-1">
+    {ids.map((id, i) => {
+      const { shop, title, request, steps } = data[id];
+      const ink = { bakery: 'bg-orange-800', flowers: 'bg-rose-800', camp: 'bg-teal-800' }[shop];
+      return (
+        <div
+          id={'example-' + id}
+          data-scene
+          inert={i !== 0}
+          class:list={[
+            'col-start-1 row-start-1 grid items-center gap-5 overflow-hidden rounded-3xl p-4 shadow-lg inert:invisible sm:p-7',
+            ids.length > 1 ? 'lg:grid-cols-[1fr_1.2fr] lg:gap-12 lg:p-10' : '',
+            shop === 'flowers'
+              ? 'bg-gradient-to-br from-[#fbdbdc] to-[#f0adbd]'
+              : shop === 'camp'
+                ? 'bg-gradient-to-br from-[#d7f4dc] to-[#81cec2]'
+                : 'bg-gradient-to-br from-[#ffebbb] to-[#fab588]',
+          ]}
+        >
+          <div class="relative flex min-h-36 items-center justify-between text-slate-900">
+            <div class="relative z-10 w-[57%]">
+              <small class="text-xs font-medium">
+                {t('场景演示', 'Illustrative demo')} · {shops[shop]}
+              </small>
+              <div class="mt-3 text-xl font-bold leading-tight tracking-tight sm:text-2xl">
+                {ids.length === 1 ? data[id].example : title}
+              </div>
+              {ids.length > 1 && (
+                <a
+                  class="mt-5 inline-block rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white hover:text-indigo-200"
+                  href={(locale === 'en' ? '/en' : '') + '/product/' + id}
+                >
+                  {t('试试这个任务', 'Try this task')} →
+                </a>
+              )}
+            </div>
+            <div data-art class="w-[43%] max-w-56">
+              {shop === 'flowers' ? (
+                <Bouquet index={id} />
+              ) : (
+                <svg viewBox="0 0 220 180" aria-hidden="true" class="block w-full">
+                  {shop === 'bakery' ? (
+                    <>
+                      <ellipse cx="111" cy="151" rx="91" ry="10" fill="#9b4719" opacity=".17" />
+                      <rect x="35" y="43" width="150" height="108" rx="4" fill="#fff4dc" />
+                      <path d="M50 151v-40a16 16 0 0132 0v40z" fill="#774331" />
+                      <rect x="93" y="93" width="78" height="43" rx="3" fill="#8b5133" />
+                      {[0, 1, 2].map((k) => (
+                        <g transform={'translate(' + (97 + k * 23) + ' 109)'}>
+                          <path d="M0 22V10a10 10 0 0120 0v12z" fill="#fca644" />
+                          <path d="M4 7l6-4m-6 10 12-8m-5 11 6-4" stroke="#ffe4a1" stroke-width="3" />
+                        </g>
+                      ))}
+                      <path d="M88 136h89v6H88z" fill="#d36e3c" />
+                      <rect x="65" y="14" width="90" height="34" rx="17" fill="#81381f" />
+                      <text
+                        x="110"
+                        y="36"
+                        font-size="15"
+                        font-family="Georgia"
+                        fill="white"
+                        text-anchor="middle"
+                      >
+                        BAKERY
+                      </text>
+                      {Array.from({ length: 9 }, (_, k) => (
+                        <path
+                          d={`M${35 + k * 16.66} 46h16.8L${38 + k * 20.5} 74v3a10.3 10.3 0 0 1-20.6 0v-3Z`}
+                          fill={k % 2 ? '#fff8e7' : '#dd572d'}
+                        />
+                      ))}
+                    </>
+                  ) : (
+                    <>
+                      <circle cx="145" cy="64" r="41" fill="#ffe499" />
+                      <path d="M4 135L60 42l32 52 28-39 91 85Z" fill="#60a18a" />
+                      <path d="M4 136L60 86l54 48 57-59 47 65Z" fill="#337263" />
+                      <ellipse cx="111" cy="144" rx="103" ry="14" fill="#194d40" />
+                      {[26, 187].map((x) => (
+                        <path d={`M${x} 51l-19 49h8l-13 31h48l-12-31h8z`} fill="#174c45" />
+                      ))}
+                      <path d="M48 143l57-74 35 8 38 65Z" fill="#e58f42" />
+                      <path d="M48 143l57-74 38 76Z" fill="#fff3bd" />
+                      <path d="M77 144l28-75 11 76Z" fill="#853e26" />
+                      <path d="M44 150l68-90m-14 0 50 91" stroke="#63381d" stroke-width="3" />
+                    </>
+                  )}
+                </svg>
+              )}
+            </div>
+          </div>
+          <div class="rounded-2xl bg-(--paper) p-4 shadow-lg sm:p-6">
+            <div class="flex items-center gap-2 font-semibold">
+              <img width="24" height="24" src="/mark.svg" alt="" />
+              {t('AI 助手', 'AI assistant')}
+              <button
+                type="button"
+                data-play
+                class="ml-auto min-h-9 rounded-full bg-(--soft) px-3 text-sm text-(--accent)"
+              >
+                {t('重播', 'Replay')} ↻
+              </button>
+            </div>
+            <p data-message class="my-4 rounded-2xl rounded-br-sm bg-(--soft) p-4 text-sm leading-6">
+              {request}
+            </p>
+            <ol class="m-0 grid list-none gap-3 p-0">
+              {steps.map((step, n) => (
+                <li data-step class="flex items-start gap-3 text-sm leading-6">
+                  <b
+                    class:list={[
+                      'grid size-6 shrink-0 place-items-center rounded-full text-xs text-white',
+                      ink,
+                    ]}
+                  >
+                    {n + 1}
+                  </b>
+                  {step}
+                </li>
+              ))}
+            </ol>
+            <div class="mt-5 grid grid-cols-3 gap-2" aria-hidden="true">
+              {steps.map(() => (
+                <div class="h-1 overflow-hidden rounded-full bg-(--line)">
+                  <div data-progress class:list={['size-full origin-left', ink]} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</div>
+<script>
+  for (const demo of document.querySelectorAll('[data-case]')) {
+    const scenes = demo.querySelectorAll<HTMLElement>('[data-scene]');
+    const buttons = demo.querySelectorAll<HTMLButtonElement>('[data-shop]');
+    function play(scene: HTMLElement) {
+      scene.getAnimations({ subtree: true }).forEach((a) => {
+        a.cancel();
+      });
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      scene.querySelector('[data-art]')!.animate(
+        [
+          { opacity: 0, transform: 'translateY(14px) scale(.86)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 600, easing: 'ease-out' },
+      );
+      scene.querySelectorAll('[data-bloom]').forEach((el, n) =>
+        el.animate([{ transform: 'scale(0)' }, { transform: 'scale(1)' }], {
+          duration: 520,
+          delay: 100 + n * 70,
+          fill: 'backwards',
+        }),
+      );
+      scene
+        .querySelectorAll('[data-progress]')
+        .forEach((bar, n) =>
+          bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], {
+            duration: 470,
+            delay: 650 + n * 470,
+            fill: 'backwards',
+          }),
+        );
+      scene.querySelectorAll('[data-message],[data-step]').forEach((el, n) =>
+        el.animate(
+          [
+            { opacity: 0, transform: 'translateX(10px)' },
+            { opacity: 1, transform: 'none' },
+          ],
+          { duration: 460, delay: 180 + n * 470, fill: 'backwards', easing: 'ease-out' },
+        ),
+      );
+    }
+    buttons.forEach(
+      (btn, n) =>
+        (btn.onclick = () => {
+          buttons.forEach((item, k) => {
+            item.setAttribute('aria-pressed', String(n === k));
+            scenes[k].inert = n !== k;
+          });
+          play(scenes[n]);
+        }),
+    );
+    scenes.forEach((scene) => {
+      scene.querySelector<HTMLButtonElement>('[data-play]')!.onclick = () => play(scene);
+    });
+    play(scenes[0]);
+  }
+</script>

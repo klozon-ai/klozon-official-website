@@ -1,65 +1,152 @@
 ---
 import Shell from '../layouts/Shell.astro';
-import { products } from '../lib/products';
-interface Props { p: (typeof products)[number]; en: boolean }
-const { p } = Astro.props;
-const i = Astro.props.en ? 1 : 0,
-  locale = i ? 'en' : 'zh',
-  pre = i ? '/en' : '';
+import CaseDemo from './business/CaseDemo.astro';
+import type { products } from '../lib/products';
+import { stories, sections } from '../lib/product-stories';
+import '../styles/business.css';
+interface Props {
+  p: (typeof products)[number];
+  en: boolean;
+}
+const { p, en } = Astro.props;
+const i = en ? 1 : 0,
+  locale = en ? 'en' : 'zh',
+  pre = en ? '/en' : '';
+const t = (cn: string, english: string) => (en ? english : cn);
+const cases = stories(locale);
+const story = cases[p.id];
+const group = sections(locale).find((g) => g.items.includes(p.id))!;
+const next = group.items[(group.items.indexOf(p.id) + 1) % group.items.length];
+const brief =
+  story.request +
+  '\n\n' +
+  t(
+    '请先检查是否已接入 Klozon、你能操作哪个站点，以及还缺哪些资料。只使用已获授权的信息，遇到不确定的地方先问我。先给我看检查结果、方案或草稿，未经确认不要修改线上内容、发送消息或开启定时任务。',
+    'First check your Klozon connection, authorized site and missing materials. Use only approved information and ask about unknowns. Share findings, a plan or a draft first. Do not change the live site, send messages or schedule work without approval.',
+  );
 ---
 
-<Shell title={p.name[i]} description={p.description[i]} {locale} path={'/product/' + p.id}>
-  <main class="wrap story">
-    <a href={pre + '/product'}>← {i ? 'Product' : '产品能力'}</a>
-    <h1>{p.name[i]}</h1>
-    <p class="lead">{p.description[i]}</p>
-    <ol>
-      {p.flow.split(' → ').map((node) => (
-        <li>{node}</li>
-      ))}
-    </ol>
-    <h2>{i ? 'Try it in a local workspace' : '在本地工作区验证'}</h2>
-    <small>
-      {i ? 'Requires' : '使用前提'} · {p.permission}
-    </small>
-    <pre><code>{p.command}</code><button data-clip={p.command}>{i?'Copy':'复制'}</button></pre>
-    <p>{p.note[i]}</p>
-    <div class="cta">
-      <a class="action primary" href={pre + '/docs/' + p.doc}>
-        {i ? 'Implementation guide' : '阅读实现指南'} →
+<Shell
+  title={story.title + ' · ' + p.name[i]}
+  description={story.benefit}
+  {locale}
+  path={'/product/' + p.id}
+>
+  <main class="wrap max-w-6xl pt-8 pb-16">
+    <a class="text-sm font-medium text-(--muted)" href={pre + '/product#' + group.id}>
+      ← {t('产品能力', 'Product')} / {group.label}
+    </a>
+    <section class="grid items-center gap-8 pt-8 pb-14 lg:grid-cols-[.9fr_1.1fr] lg:gap-14">
+      <div>
+        <h1 class="m-0 text-[clamp(2rem,4.1vw,3.65rem)] font-bold leading-tight tracking-tight text-balance">
+          {!en && story.title.includes('，')
+            ? story.title.split('，').map((line, n) => (
+                <span class="block">
+                  {line}
+                  {n === 0 ? '，' : ''}
+                </span>
+              ))
+            : story.title}
+        </h1>
+        <p class="my-6 max-w-xl text-lg leading-8 text-(--muted)">{story.benefit}</p>
+        <a
+          class="inline-block rounded-full bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-700 hover:text-white"
+          href="#brief"
+        >
+          {t('试写我的需求', 'Customize my brief')} ↓
+        </a>
+      </div>
+      <CaseDemo {locale} ids={[p.id]} />
+    </section>
+    <section
+      id="brief"
+      class="grid gap-7 rounded-3xl bg-(--soft) p-5 sm:p-9 md:grid-cols-[.85fr_1.15fr]"
+    >
+      <div>
+        <h2 class="m-0 text-2xl font-semibold tracking-tight sm:text-3xl">
+          {t('把这件事交给 AI', 'Hand this task to AI')}
+        </h2>
+        <p class="mt-3 leading-7 text-(--muted)">
+          {t(
+            '把示例里的店名和业务信息换成你的，复制给已接入 Klozon 的 AI 助手。这里不会自动执行。',
+            'Replace the example with your own business details and paste it into an assistant connected to Klozon. Nothing runs here.',
+          )}
+        </p>
+        <h3 class="mb-1 mt-6 text-lg">{t('拿到结果，怎么检查？', 'How to review the result')}</h3>
+        <p class="mt-0 leading-7 text-(--muted)">{story.check}</p>
+        <a class="jump text-sm" href={pre + '/agents#prompts'}>
+          {t('第一次用 AI 助手？', 'New to AI assistants?')} →
+        </a>
+      </div>
+      <div class="min-w-0 rounded-2xl bg-(--paper) p-5 shadow-sm sm:p-6">
+        <label for="task" class="font-semibold">
+          {t('我的需求', 'My brief')}
+        </label>
+        <textarea
+          id="task"
+          rows="8"
+          class="my-4 block w-full resize-y rounded-xl border border-solid border-(--line) bg-(--paper) p-4 font-sans text-base leading-7 text-(--ink)"
+        >{brief}</textarea>
+        <div class="flex flex-wrap items-center gap-3">
+          <button class="action primary" id="copy-task">
+            {t('复制给 AI', 'Copy brief')}
+          </button>
+          <small role="status" class="text-(--muted)"></small>
+        </div>
+      </div>
+    </section>
+    <details id="technical" class="my-8 border-0 border-b border-solid border-(--line) pb-6">
+      <summary class="cursor-pointer py-2 font-semibold">
+        {t('技术细节与权限', 'Technical details and access')} · {p.name[i]}
+      </summary>
+      <p class="leading-7 text-(--muted)">{p.description[i]}</p>
+      <ol class="my-5 flex list-none flex-wrap gap-2 p-0">
+        {p.flow.split(' → ').map((node) => (
+          <li class="rounded-md bg-(--soft) px-3 py-2 text-sm">{node}</li>
+        ))}
+      </ol>
+      <strong class="text-sm">
+        {t('示例命令所需条件', 'Example prerequisites')} · {p.permission}
+      </strong>
+      <div class="my-4 flex items-center justify-between gap-4 rounded-xl bg-slate-950 p-5 text-sm text-white">
+        <code class="min-w-0 wrap-anywhere">{p.command}</code>
+        <button class="shrink-0 text-indigo-200 hover:text-white" data-clip={p.command}>
+          {t('复制', 'Copy')}
+        </button>
+      </div>
+      <p class="leading-7 text-(--muted)">{p.note[i]}</p>
+      <a class="jump mr-6" href={pre + '/docs/' + p.doc}>
+        {t('实施指南', 'Implementation guide')} →
       </a>
-      <a class="action" href={pre + '/docs/tutorials'}>
-        {i ? 'Tutorials' : '实战教程'}
+      <a class="jump" href={pre + '/docs/tutorials'}>
+        {t('实战教程', 'Tutorials')} →
       </a>
-    </div>
+    </details>
+    <nav class="flex flex-wrap justify-between gap-4 font-semibold">
+      <a href={pre + '/product'}>← {t('全部能力', 'All capabilities')}</a>
+      <a class="text-(--accent)" href={pre + '/product/' + next}>
+        {cases[next].title} →
+      </a>
+    </nav>
   </main>
 </Shell>
-<style>
-  ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
-    padding: 20px 0;
-    list-style: none;
-  }
-  li {
-    font: 14px var(--font-mono);
-    padding: 14px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-  }
-  li + li:before {
-    content: '→ ';
-    color: var(--accent);
-  }
-  pre {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  button {
-    color: var(--accent);
-    flex-shrink: 0;
-  }
-</style>
+<script>
+  const task = document.querySelector<HTMLTextAreaElement>('#task')!;
+  const feedback = document.querySelector<HTMLElement>('#brief [role=status]')!;
+  const en = document.documentElement.lang === 'en';
+  task.addEventListener('input', () => (feedback.textContent = ''));
+  document.querySelector('#copy-task')!.addEventListener('click', async () => {
+    if (!task.value.trim()) {
+      task.focus();
+      feedback.textContent = en ? 'Enter your brief first.' : '请先填写需求。';
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(task.value);
+      feedback.textContent = en ? 'Copied. Paste into your assistant.' : '已复制，请粘贴给 AI 助手。';
+    } catch {
+      task.select();
+      feedback.textContent = en ? 'Selected. Copy manually.' : '已选中，请手动复制。';
+    }
+  });
+</script>

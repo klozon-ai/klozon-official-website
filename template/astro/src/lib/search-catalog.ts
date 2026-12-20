@@ -1,5 +1,6 @@
 import type { Locale } from './i18n';
 import type { Entry } from './site-search';
+import { stories } from './product-stories';
 import { products } from './products';
 import { labels, templates, modules } from './eco';
 import { briefs } from './solution-prompts';
@@ -88,13 +89,23 @@ export function catalog(locale: Locale): Entry[] {
       column.items.map((item) => [item.href, item.label] as const),
     ),
   );
+  const cases = stories(locale);
   for (const p of products)
     add(
       'product',
       '/product/' + p.id,
       productLabels.get('/product/' + p.id) ?? p.name[i],
-      p.description[i],
-      [...p.name, p.flow, p.note[i], p.permission, p.command].join(' '),
+      cases[p.id].benefit,
+      [
+        cases[p.id].title,
+        cases[p.id].example,
+        cases[p.id].request,
+        ...p.name,
+        p.flow,
+        p.note[i],
+        p.permission,
+        p.command,
+      ].join(' '),
     );
   for (const item of templates)
     add(

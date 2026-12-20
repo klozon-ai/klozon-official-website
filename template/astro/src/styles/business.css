@@ -2,4 +2,5 @@
 @import "tailwindcss/utilities.css" source(none);
 @source "../components/business";
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-@source "../pages/*/{index,agents}.astro";
+@source "../pages/*/{index,agents,product}.astro";
+@source "../components/ProductDetail.astro";
