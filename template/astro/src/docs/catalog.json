@@ -80,25 +80,58 @@
    "blocks": [
     [
      [
-      "macOS 与 Linux",
-      "macOS & Linux"
+      "准备工作",
+      "Before you begin"
      ],
      [
-      "准备 Git、pnpm 和 Node.js 20.19+。下载并审阅安装脚本，确认目标平台与版本后运行。纯 API 项目无需前端工具链。",
-      "Install Git, pnpm and Node.js 20.19+. Inspect the downloaded installer and target before running. Headless projects need no frontend toolchain."
+      "选择与你的系统匹配的一组命令。正式安装脚本检测操作系统和处理器，并用发行版 checksums.txt 校验文件。请先检查现有 klz 路径和版本，保留可恢复的原程序。前端示例需要 Git、Node.js 20.19 或更高版本和 pnpm。仅运行 API 时无需前端依赖。",
+      "Choose one platform below. The official installer detects the OS and processor and checks the download against the release checksums.txt. Locate any existing klz binary and keep a recoverable copy first. Frontend examples need Git, Node.js 20.19 or newer and pnpm. API-only usage has no frontend toolchain requirement."
      ],
-     "curl -fsSLo install.sh https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.sh\ncat install.sh\nKLZ_VERSION=v1.0.0 sh install.sh\nklz version --format json"
+     null
     ],
     [
      [
-      "Windows 安装",
-      "Windows setup"
+      "macOS · Apple Silicon 与 Intel",
+      "macOS · Apple Silicon and Intel"
      ],
      [
-      "在 PowerShell 中核对脚本并运行。重新打开终端，确认 PATH 解析到预期位置。",
-      "Review the script in PowerShell. Open a new terminal after installation and verify PATH."
+      "在终端查看 uname。arm64 为原生 Apple Silicon，x86_64 为 Intel 或翻译环境。若使用 Rosetta，请先确认需要哪种二进制。下载后审阅脚本，再执行安装。安装器优先使用可写的 /usr/local/bin，无法写入时改用 ~/.local/bin。",
+      "Check uname in Terminal. arm64 denotes native Apple Silicon, x86_64 denotes Intel or translation. Under Rosetta, first decide which architecture you need. Inspect the downloaded file before running it. The installer prefers a writable /usr/local/bin and falls back to ~/.local/bin."
      ],
-     "Invoke-WebRequest https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.ps1 -OutFile install.ps1\nGet-Content install.ps1\n$env:KLZ_VERSION=\"v1.0.0\"\n.\\install.ps1\nGet-Command klz\nklz version --format json"
+     "uname -m\ntype -a klz || true\ncurl -fsSLo install-klz.sh https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.sh\nless install-klz.sh\nKLZ_VERSION=v1.0.0 sh install-klz.sh\nexport PATH=\"$HOME/.local/bin:$PATH\"\ncommand -v klz\nklz version --format json"
+    ],
+    [
+     [
+      "Linux · 用户级安装",
+      "Linux · User-local install"
+     ],
+     [
+      "支持 amd64 和 arm64。此例固定安装到当前用户目录，不需要修改系统目录。在新会话中找不到命令时，将下面的 PATH 设置加入对应 shell 的启动文件。后台服务使用绝对路径。",
+      "Supported architectures are amd64 and arm64. Pin a user-owned destination without changing system directories. If a new shell cannot find the command, persist the PATH setting in its startup file. Configure services with absolute executable paths."
+     ],
+     "uname -sm\ncommand -v curl\ncurl -fsSLo install-klz.sh https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.sh\ncat install-klz.sh\nKLZ_VERSION=v1.0.0 KLZ_INSTALL_DIR=\"$HOME/.local/bin\" sh install-klz.sh\nexport PATH=\"$HOME/.local/bin:$PATH\"\n\"$HOME/.local/bin/klz\" version --format json\nklz version --format json"
+    ],
+    [
+     [
+      "Windows · PowerShell",
+      "Windows · PowerShell"
+     ],
+     [
+      "适用于 AMD64 或 ARM64。在 PowerShell 中审阅脚本，再由符合组织执行策略的会话运行。默认目录是用户本地 Programs 下的 klz。安装后打开新窗口执行最后两行，检查多个版本是否冲突。",
+      "Use AMD64 or ARM64 PowerShell. Inspect the script and use a session permitted by your organization’s execution policy. The default directory is the user’s local Programs folder under klz. Open a new window for the last two commands and check for conflicting versions."
+     ],
+     "$env:PROCESSOR_ARCHITECTURE\nInvoke-WebRequest https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.ps1 -OutFile install-klz.ps1\nGet-Content .\\install-klz.ps1\n$env:KLZ_VERSION=\"v1.0.0\"\n.\\install-klz.ps1\nGet-Command klz -All\nklz version --format json"
+    ],
+    [
+     [
+      "验收结果",
+      "Verify the result"
+     ],
+     [
+      "version 应显示 v1.0.0、operationContract 3 和预期 executable。比较宿主和终端路径。校验失败时停止安装，确认发行标签、网络代理和下载来源，不跳过摘要验证。以下命令检查前端工具链与建站入口。",
+      "Expect v1.0.0, operationContract 3 and the intended executable. Compare host and terminal paths. Stop on a checksum mismatch and verify the release tag, proxy and download origin. Preserve checksum validation. Check frontend tools and inspect the creation command."
+     ],
+     "git --version\nnode --version\npnpm --version\nklz help new --format json"
     ],
     [
      [
@@ -132,6 +165,28 @@
       "Validate templates and routes before compiling. Inspect rendered pages on the preview origin. Continue to Deployment before shipping."
      ],
      "klz check --format json\nklz build\nklz preview"
+    ],
+    [
+     [
+      "没有网络或前端？",
+      "No frontend or network?"
+     ],
+     [
+      "在空目录选择另一条路径。headless 使用内嵌的 page 和 site_config，无需下载行业模板。保持 serve 启动，在另一终端检查接口。",
+      "Use this alternative in a fresh directory. Headless mode uses embedded page and site_config contracts without downloading a template. Leave serve running and query from a second terminal."
+     ],
+     "klz new offline --headless\ncd offline\nklz doctor --format json\nklz serve\ncurl 'http://127.0.0.1:8080/api/v1/contents/page?site=offline'"
+    ],
+    [
+     [
+      "排障与下一步",
+      "Troubleshooting and next steps"
+     ],
+     [
+      "其余实验默认使用 POSIX shell；Windows 可在独立 WSL 环境安装 Linux 版本后执行，或把示例 JSON 保存为 UTF-8 文件。遇到初始化中断时先在已创建目录运行 doctor 核对 issues 和 next，避免重复覆盖。端口冲突时同时选择新的 API 和 Web 端口。",
+      "Remaining labs use a POSIX shell. On Windows install the Linux binary in an isolated WSL environment or save JSON examples as UTF-8 files. After interrupted setup inspect doctor issues and next in the existing directory before retrying. For port conflicts reserve new API and web ports together."
+     ],
+     "klz doctor --format json\nklz dev --api-port 18080 --web-port 14321"
     ]
    ]
   },
@@ -782,8 +837,8 @@
     "01 Company site"
    ],
    "desc": [
-    "从已发布的企业模板起步。",
-    "Start with the published corporate template."
+    "从已发布的企业模板起步。准备独立父目录、Node.js、pnpm 和可访问正式模板清单的网络。确认 company 目录尚不存在。",
+    "Start with the published corporate template. Prepare a clean parent directory, Node.js, pnpm and network access to the released catalog. Confirm company does not already exist."
    ],
    "blocks": [
     [
@@ -796,6 +851,50 @@
       "Create in an empty directory, inspect models and template requirements, then verify home and navigation in dev. Use only fields declared by the template."
      ],
      "klz new company --template corporate-standard\ncd company\nklz site describe --format json\nklz check\nklz dev"
+    ],
+    [
+     [
+      "识别真实页面",
+      "Find the live page"
+     ],
+     [
+      "保持第一个终端的开发服务运行。第二个终端进入 company，以本站账号列出 page。选择一个 published 记录，把它的 slug 填入 SLUG。检查标题和 summary 的类型。",
+      "Keep the dev process running. In another shell inside company, list pages using the site identity. Set SLUG to a published entry and inspect title and summary types."
+     ],
+     "klz schema show --type page --format json\nklz content list --type page --format json\nklz content get --type page --slug \"$SLUG\" --format json"
+    ],
+    [
+     [
+      "准备一次受控编辑",
+      "Prepare a controlled edit"
+     ],
+     [
+      "撰稿身份需有 content:page:read 与 content:page:write。试算前记录原始 summary，确认只变化一个字段后再创建修订。将返回 id 记作 REV。",
+      "Grant the drafter content:page:read and content:page:write. Record the original summary before previewing. Create the revision only after verifying one field changes. Set REV to the returned id."
+     ],
+     "echo '{\"summary\":\"Request a technical consultation.\"}' > consultation.json\nklz content revision create --type page --slug \"$SLUG\" --file consultation.json --dry-run\nklz content revision create --type page --slug \"$SLUG\" --file consultation.json --format json\nklz content revision show --type page --slug \"$SLUG\" --id \"$REV\""
+    ],
+    [
+     [
+      "验收结果",
+      "Verify the result"
+     ],
+     [
+      "在预览进程中检查新摘要，公开接口仍应返回旧值。将试算差异和预览截图交给独立发布人。若模板不展示 summary，核对 API 返回值和模板字段投影。",
+      "Check the revised summary in the preview process. The public endpoint should still expose the prior value. Hand the diff and preview to an independent publisher. If the template omits summary, check the API and field projection."
+     ],
+     "klz content revision preview --type page --slug \"$SLUG\" --id \"$REV\" --ttl 15m\ncurl \"http://127.0.0.1:8080/api/v1/contents/page/$SLUG?site=company\""
+    ],
+    [
+     [
+      "排障与下一步",
+      "Troubleshooting and next steps"
+     ],
+     [
+      "模板安装失败时先查看锁定版本及摘要。存在部分目录就运行诊断，避免重新初始化。基线发生变化时重新读取线上记录，再创建修订。发布步骤见内容治理。",
+      "For failed installation check the locked template version and digest. Diagnose an existing partial directory before initializing again. If the baseline changed, read the current record and prepare a fresh revision. Continue in Content for publishing."
+     ],
+     "klz doctor --intent build --format json"
     ]
    ]
   },
@@ -807,8 +906,8 @@
     "02 Content site"
    ],
    "desc": [
-    "从内容模板检查文章页面、索引和检索。",
-    "Inspect article pages, indexing and retrieval on a publishing template."
+    "从内容模板检查文章页面、索引和检索。使用带 article 和 doc_page 模型的 docs-blog。开始前在 POSIX shell 中执行 export TYPE=article。",
+    "Inspect article pages, indexing and retrieval on a publishing template. Use docs-blog with article and doc_page models. Start by running export TYPE=article in your POSIX shell."
    ],
    "blocks": [
     [
@@ -821,6 +920,39 @@
       "Inspect the returned types. Set TYPE to the actual article type. Check that published titles appear while drafts stay private."
      ],
      "klz new journal --template docs-blog\ncd journal\nklz site describe\nklz schema show --type \"$TYPE\"\nklz content list --type \"$TYPE\"\nklz dev"
+    ],
+    [
+     [
+      "准备一篇技术文章",
+      "Prepare a technical article"
+     ],
+     [
+      "保持 dev 运行，另开终端进入 journal。确认 slug 未被占用。示例使用文章的 Markdown 正文和纯文本标题。先校验并预览写入。",
+      "Keep dev running and open a second terminal in journal. Choose an unused slug. Use Markdown for the body and plain text for the title. Validate and preview first."
+     ],
+     "cat > article.json <<'JSON'\n{\"slug\":\"first-run\",\"title\":\"First run\",\"summary\":\"How to check a site\",\"body\":\"## Inspect the workspace\\nRun klz doctor.\"}\nJSON\nklz content validate --type article --file article.json\nklz content create --type article --file article.json --dry-run\nklz content create --type article --file article.json\nklz content get --type article --slug first-run --format json"
+    ],
+    [
+     [
+      "验收结果",
+      "Verify the result"
+     ],
+     [
+      "确认草稿存在且未公开。由持有 content:article:publish 的人员核对状态试算，获准后只在本地测试站执行发布。再用公开详情接口和检索交叉检查。",
+      "Confirm that the draft exists privately. Have a content:article:publish holder review the transition. After approval publish only in the local lab, then cross-check the public detail endpoint and search."
+     ],
+     "klz content set-status --type article --slug first-run --to published --dry-run\nklz content set-status --type article --slug first-run --to published\ncurl 'http://127.0.0.1:8080/api/v1/contents/article/first-run?site=journal'\ncurl 'http://127.0.0.1:8080/api/v1/search?site=journal&q=First&types=article'"
+    ],
+    [
+     [
+      "排障与下一步",
+      "Troubleshooting and next steps"
+     ],
+     [
+      "若字段校验失败，以当前 article 模型为准修正 JSON。若命令成功但页面缺失，检查站点参数、发布状态、文章路由和模板查询，再查看索引。后续修改用修订流程。",
+      "For validation errors align JSON with the installed article model. If a successful write is missing on the site, check site argument, publication status, frontend route and template query before indexing. Use revisions for subsequent edits."
+     ],
+     null
     ]
    ]
   },
@@ -832,8 +964,8 @@
     "03 Attach a frontend"
    ],
    "desc": [
-    "准备独立 Starter 目录。已有 klozon.yaml 的项目只运行诊断。",
-    "Prepare a standalone Starter. Run diagnostics only if klozon.yaml already exists."
+    "准备独立 Starter 目录。已有 klozon.yaml 的项目只运行诊断。在接入前备份现有前端、锁文件和环境配置。验证前端能独立启动，且存在模板描述文件。",
+    "Prepare a standalone Starter. Run diagnostics only if klozon.yaml already exists. Back up the frontend, lockfile and environment. Verify standalone startup and locate the template descriptor."
    ],
    "blocks": [
     [
@@ -846,6 +978,39 @@
       "Reproduce inside a clean parent. Inspect generated paths, environment files, frontend scripts and local API. Preserve the original source commit."
      ],
      "klz template scaffold studio --out ./studio\ncd studio\nklz site attach\nklz doctor --format json\nklz dev"
+    ],
+    [
+     [
+      "替换为真实前端",
+      "Use your own frontend"
+     ],
+     [
+      "以上是复现路径。接入既有独立 Starter 时跳过 scaffold，在其根目录查找 template.yaml。若描述文件位于 ./template，采用下列命令。若位于其他位置，用该目录相对路径替换。缺少描述文件时先补齐框架、引擎和 SDK 约束。",
+      "The preceding commands reproduce a standalone project. For an existing Starter skip scaffold and locate template.yaml from its root. Use these commands if the descriptor lives in ./template. Otherwise substitute its relative directory. Add framework, engine and SDK constraints first if missing."
+     ],
+     "klz site attach --template-dir ./template --framework astro --git=false\nklz site describe --format json\nklz dev --api-port 18080 --web-port 14321"
+    ],
+    [
+     [
+      "验收结果",
+      "Verify the result"
+     ],
+     [
+      "在另一个终端请求返回配置时使用 klozon.yaml 的实际 site。识别响应中的站点名，检查前端是否读取该值。API 不可达时确认后端进程、端口和站点绑定。",
+      "From another shell set SITE to the site key in klozon.yaml. Check the returned site name and confirm the frontend uses it. If unreachable, inspect backend process, port and binding."
+     ],
+     "curl \"http://127.0.0.1:18080/api/v1/singletons/site_config?site=$SITE\"\nklz change plan --format json\nklz check --format json"
+    ],
+    [
+     [
+      "排障与下一步",
+      "Troubleshooting and next steps"
+     ],
+     [
+      "已有接入记录时停止 attach，改用 doctor 检查迁移和依赖。核对 Git 差异，排除 .env 和数据库文件。需要撤销时在独立目录恢复原前端和备份，保留新数据供核对。",
+      "Stop attaching if a workspace exists. Use doctor to inspect migrations and dependencies. Review Git changes and exclude .env and database files. To undo, restore the original frontend and backup in a separate directory while retaining new data for reconciliation."
+     ],
+     null
     ]
    ]
   },
@@ -857,8 +1022,8 @@
     "04 Custom schema"
    ],
    "desc": [
-    "运行命令创建离线 API 工作区。",
-    "Create an offline headless workspace."
+    "运行命令创建离线 API 工作区。在无同名子目录的父目录操作。需要模型管理权限和 FAQ 草稿写权限。",
+    "Create an offline headless workspace. Start in a parent without a lab folder. Use schema management and FAQ draft permissions."
    ],
    "blocks": [
     [
@@ -871,6 +1036,39 @@
       "Use this only in a new lab. Propose a change first on live sites. Verify missing fields fail before testing a complete record."
      ],
      "klz new lab --headless\ncd lab\ncat > schemas/faq.yaml <<'YAML'\ntype: faq\nfields:\n  slug: {type: string, required: true, filterable: true}\n  title: {type: string, required: true}\n  answer: {type: text, required: true}\nYAML\nklz schema show --type faq\necho '{\"slug\":\"start\",\"title\":\"Start?\",\"answer\":\"Use klz new.\"}' > faq.json\nklz content validate --type faq --file faq.json\nklz content create --type faq --file faq.json --dry-run"
+    ],
+    [
+     [
+      "验证失败路径",
+      "Test the failure path"
+     ],
+     [
+      "故意省略 answer。确认返回非零状态与字段校验信息。这一步不应写入记录。若通过，检查是否在 lab 下以及实际加载的字段。",
+      "Omit answer deliberately. Expect a nonzero status and a field validation message without persisting anything. If accepted, inspect your current directory and loaded schema."
+     ],
+     "echo '{\"slug\":\"broken\",\"title\":\"Missing answer\"}' > invalid.json\nklz content validate --type faq --file invalid.json --format json"
+    ],
+    [
+     [
+      "验收结果",
+      "Verify the result"
+     ],
+     [
+      "同意写入后创建有效草稿，查询 slug 并导出类型。检查返回标题和 answer，以及生成的 ContentMap 中的 faq 类型。",
+      "After authorizing the write create the valid draft, read its slug and export types. Check title and answer in the response and faq under ContentMap."
+     ],
+     "klz content create --type faq --file faq.json\nklz content get --type faq --slug start --format json\nklz schema export --ts --module @klozon-ai/core --out ./lab-types.ts\nklz change plan --format json"
+    ],
+    [
+     [
+      "排障与下一步",
+      "Troubleshooting and next steps"
+     ],
+     [
+      "如果 slug 已存在，不要覆盖原记录。换一个测试标识重新校验。修改必填字段前先导出并验证存量记录，检查关联视图和模块，最后更新应用类型。",
+      "Do not overwrite an existing slug. Validate with a new test identifier. Before tightening required fields export and test existing records, inspect dependent views and modules, then refresh application types."
+     ],
+     null
     ]
    ]
   },
@@ -882,8 +1080,8 @@
     "05 Declarative API"
    ],
    "desc": [
-    "在空的 headless 工作区创建一个公开、只读的回显接口。",
-    "Create a public read-only echo endpoint in an empty headless workspace."
+    "在空的 headless 工作区创建一个公开、只读的回显接口。先执行 klz new route-lab --headless，再进入 route-lab。实验使用 SQLite 与默认本机端口。",
+    "Create a public read-only echo endpoint in an empty headless workspace. Run klz new route-lab --headless and enter route-lab. Use the default local port and SQLite."
    ],
    "blocks": [
     [
@@ -896,6 +1094,39 @@
       "Use a named parameter in static SQL. Check and serve, then request from another terminal. Omitting message should fail validation."
      ],
      "mkdir -p sql routes\necho 'SELECT :message AS message' > sql/echo.sql\ncat > routes/echo.yaml <<'YAML'\nschemaVersion: 1\nengine: \">=1.0.0\"\nroutes:\n  - id: echo\n    method: GET\n    auth: public\n    params:\n      message: {in: query, type: string, required: true, maxLength: 80}\n    steps:\n      - {id: result, sql: sql/echo.sql}\n    respond: {status: 200, shape: single, from: result}\nYAML\nklz route check\nklz serve\ncurl 'http://127.0.0.1:8080/api/v1/ext/echo?message=hello'"
+    ],
+    [
+     [
+      "验证 HTTP 之外的入口",
+      "Verify the CLI entry"
+     ],
+     [
+      "保持 HTTP 服务运行。另开终端进入相同工作区，调用同一动作并检查返回的 message。通过路由导出生成 RouteMap 供客户端使用。",
+      "Leave HTTP running. In a second shell at the same root, call the same route and inspect message. Export RouteMap for the application."
+     ],
+     "klz route list --format json\nklz route run echo --param message=hello --format json\nklz route export --ts --module @klozon-ai/core --out ./lab-routes.ts"
+    ],
+    [
+     [
+      "验收结果",
+      "Verify the result"
+     ],
+     [
+      "对照正常请求。缺必填参数与多余参数应得到 400 INVALID_QUERY。错误方法应得到 404 ROUTE_NOT_FOUND。记录响应状态和 error.code。",
+      "Compare with the successful request. Missing and undeclared arguments should return 400 INVALID_QUERY. A method mismatch should return 404 ROUTE_NOT_FOUND. Capture status and error.code."
+     ],
+     "curl -i 'http://127.0.0.1:8080/api/v1/ext/echo'\ncurl -i 'http://127.0.0.1:8080/api/v1/ext/echo?message=ok&unknown=1'\ncurl -i -X POST 'http://127.0.0.1:8080/api/v1/ext/echo'"
+    ],
+    [
+     [
+      "排障与下一步",
+      "Troubleshooting and next steps"
+     ],
+     [
+      "服务拒绝启动时先检查重复路由 ID、SQL 文件位置和绑定名，再执行 route check。写接口必须声明 agent、权限和站点能力依赖。先用试验库验证事务回滚与事件，再接入业务。",
+      "If startup fails inspect duplicate IDs, SQL paths and binding names, then rerun route check. Require agent authentication and explicit permissions for writes. Declare any capability dependency. Verify rollback and events in a disposable database before integration."
+     ],
+     null
     ]
    ]
   },
@@ -907,8 +1138,8 @@
     "06 Distribute a module"
    ],
    "desc": [
-    "使用 module:write 身份生成本地模块。",
-    "Generate a local module with module:write."
+    "使用 module:write 身份生成本地模块。准备两个独立 headless 工作区 author 与 consumer。在 author 内开始，确认不存在 local-tools 模块或 distribution 目录。",
+    "Generate a local module with module:write. Create separate author and consumer headless sites. Start in author without an existing local-tools module or distribution folder."
    ],
    "blocks": [
     [
@@ -920,7 +1151,51 @@
       "核对 echo 输出。打包后将 REGISTRY 设为 distribution 的绝对路径，在另一工作区试装。",
       "Verify the echo output. After packing set REGISTRY to the absolute distribution path and preview installation in another workspace."
      ],
-     "klz module init local-tools\nklz run local-tools.echo -p value=hello\nklz module test local-tools\nmkdir distribution\nklz module pack local-tools --test --out ./distribution/local-tools.tgz\nklz module index ./distribution\nklz add local-tools --registry \"$REGISTRY\" --dry-run"
+     "klz module init local-tools\nklz run local-tools.echo -p value=hello\nklz module test local-tools\nmkdir distribution\nklz module pack local-tools --test --out ./distribution/local-tools.tgz\nklz module index ./distribution\nexport REGISTRY=\"$PWD/distribution\"\ncd ../consumer\nklz add local-tools --registry \"$REGISTRY\" --dry-run"
+    ],
+    [
+     [
+      "安装到消费者工作区",
+      "Install in the consumer"
+     ],
+     [
+      "检查试算中的名称、版本和来源摘要。授权后安装并运行测试。查看 module.yaml 中的 echo 入口和 schema:read 授权。",
+      "Check name, version and source digest in the preview. Once approved install and test. Inspect the echo entry and schema:read permission in module.yaml."
+     ],
+     "klz add local-tools --registry \"$REGISTRY\"\nklz module inspect local-tools\nklz module test local-tools\nklz run local-tools.echo -p value=hello"
+    ],
+    [
+     [
+      "改写站点副本",
+      "Customize the site copy"
+     ],
+     [
+      "仅对刚生成的实验代码操作。保留原脚本和样例，再为输出添加前缀。先运行原测试确认它能捕获变化，然后按批准后的新契约更新断言。",
+      "Use only the freshly generated lab files. Keep the original script and fixture. Add an output prefix. Run the old test to confirm it detects the change before replacing the assertion with the approved expectation."
+     ],
+     "cp modules/local-tools/scripts/echo.js original-echo.js\ncp modules/local-tools/tests/echo.json original-test.json\necho 'function run({ params }) { return \"site:\" + params.value; }' > modules/local-tools/scripts/echo.js\nklz module test local-tools"
+    ],
+    [
+     [
+      "验收结果",
+      "Verify the result"
+     ],
+     [
+      "新的输出应为 site:hello。在 author 再次运行同一命令仍应返回 hello，表明消费者独立拥有源码。",
+      "Expect site:hello. In author the same command should still return hello, demonstrating independent ownership."
+     ],
+     "echo '{\"action\":\"echo\",\"params\":{\"value\":\"sample\"},\"expected\":\"site:sample\"}' > modules/local-tools/tests/echo.json\nklz module check local-tools\nklz module test local-tools\nklz run local-tools.echo -p value=hello"
+    ],
+    [
+     [
+      "排障与下一步",
+      "Troubleshooting and next steps"
+     ],
+     [
+      "冲突时比对初始摘要和当前源码。测试不通过时恢复保留的两个文件并再次检查。需要分发定制版本时更新版本号，在新的目录重新生成归档和目录索引。",
+      "Resolve conflicts by comparing initial integrity and current source. On failures restore both saved files and rerun tests. To distribute the customization, bump its version and generate a fresh archive and catalog in a new directory."
+     ],
+     null
     ]
    ]
   },
@@ -932,8 +1207,8 @@
     "07 Attach a receipt service"
    ],
    "desc": [
-    "并列检出引擎和模块仓库。设置 SITE 为迁移后的实验站点绝对路径。",
-    "Check out engine and modules side by side. Set SITE to an absolute migrated lab path."
+    "并列检出引擎和模块仓库。设置 SITE 为迁移后的实验站点绝对路径。需要 Go 工具链、两个独立进程环境和空闲的 8182 端口。另建用于诊断的终端，避免复用迁移凭证。",
+    "Check out engine and modules side by side. Set SITE to an absolute migrated lab path. Use the Go toolchain, independent process environments and port 8182. Keep a separate diagnostic shell so migration credentials stay isolated."
    ],
    "blocks": [
     [
@@ -957,6 +1232,39 @@
       "Use another terminal to compare protocol, site, version and digest. Passing health proves readiness only."
      ],
      "cd \"$SITE\"\nexport KLZ_SERVICE_RECEIPT_URL=http://127.0.0.1:8182\nklz doctor --intent services --format json"
+    ],
+    [
+     [
+      "检查服务声明",
+      "Inspect the descriptor"
+     ],
+     [
+      "探测端点不需要 Agent 令牌。比对工作区清单的 protocol、name、version 与返回站点标识。receipt 的权限为 receipt:serve，事件为 receipt.recorded，服务迁移为 0001_service_receipt。",
+      "Discovery requires no Agent token. Compare protocol, name, version and the returned site with the workspace pin. Receipt declares receipt:serve, receipt.recorded and migration 0001_service_receipt."
+     ],
+     "cat services/receipt.json\ncurl -i http://127.0.0.1:8182/.well-known/klz-service"
+    ],
+    [
+     [
+      "验收结果",
+      "Verify the result"
+     ],
+     [
+      "以下 Python 脚本在隔离实验环境执行。将服务测试密钥注入该进程；切勿粘贴到命令历史。第一次提交和原样重试应返回相同回执。相同键不同字节应返回 409。",
+      "Run this Python script only in the isolated lab. Inject the service test secret into the process without pasting it into shell history. Exact retries should return the same receipt. Changed bytes under the same key should yield 409."
+     ],
+     "python3 - <<'PY'\nimport os, json, urllib.request, urllib.error, uuid\nkey = uuid.uuid4().hex\ndef submit(body):\n    req = urllib.request.Request('http://127.0.0.1:8182/receive', data=body,\n        headers={'Authorization':'Bearer '+os.environ['RECEIPT_SECRET'],\n                 'Idempotency-Key':key, 'Content-Type':'application/json'})\n    with urllib.request.urlopen(req, timeout=5) as res:\n        return json.load(res)\nassert submit(b'{\"lab\":1}') == submit(b'{\"lab\":1}')\ntry:\n    submit(b'{\"lab\":2}')\nexcept urllib.error.HTTPError as e:\n    assert e.code == 409\nelse:\n    raise AssertionError('missing conflict')\nPY"
+    ],
+    [
+     [
+      "排障与下一步",
+      "Troubleshooting and next steps"
+     ],
+     [
+      "401 检查测试密钥绑定。超时时使用原键和原字节核对，不能用新键盲目重试。协议摘要不符时检查进程目录和清单顺序。接收回执不能证明外部投递或支付成功。",
+      "For 401 inspect test credential binding. After timeout reconcile with identical key and bytes. If the protocol digest differs, inspect the process directory and manifest order. A receipt proves neither external delivery nor payment."
+     ],
+     null
     ]
    ]
   },
@@ -968,8 +1276,8 @@
     "08 Read-only agent"
    ],
    "desc": [
-    "使用 Agent 章节的 MCP 配置，注入 reader 凭证。",
-    "Use the MCP configuration in Agents with a reader token."
+    "使用 Agent 章节的 MCP 配置，注入 reader 凭证。目标工作区须有 page 模型，宿主只持有独立 reader 的本站限时令牌。先在相同进程环境中核对当前身份。",
+    "Use the MCP configuration in Agents with a reader token. The target must declare page. Give the host only a site-scoped, time-limited reader token. Verify the identity in the same process environment first."
    ],
    "blocks": [
     [
@@ -982,6 +1290,39 @@
       "After prompting, verify records under the same identity. For missing tools inspect tools/list and the allowlist."
      ],
      "Inspect page with schema_show, then call content_list for page.\nReport slugs and missing titles. Do not modify anything.\n\nklz schema show --type page\nklz content list --type page --format json"
+    ],
+    [
+     [
+      "复现工具发现",
+      "Reproduce tool discovery"
+     ],
+     [
+      "在工作区根目录向 stdio 服务逐行发送 JSON-RPC。notifications/initialized 不应有响应。检查 tools/list 只含 schema_show 和 content_list，确认返回的 inputSchema。",
+      "Send newline-delimited JSON-RPC to the stdio process at the workspace root. The initialized notification has no response. Verify that tools/list exposes only schema_show and content_list and inspect inputSchema."
+     ],
+     "klz mcp serve --dir . --tools schema_show,content_list <<'RPC'\n{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-03-26\",\"capabilities\":{},\"clientInfo\":{\"name\":\"lab\",\"version\":\"1\"}}}\n{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}\n{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}\n{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"schema_show\",\"arguments\":{\"type\":\"page\"}}}\nRPC"
+    ],
+    [
+     [
+      "验收结果",
+      "Verify the result"
+     ],
+     [
+      "对比 ID 3 结果和 schema show 的字段名。让宿主汇报实际工具、当前页记录数量和已见 slug，不允许将当前页长度当总量。重复请求时确认宿主没有尝试写入。",
+      "Compare field names in response 3 with schema show. Ask the host for actual tools, page size and observed slugs. Do not assume one page is the entire collection. Confirm repeated reads do not trigger writes."
+     ],
+     "klz doctor --require schema:read --format json\nklz doctor --require content:page:read --format json\nklz content list --type page --format json"
+    ],
+    [
+     [
+      "排障与下一步",
+      "Troubleshooting and next steps"
+     ],
+     [
+      "握手失败核对两个进程使用的绝对路径、协议与当前目录。工具不可见先检查白名单。权限拒绝检查有效权限与类型范围。将巡检结果保存为脱敏记录，交由独立撰稿身份处理。",
+      "For handshake issues compare executable paths, protocol and working directory. Inspect the allowlist for missing tools and effective grants and type scope for denial. Preserve a redacted report for a separate writing identity."
+     ],
+     null
     ]
    ]
   },
@@ -993,8 +1334,8 @@
     "09 Team delivery"
    ],
    "desc": [
-    "将引擎仓库 engine/testdata/team.yaml 复制到 workflows/team.yaml。",
-    "Copy engine/testdata/team.yaml from the engine repository into workflows/team.yaml."
+    "将引擎仓库 engine/testdata/team.yaml 复制到 workflows/team.yaml。按此示例创建五个独立身份，每个在独立终端由宿主注入限时令牌。在同一已迁移的测试站点执行。",
+    "Copy engine/testdata/team.yaml from the engine repository into workflows/team.yaml. Provision five distinct identities, each in a separate terminal with a short-lived host-injected token. Work in one migrated test site."
    ],
    "blocks": [
     [
@@ -1003,21 +1344,65 @@
       "Dispatch"
      ],
      [
-      "coordinator 持有 workflow:read/run。gate 持有 workflow:approve。left、right、writer 各持有 workflow:task。所有进程使用独立令牌。",
-      "Grant coordinator workflow:read and workflow:run, gate workflow:approve, and left, right and writer workflow:task separately. Use distinct tokens."
+      "coordinator 需要 workflow:read 和 workflow:run。gate 需要 workflow:approve。left、right 与 writer 各需要 workflow:task。核对 delegations、minimumUnits 和 blockers。保存试算摘要为 DIGEST，批准后入队，将运行 ID 记为 RUN。最后一条命令保持常驻。",
+      "Grant coordinator workflow:read and workflow:run, gate workflow:approve and each of left, right and writer workflow:task. Inspect delegations, minimumUnits and blockers. Save the preview digest as DIGEST. After approval enqueue and set RUN to the returned ID. Leave the final process running."
      ],
-     "klz workflow check team\nklz workflow run team --key trial-1 -p text=demo --dry-run\nklz workflow run team --key trial-1 -p text=demo --confirm \"$DIGEST\"\nklz runs work --once"
+     "klz workflow check team\nklz workflow run team --key trial-1 -p text=demo --dry-run --format json\nklz workflow run team --key trial-1 -p text=demo --confirm \"$DIGEST\"\nklz runs work --format json"
     ],
     [
      [
-      "认领与验收",
-      "Claim and review"
+      "审核派发",
+      "Review dispatch"
      ],
      [
-      "gate 审阅派发和结果。左右分支分别交付字符串与整数，writer 汇总。各身份独立运行对应命令，worker 继续取批直到终态。",
-      "Gate reviews dispatch and results. Left and right submit a string and integer, writer merges. Run only the commands for each identity. Keep the worker advancing to terminal state."
+      "gate 审阅 stage 为 dispatch 的提案，确认各分支输入、预算和接收人。分别将该提案的 id 和 approval 赋给环境变量，获准后提交。",
+      "Gate checks the dispatch proposal for branch inputs, budget and recipients. Set PROPOSAL and APPROVAL to its id and approval values. Submit after review."
      ],
-     "klz approval list\nklz approval approve \"$PROPOSAL\" --confirm \"$APPROVAL\"\nklz runs tasks\nklz runs claim \"$TASK\"\nklz runs heartbeat \"$TASK\" --claim \"$CLAIM\"\nklz runs complete \"$TASK\" --claim \"$CLAIM\" --file result.json\nklz runs show \"$RUN\""
+     "klz approval list --format json\nklz approval approve \"$PROPOSAL\" --confirm \"$APPROVAL\""
+    ],
+    [
+     [
+      "认领与续租",
+      "Claim and renew"
+     ],
+     [
+      "left 与 right 共用 RUN，但各自持有不同的 claim。将本次返回的租约值保存在对应执行进程。长任务按 expires 提前续租。",
+      "Left and right share RUN but receive distinct claims. Keep each returned lease inside its own process. Renew long tasks before expires."
+     ],
+     "klz runs tasks --available --format json\nklz runs claim \"$RUN\" --format json\nklz runs heartbeat \"$RUN\" --claim \"$CLAIM\" --format json"
+    ],
+    [
+     [
+      "提交与类型校验",
+      "Submit typed output"
+     ],
+     [
+      "每个执行人使用独立私有目录。left 提交 JSON 字符串，right 提交整数。只运行对应的文件准备命令。各自保存试算摘要为 RESULT_DIGEST，续租后重新试算。",
+      "Use a private directory per delegate. Left submits a JSON string and right an integer. Run only the matching file preparation command. Set RESULT_DIGEST separately from each preview. Preview again after renewal."
+     ],
+     "umask 077\n# left\necho '\"reviewed\"' > left.json\n# right\necho '3' > right.json\n# RESULT is the absolute path to this delegate's own file.\nklz runs complete \"$RUN\" --claim \"$CLAIM\" --file \"$RESULT\" --dry-run --format json\nklz runs complete \"$RUN\" --claim \"$CLAIM\" --file \"$RESULT\" --confirm \"$RESULT_DIGEST\""
+    ],
+    [
+     [
+      "验收结果",
+      "Verify the result"
+     ],
+     [
+      "两人均提交后，gate 重新获取 acceptance 提案，独立核对结果并按新摘要批准。writer 的派发与验收重复上述流程，输出为 JSON 字符串。负责人检查运行终态及每个分支进度。",
+      "After both submit, gate retrieves the acceptance proposal, inspects outputs and approves the fresh digest. Repeat dispatch and acceptance for writer with JSON string output. Coordinator verifies terminal state and branch progress."
+     ],
+     "klz runs show \"$RUN\" --format json\nklz status --format json"
+    ],
+    [
+     [
+      "排障与下一步",
+      "Troubleshooting and next steps"
+     ],
+     [
+      "ready 长时间不变时检查收件箱轮询。leased 超时先核对外部副作用，再由原执行人重新认领。submitted 表示等待验收。重试前核对失败分支、剩余额度及保留的成功结果。",
+      "Investigate inbox polling for a long ready state. On expired leases reconcile any external effects before the original delegate claims again. Submitted means acceptance is pending. Check failed branches, remaining budget and retained outputs before retry."
+     ],
+     "klz runs list --orphaned --format json\nklz runs retry \"$RUN\" --dry-run"
     ]
    ]
   },
@@ -1029,20 +1414,75 @@
     "10 Adapt a module"
    ],
    "desc": [
-    "在已安装 page-review 的测试站点准备候选目录。",
-    "Prepare a candidate on a test site with page-review installed."
+    "在已安装 page-review 的测试站点准备候选目录。需要能读取模型、模块和工作流的开发身份。使用带 page.summary 的一次性工作区，确保 changes/revise 尚不存在。",
+    "Prepare a candidate on a test site with page-review installed. Use a developer who can read models, modules and workflows. Choose a disposable site with page.summary and no existing changes/revise."
    ],
    "blocks": [
     [
      [
-      "比较依赖",
-      "Compare dependencies"
+      "捕获基线",
+      "Capture a baseline"
      ],
      [
-      "在候选副本修改字段后重新执行 gate。按输出定位模块读取的字段和契约，复制完整模块目录到候选并更新消费者。仅在阻断项归零后检查交付。",
-      "Edit a candidate field and rerun the gate. Locate affected module field reads and contracts. Copy the complete modules directory into the candidate and update consumers. Check delivery only when blockers are resolved."
+      "先核对 page-review 的 audit 动作读取 slug、title、summary。保留初始测试结果。候选 schemas 替换完整目录，遗漏文件可能被理解为删除。",
+      "Confirm the page-review audit action reads slug, title and summary. Save baseline test results. A candidate schemas directory replaces the entire set. Omitted models may count as deletions."
      ],
-     "klz change plan\nmkdir -p changes/revise\ncp -R schemas changes/revise/\nklz module inspect page-review\nklz change plan revise --gate\nklz change check revise"
+     "klz module inspect page-review\nklz module test page-review\nklz change plan --format json\nmkdir -p changes/revise\ncp -R schemas changes/revise/"
+    ],
+    [
+     [
+      "观察阻断",
+      "Observe a blocker"
+     ],
+     [
+      "仅在候选 schemas/page.yaml 中临时删除 summary 字段定义及其在 fieldSets 中的引用。比较 actions、templateIssues、workflows 和 breaking。gate 非零时继续读取 data，不要进入 apply。",
+      "Temporarily remove the summary definition and its fieldSets references only from candidate schemas/page.yaml. Compare actions, templateIssues, workflows and breaking. When the gate exits nonzero inspect data and do not apply."
+     ],
+     "klz change plan revise --format json\nklz change plan revise --gate --format json"
+    ],
+    [
+     [
+      "以兼容方式演进",
+      "Evolve compatibly"
+     ],
+     [
+      "本次改为增加可选字段 excerpt，保留旧字段。下面的脚本只改候选文件，适用于两空格缩进的 page 模型。将完整 page-review 复制到提案，其他模块保持原状。",
+      "For this change add an optional excerpt while keeping the original field. The script touches only the candidate and expects the two-space page model. Copy the whole page-review module into the proposal without replacing other modules."
+     ],
+     "cp schemas/page.yaml changes/revise/schemas/page.yaml\nmkdir -p changes/revise/modules\ncp -R modules/page-review changes/revise/modules/\npython3 - <<'PY'\nfrom pathlib import Path\np = Path('changes/revise/schemas/page.yaml')\ns = p.read_text()\nassert '  excerpt:' not in s and 'fields:\\n' in s\np.write_text(s.replace('fields:\\n', 'fields:\\n  excerpt: {type: text}\\n', 1))\nPY"
+    ],
+    [
+     [
+      "调整消费者",
+      "Update the consumer"
+     ],
+     [
+      "在候选 module.yaml 的 audit.read.fields 加入 excerpt。仅修改候选 scripts/audit.js，在解构字段中加入 excerpt，并将缺少摘要的判断改为下方表达式。保留现有 summary 数据作为兼容输入。",
+      "In the candidate module.yaml add excerpt to audit.read.fields. In the candidate scripts/audit.js include excerpt in the destructured fields and use the following missing-summary check. Existing summary data remains a compatible input."
+     ],
+     "for (const { slug, title, summary, excerpt } of rows) {\n  if (!excerpt?.trim() && !summary?.trim()) {\n    findings.push({ slug, reason: \"missing-summary\" });\n  }\n  if (Array.from(title).length > maxTitle) {\n    findings.push({ slug, reason: \"long-title\" });\n  }\n}"
+    ],
+    [
+     [
+      "验收结果",
+      "Verify the result"
+     ],
+     [
+      "检查 gatePassed，确认 actions 中的依赖问题已解决。候选构建验证前后两版。抽查仅有 summary、仅有 excerpt 和两者皆空的样本，只有最后一种应产生 missing-summary。",
+      "Check gatePassed and confirm dependency issues are cleared under actions. Build both baseline and candidate. Test rows with only summary, only excerpt and neither. Only the final case should yield missing-summary."
+     ],
+     "klz change plan revise --gate --format json\nklz change check revise --format json"
+    ],
+    [
+     [
+      "排障与下一步",
+      "Troubleshooting and next steps"
+     ],
+     [
+      "依赖仍阻断时定位旧模型、工作流摘要、模板清单或权限，不跳过检查。隔离检查成功后把 ID 和摘要交独立审批人。字段删除需要另一个有数据迁移与回退方案的提案。",
+      "Trace remaining failures to models, workflow fingerprints, template requirements or permissions. Keep checks enabled. Hand ID and digest to a reviewer after isolation succeeds. Remove old fields in a separate proposal with migration and rollback."
+     ],
+     null
     ]
    ]
   },
@@ -1054,8 +1494,8 @@
     "11 From creation to bundle"
    ],
    "desc": [
-    "使用本地 PM2 目标验证部署准备情况。",
-    "Verify local deployment readiness for a PM2 target."
+    "使用本地 PM2 目标验证部署准备情况。准备已审核的 Starter、可用的依赖源、独立目录及本地测试配置。此流程止于本地产物与模拟验收。",
+    "Verify local deployment readiness for a PM2 target. Prepare a reviewed Starter, working package registry, clean directory and isolated test configuration. The lab ends at a local artifact and rehearsal."
    ],
    "blocks": [
     [
@@ -1067,7 +1507,51 @@
       "核对生成目录不含真实凭证。部署机独立注入环境配置，配置代理后检查单例接口、页面、资源和缓存。",
       "Inspect the bundle for leaked secrets. Inject environment settings on the target, configure the proxy and check singleton, pages, assets and cache."
      ],
-     "klz new delivery --starter base\ncd delivery\nklz doctor\nklz check --profile release\nklz deploy bundle --mode pm2 --out ./bundle\nklz doctor --intent handoff --format json"
+     "klz new delivery --starter base\ncd delivery\nklz doctor\nklz check --profile release\nklz deploy bundle --mode pm2 --out ./bundle\n"
+    ],
+    [
+     [
+      "检查部署范围",
+      "Inspect the deployment boundary"
+     ],
+     [
+      "检查站点路径和服务端口。新目录内查看生成的进程配置与运行入口，排除本机 .env、真实凭证、数据库和临时日志。发现污染时停止交付，清理来源后重新生成。",
+      "Check paths and service ports. Inspect the generated process configuration and entry points in the fresh directory. Exclude local .env, live credentials, databases and transient logs. If contaminated, stop and regenerate from a clean source."
+     ],
+     "find ./bundle -maxdepth 2 -type f\nfind ./bundle -name '.env' -o -name '*.db' -o -name '*.log'\nklz doctor --intent build --format json"
+    ],
+    [
+     [
+      "独立演练恢复",
+      "Rehearse recovery independently"
+     ],
+     [
+      "在源工作区生成内容备份。为测试环境配好独立数据库、迁移、相同站点名和专用凭证之后，核对 test 目标。只读取恢复计划，不对生产库导入。",
+      "Create a content backup in the source workspace. Provision a separate test database with migrations, the same site key and dedicated credentials. Verify the test target. Review the restore plan without importing into production."
+     ],
+     "klz deploy backup --out ./before-delivery\nklz deploy plan --in ./before-delivery --env test --format json\nklz doctor --intent deploy --env test --format json"
+    ],
+    [
+     [
+      "验收结果",
+      "Verify the result"
+     ],
+     [
+      "在可信目标的测试进程中注入环境配置。按输出地址检查首页、API 单例和媒体链接。比较浏览器内容与站点记录。用执行身份再核对 handoff 的 deferredChecks、issues 和 deliveries。",
+      "Inject settings into trusted test processes. Check the homepage, singleton and media links at the reported origins. Compare browser content with site records. As the runner inspect deferredChecks, issues and deliveries under handoff."
+     ],
+     "klz preview\nklz doctor --intent handoff --format json"
+    ],
+    [
+     [
+      "排障与下一步",
+      "Troubleshooting and next steps"
+     ],
+     [
+      "存在工作流时，单次轮询或入队不能证明交付。需要当前令牌与工作流摘要下含真实完成步骤的合格运行。交付失败时保留旧包和备份，分开核对部署诊断、运行证据及第三方回执。",
+      "With workflows, a poll or enqueue is insufficient. A qualifying run must include actual completed steps under the current token and workflow digest. Keep the previous artifact and backup on failure. Check deployment diagnostics, run evidence and third-party receipts separately."
+     ],
+     null
     ]
    ]
   },
@@ -1079,8 +1563,8 @@
     "12 The Klozon website"
    ],
    "desc": [
-    "官网沿用已有 Astro 工作区。运营内容由站点管理，文档由源码和版本化快照生成。",
-    "This site retains an attached Astro workspace. Site content and versioned documentation snapshots have separate owners."
+    "官网沿用已有 Astro 工作区。运营内容由站点管理，文档由源码和版本化快照生成。仅在已经恢复官网数据的本地副本进行编辑。单独检出源码没有已发布记录或运行凭证，不能直接开展修订。",
+    "This site retains an attached Astro workspace. Site content and versioned documentation snapshots have separate owners. Edit only a local restored copy of the site. A source checkout alone lacks published records and runtime credentials needed for revisions."
    ],
    "blocks": [
     [
@@ -1093,6 +1577,50 @@
       "Check the website root. With sibling repositories and a built SDK, run the drift check. Supply localized descriptions and examples for new commands."
      ],
      "klz doctor --format json\ncd template/astro\nnode scripts/docs.mjs --check"
+    ],
+    [
+     [
+      "检查双重事实来源",
+      "Trace both sources"
+     ],
+     [
+      "从官网根目录检查已发布 page/home 的 content 对象和 site_config。技术正文由 scripts/docs-guides.mjs 管理，工具参考从正式 CLI 和 SDK 生成。分别确认负责修订内容和生成代码的身份。",
+      "From the website root inspect the published page/home content and site_config. Technical prose lives in scripts/docs-guides.mjs inside the frontend. CLI and SDK references are generated. Identify separate owners for content and generated code."
+     ],
+     "klz schema show --type page --format json\nklz content get --type page --slug home --format json\nklz content get --type site_config --slug site-config --format json"
+    ],
+    [
+     [
+      "准备首页双语修订",
+      "Prepare a bilingual revision"
+     ],
+     [
+      "只在副本内调整 scripts/editorial/home.json 的中英文文案。content 字段按对象整体更新，需要同时保留两种语言和未修改字段。脚本默认只显示试算差异；复核后才使用 --stage 保存草稿。",
+      "Edit both translations in scripts/editorial/home.json only in the local copy. The content object is replaced as a unit, so retain both languages and untouched fields. The script shows a diff by default. Stage the draft only after review."
+     ],
+     "python3 scripts/editorial/revise.py home\npython3 scripts/editorial/revise.py home --stage\nklz content revision show --type page --slug home --id \"$REV\" --format json\nklz content revision preview --type page --slug home --id \"$REV\" --ttl 15m"
+    ],
+    [
+     [
+      "验收结果",
+      "Verify the result"
+     ],
+     [
+      "将脚本输出的修订 ID 设为 REV。预览进程返回的 apiUrl 设为 API，在另一终端启动独立前端。核对 / 与 /en，并确认普通开发端口仍显示旧内容。之后从站点根目录重跑文档、示例和能力矩阵检查。",
+      "Set REV to the staged ID and API to the preview process apiUrl. In another shell start an isolated frontend. Compare / and /en and verify the normal development port retains published copy. Then rerun docs, examples and matrix checks from the site root."
+     ],
+     "klz dev --api-url \"$API\" --host 127.0.0.1 --web-port 14321\npnpm --dir template/astro run check:drift\npnpm --dir template/astro run check:examples\npnpm --dir template/astro run check:coverage"
+    ],
+    [
+     [
+      "排障与下一步",
+      "Troubleshooting and next steps"
+     ],
+     [
+      "若 publishable 为 false，先比较当前基线与校验错误，禁止自动发布。若生成快照漂移，核对工具提交与 SDK 构建后生成候选差异。内容交发布人，工程契约走独立变更集。",
+      "When publishable is false compare the current baseline and validation errors before any publication. On snapshot drift check the tool commit and SDK build, then regenerate a candidate diff. Route content to the publisher and engineering contracts through a separate change set."
+     ],
+     null
     ]
    ]
   },
@@ -2374,7 +2902,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz approval list\nklz approval list --format json"
+     "klz approval list --format json"
     ],
     [
      [
@@ -3019,7 +3547,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz change check revise --format json\nklz change check revise"
+     "klz change check revise --format json"
     ],
     [
      [
@@ -3155,7 +3683,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz change plan --format json\nklz change plan revise --gate\nklz change plan"
+     "klz change plan --format json\nklz change plan revise --gate\nklz change plan revise --format json"
     ],
     [
      [
@@ -3846,7 +4374,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz content create --type page --file hello.json --dry-run\nklz content create --type page --file hello.json\nklz content create --type faq --file faq.json --dry-run"
+     "klz content create --type page --file hello.json --dry-run\nklz content create --type page --file hello.json\nklz content create --type article --file article.json --dry-run"
     ],
     [
      [
@@ -3993,7 +4521,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz content get --type page --slug hello --format json"
+     "klz content get --type page --slug hello --format json\nklz content get --type page --slug \"$SLUG\" --format json\nklz content get --type article --slug first-run --format json"
     ],
     [
      [
@@ -4072,7 +4600,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz content list --type \"$TYPE\"\nklz content list --type page --format json"
+     "klz content list --type page --format json\nklz content list --type \"$TYPE\""
     ],
     [
      [
@@ -4151,7 +4679,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz content revision create --type page --slug \"$SLUG\" --file patch.json --dry-run\nklz content revision create --type page --slug \"$SLUG\" --file patch.json --format json"
+     "klz content revision create --type page --slug \"$SLUG\" --file patch.json --dry-run\nklz content revision create --type page --slug \"$SLUG\" --file patch.json --format json\nklz content revision create --type page --slug \"$SLUG\" --file consultation.json --dry-run"
     ],
     [
      [
@@ -4287,7 +4815,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz content revision preview --type page --slug \"$SLUG\" --id \"$REV\" --ttl 15m"
+     "klz content revision preview --type page --slug \"$SLUG\" --id \"$REV\" --ttl 15m\nklz content revision preview --type page --slug home --id \"$REV\" --ttl 15m"
     ],
     [
      [
@@ -4491,7 +5019,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz content revision show --type page --slug \"$SLUG\" --id \"$REV\""
+     "klz content revision show --type page --slug \"$SLUG\" --id \"$REV\"\nklz content revision show --type page --slug home --id \"$REV\" --format json"
     ],
     [
      [
@@ -4559,7 +5087,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz content set-status --type page --slug hello --to published --dry-run"
+     "klz content set-status --type article --slug first-run --to published --dry-run\nklz content set-status --type article --slug first-run --to published"
     ],
     [
      [
@@ -4717,7 +5245,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz content validate --type page --file hello.json\nklz content validate --type faq --file faq.json"
+     "klz content validate --type page --file hello.json\nklz content validate --type article --file article.json\nklz content validate --type faq --file faq.json"
     ],
     [
      [
@@ -5068,7 +5596,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz deploy backup --operations --out ./run-backup\nklz deploy backup --out ./backup-01"
+     "klz deploy backup --operations --out ./run-backup\nklz deploy backup --out ./backup-01\nklz deploy backup --out ./before-delivery"
     ],
     [
      [
@@ -5408,7 +5936,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz deploy plan --operations --in ./run-backup\nklz deploy plan --in ./backup-01 --env test"
+     "klz deploy plan --operations --in ./run-backup\nklz deploy plan --in ./backup-01 --env test\nklz deploy plan --in ./before-delivery --env test --format json"
     ],
     [
      [
@@ -5612,7 +6140,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz dev\nklz dev --api-url \"$API\" --host 127.0.0.1 --web-port 4322"
+     "klz dev\nklz dev --api-port 18080 --web-port 14321\nklz dev --api-url \"$API\" --host 127.0.0.1 --web-port 4322"
     ],
     [
      [
@@ -6847,7 +7375,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz help --format json\nklz help content revision publish --format json"
+     "klz help new --format json\nklz help --format json\nklz help content revision publish --format json"
     ],
     [
      [
@@ -6915,7 +7443,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz mcp serve --dir /srv/site --tools schema_show,content_list"
+     "klz mcp serve --dir . --tools schema_show,content_list <<'RPC'"
     ],
     [
      [
@@ -7255,7 +7783,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz module check"
+     "klz module check\nklz module check local-tools"
     ],
     [
      [
@@ -7459,7 +7987,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz module inspect page-review"
+     "klz module inspect page-review\nklz module inspect local-tools"
     ],
     [
      [
@@ -7889,7 +8417,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz new demo --starter base\nklz new company --template corporate-standard\nklz new journal --template docs-blog"
+     "klz new demo --starter base\nklz new offline --headless\nklz new company --template corporate-standard"
     ],
     [
      [
@@ -8433,7 +8961,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz route export --ts --module @klozon-ai/core --out ./route-types.ts"
+     "klz route export --ts --module @klozon-ai/core --out ./lab-routes.ts\nklz route export --ts --module @klozon-ai/core --out ./route-types.ts"
     ],
     [
      [
@@ -8569,7 +9097,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz route run echo --param message=hello"
+     "klz route run echo --param message=hello --format json"
     ],
     [
      [
@@ -8863,7 +9391,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz runs claim \"$TASK\""
+     "klz runs claim \"$RUN\" --format json"
     ],
     [
      [
@@ -8942,7 +9470,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz runs complete \"$TASK\" --claim \"$CLAIM\" --file result.json"
+     "klz runs complete \"$RUN\" --claim \"$CLAIM\" --file \"$RESULT\" --dry-run --format json\nklz runs complete \"$RUN\" --claim \"$CLAIM\" --file \"$RESULT\" --confirm \"$RESULT_DIGEST\""
     ],
     [
      [
@@ -9100,7 +9628,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz runs heartbeat \"$TASK\" --claim \"$CLAIM\""
+     "klz runs heartbeat \"$RUN\" --claim \"$CLAIM\" --format json"
     ],
     [
      [
@@ -9258,7 +9786,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz runs list --orphaned"
+     "klz runs list --orphaned\nklz runs list --orphaned --format json"
     ],
     [
      [
@@ -9857,7 +10385,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz runs show \"$RUN\"\nklz runs show \"$RUN\" --format json"
+     "klz runs show \"$RUN\" --format json"
     ],
     [
      [
@@ -9936,7 +10464,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz runs tasks\nklz runs tasks --format json"
+     "klz runs tasks --available --format json\nklz runs tasks --format json"
     ],
     [
      [
@@ -10015,7 +10543,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz runs work --once\nklz runs work"
+     "klz runs work --once\nklz runs work --format json\nklz runs work"
     ],
     [
      [
@@ -10298,7 +10826,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz schema export --ts --module @klozon-ai/core --out ./types.ts"
+     "klz schema export --ts --module @klozon-ai/core --out ./types.ts\nklz schema export --ts --module @klozon-ai/core --out ./lab-types.ts"
     ],
     [
      [
@@ -10581,7 +11109,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz site attach"
+     "klz site attach\nklz site attach --template-dir ./template --framework astro --git=false"
     ],
     [
      [
@@ -12143,7 +12671,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz workflow run sample --key trial-1 -p source=trial --dry-run --format json\nklz workflow run sample --key trial-1 -p source=trial --confirm \"$DIGEST\"\nklz workflow run team --key trial-1 -p text=demo --dry-run"
+     "klz workflow run sample --key trial-1 -p source=trial --dry-run --format json\nklz workflow run sample --key trial-1 -p source=trial --confirm \"$DIGEST\"\nklz workflow run team --key trial-1 -p text=demo --dry-run --format json"
     ],
     [
      [

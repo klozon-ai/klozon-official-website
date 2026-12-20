@@ -424,3 +424,233 @@ artifacts     artifact:write / artifact:read
 engine DDL    db:migrate
 local DDL     db:migrate:local
 strict DDL    db:migrate:local:production`)
+
+// Each lab keeps its runnable snippets next to the expected results and failure path.
+const topic=slug=>guides.find(([id])=>id===slug)
+const step=(z,e,zh,en,code)=>[[z,e],[zh,en],code]
+const setup=(zh,en,code)=>step('准备工作','Before you begin',zh,en,code)
+const verify=(zh,en,code)=>step('验收结果','Verify the result',zh,en,code)
+const recover=(zh,en,code)=>step('排障与下一步','Troubleshooting and next steps',zh,en,code)
+const extend=(slug,...steps)=>topic('tutorials/'+slug)[4].push(...steps)
+const before=(slug,z,e)=>{
+ const intro=topic('tutorials/'+slug)[3]
+ intro[0]+=z
+ intro[1]+=' '+e
+}
+const getting=topic('getting-started')[4]
+getting.splice(0,2,
+ setup('选择与你的系统匹配的一组命令。正式安装脚本检测操作系统和处理器，并用发行版 checksums.txt 校验文件。请先检查现有 klz 路径和版本，保留可恢复的原程序。前端示例需要 Git、Node.js 20.19 或更高版本和 pnpm。仅运行 API 时无需前端依赖。','Choose one platform below. The official installer detects the OS and processor and checks the download against the release checksums.txt. Locate any existing klz binary and keep a recoverable copy first. Frontend examples need Git, Node.js 20.19 or newer and pnpm. API-only usage has no frontend toolchain requirement.'),
+ step('macOS · Apple Silicon 与 Intel','macOS · Apple Silicon and Intel','在终端查看 uname。arm64 为原生 Apple Silicon，x86_64 为 Intel 或翻译环境。若使用 Rosetta，请先确认需要哪种二进制。下载后审阅脚本，再执行安装。安装器优先使用可写的 /usr/local/bin，无法写入时改用 ~/.local/bin。','Check uname in Terminal. arm64 denotes native Apple Silicon, x86_64 denotes Intel or translation. Under Rosetta, first decide which architecture you need. Inspect the downloaded file before running it. The installer prefers a writable /usr/local/bin and falls back to ~/.local/bin.',`uname -m
+type -a klz || true
+curl -fsSLo install-klz.sh https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.sh
+less install-klz.sh
+KLZ_VERSION=v1.0.0 sh install-klz.sh
+export PATH="$HOME/.local/bin:$PATH"
+command -v klz
+klz version --format json`),
+ step('Linux · 用户级安装','Linux · User-local install','支持 amd64 和 arm64。此例固定安装到当前用户目录，不需要修改系统目录。在新会话中找不到命令时，将下面的 PATH 设置加入对应 shell 的启动文件。后台服务使用绝对路径。','Supported architectures are amd64 and arm64. Pin a user-owned destination without changing system directories. If a new shell cannot find the command, persist the PATH setting in its startup file. Configure services with absolute executable paths.',`uname -sm
+command -v curl
+curl -fsSLo install-klz.sh https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.sh
+cat install-klz.sh
+KLZ_VERSION=v1.0.0 KLZ_INSTALL_DIR="$HOME/.local/bin" sh install-klz.sh
+export PATH="$HOME/.local/bin:$PATH"
+"$HOME/.local/bin/klz" version --format json
+klz version --format json`),
+ step('Windows · PowerShell','Windows · PowerShell','适用于 AMD64 或 ARM64。在 PowerShell 中审阅脚本，再由符合组织执行策略的会话运行。默认目录是用户本地 Programs 下的 klz。安装后打开新窗口执行最后两行，检查多个版本是否冲突。','Use AMD64 or ARM64 PowerShell. Inspect the script and use a session permitted by your organization’s execution policy. The default directory is the user’s local Programs folder under klz. Open a new window for the last two commands and check for conflicting versions.',`$env:PROCESSOR_ARCHITECTURE
+Invoke-WebRequest https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.ps1 -OutFile install-klz.ps1
+Get-Content .\\install-klz.ps1
+$env:KLZ_VERSION="v1.0.0"
+.\\install-klz.ps1
+Get-Command klz -All
+klz version --format json`),
+ verify('version 应显示 v1.0.0、operationContract 3 和预期 executable。比较宿主和终端路径。校验失败时停止安装，确认发行标签、网络代理和下载来源，不跳过摘要验证。以下命令检查前端工具链与建站入口。','Expect v1.0.0, operationContract 3 and the intended executable. Compare host and terminal paths. Stop on a checksum mismatch and verify the release tag, proxy and download origin. Preserve checksum validation. Check frontend tools and inspect the creation command.',`git --version
+node --version
+pnpm --version
+klz help new --format json`))
+getting.push(step('没有网络或前端？','No frontend or network?','在空目录选择另一条路径。headless 使用内嵌的 page 和 site_config，无需下载行业模板。保持 serve 启动，在另一终端检查接口。','Use this alternative in a fresh directory. Headless mode uses embedded page and site_config contracts without downloading a template. Leave serve running and query from a second terminal.',`klz new offline --headless
+cd offline
+klz doctor --format json
+klz serve
+curl 'http://127.0.0.1:8080/api/v1/contents/page?site=offline'`))
+getting.push(recover('其余实验默认使用 POSIX shell；Windows 可在独立 WSL 环境安装 Linux 版本后执行，或把示例 JSON 保存为 UTF-8 文件。遇到初始化中断时先在已创建目录运行 doctor 核对 issues 和 next，避免重复覆盖。端口冲突时同时选择新的 API 和 Web 端口。','Remaining labs use a POSIX shell. On Windows install the Linux binary in an isolated WSL environment or save JSON examples as UTF-8 files. After interrupted setup inspect doctor issues and next in the existing directory before retrying. For port conflicts reserve new API and web ports together.',`klz doctor --format json
+klz dev --api-port 18080 --web-port 14321`))
+before('company','准备独立父目录、Node.js、pnpm 和可访问正式模板清单的网络。确认 company 目录尚不存在。','Prepare a clean parent directory, Node.js, pnpm and network access to the released catalog. Confirm company does not already exist.')
+extend('company',
+ step('识别真实页面','Find the live page','保持第一个终端的开发服务运行。第二个终端进入 company，以本站账号列出 page。选择一个 published 记录，把它的 slug 填入 SLUG。检查标题和 summary 的类型。','Keep the dev process running. In another shell inside company, list pages using the site identity. Set SLUG to a published entry and inspect title and summary types.',`klz schema show --type page --format json
+klz content list --type page --format json
+klz content get --type page --slug "$SLUG" --format json`),
+ step('准备一次受控编辑','Prepare a controlled edit','撰稿身份需有 content:page:read 与 content:page:write。试算前记录原始 summary，确认只变化一个字段后再创建修订。将返回 id 记作 REV。','Grant the drafter content:page:read and content:page:write. Record the original summary before previewing. Create the revision only after verifying one field changes. Set REV to the returned id.',`echo '{"summary":"Request a technical consultation."}' > consultation.json
+klz content revision create --type page --slug "$SLUG" --file consultation.json --dry-run
+klz content revision create --type page --slug "$SLUG" --file consultation.json --format json
+klz content revision show --type page --slug "$SLUG" --id "$REV"`),
+ verify('在预览进程中检查新摘要，公开接口仍应返回旧值。将试算差异和预览截图交给独立发布人。若模板不展示 summary，核对 API 返回值和模板字段投影。','Check the revised summary in the preview process. The public endpoint should still expose the prior value. Hand the diff and preview to an independent publisher. If the template omits summary, check the API and field projection.',`klz content revision preview --type page --slug "$SLUG" --id "$REV" --ttl 15m
+curl "http://127.0.0.1:8080/api/v1/contents/page/$SLUG?site=company"`),
+ recover('模板安装失败时先查看锁定版本及摘要。存在部分目录就运行诊断，避免重新初始化。基线发生变化时重新读取线上记录，再创建修订。发布步骤见内容治理。','For failed installation check the locked template version and digest. Diagnose an existing partial directory before initializing again. If the baseline changed, read the current record and prepare a fresh revision. Continue in Content for publishing.','klz doctor --intent build --format json'))
+before('publication','使用带 article 和 doc_page 模型的 docs-blog。开始前在 POSIX shell 中执行 export TYPE=article。','Use docs-blog with article and doc_page models. Start by running export TYPE=article in your POSIX shell.')
+extend('publication',
+ step('准备一篇技术文章','Prepare a technical article','保持 dev 运行，另开终端进入 journal。确认 slug 未被占用。示例使用文章的 Markdown 正文和纯文本标题。先校验并预览写入。','Keep dev running and open a second terminal in journal. Choose an unused slug. Use Markdown for the body and plain text for the title. Validate and preview first.',`cat > article.json <<'JSON'
+{"slug":"first-run","title":"First run","summary":"How to check a site","body":"## Inspect the workspace\\nRun klz doctor."}
+JSON
+klz content validate --type article --file article.json
+klz content create --type article --file article.json --dry-run
+klz content create --type article --file article.json
+klz content get --type article --slug first-run --format json`),
+ verify('确认草稿存在且未公开。由持有 content:article:publish 的人员核对状态试算，获准后只在本地测试站执行发布。再用公开详情接口和检索交叉检查。','Confirm that the draft exists privately. Have a content:article:publish holder review the transition. After approval publish only in the local lab, then cross-check the public detail endpoint and search.',`klz content set-status --type article --slug first-run --to published --dry-run
+klz content set-status --type article --slug first-run --to published
+curl 'http://127.0.0.1:8080/api/v1/contents/article/first-run?site=journal'
+curl 'http://127.0.0.1:8080/api/v1/search?site=journal&q=First&types=article'`),
+ recover('若字段校验失败，以当前 article 模型为准修正 JSON。若命令成功但页面缺失，检查站点参数、发布状态、文章路由和模板查询，再查看索引。后续修改用修订流程。','For validation errors align JSON with the installed article model. If a successful write is missing on the site, check site argument, publication status, frontend route and template query before indexing. Use revisions for subsequent edits.'))
+before('attach','在接入前备份现有前端、锁文件和环境配置。验证前端能独立启动，且存在模板描述文件。','Back up the frontend, lockfile and environment. Verify standalone startup and locate the template descriptor.')
+extend('attach',
+ step('替换为真实前端','Use your own frontend','以上是复现路径。接入既有独立 Starter 时跳过 scaffold，在其根目录查找 template.yaml。若描述文件位于 ./template，采用下列命令。若位于其他位置，用该目录相对路径替换。缺少描述文件时先补齐框架、引擎和 SDK 约束。','The preceding commands reproduce a standalone project. For an existing Starter skip scaffold and locate template.yaml from its root. Use these commands if the descriptor lives in ./template. Otherwise substitute its relative directory. Add framework, engine and SDK constraints first if missing.',`klz site attach --template-dir ./template --framework astro --git=false
+klz site describe --format json
+klz dev --api-port 18080 --web-port 14321`),
+ verify('在另一个终端请求返回配置时使用 klozon.yaml 的实际 site。识别响应中的站点名，检查前端是否读取该值。API 不可达时确认后端进程、端口和站点绑定。','From another shell set SITE to the site key in klozon.yaml. Check the returned site name and confirm the frontend uses it. If unreachable, inspect backend process, port and binding.',`curl "http://127.0.0.1:18080/api/v1/singletons/site_config?site=$SITE"
+klz change plan --format json
+klz check --format json`),
+ recover('已有接入记录时停止 attach，改用 doctor 检查迁移和依赖。核对 Git 差异，排除 .env 和数据库文件。需要撤销时在独立目录恢复原前端和备份，保留新数据供核对。','Stop attaching if a workspace exists. Use doctor to inspect migrations and dependencies. Review Git changes and exclude .env and database files. To undo, restore the original frontend and backup in a separate directory while retaining new data for reconciliation.'))
+before('schema','在无同名子目录的父目录操作。需要模型管理权限和 FAQ 草稿写权限。','Start in a parent without a lab folder. Use schema management and FAQ draft permissions.')
+extend('schema',
+ step('验证失败路径','Test the failure path','故意省略 answer。确认返回非零状态与字段校验信息。这一步不应写入记录。若通过，检查是否在 lab 下以及实际加载的字段。','Omit answer deliberately. Expect a nonzero status and a field validation message without persisting anything. If accepted, inspect your current directory and loaded schema.',`echo '{"slug":"broken","title":"Missing answer"}' > invalid.json
+klz content validate --type faq --file invalid.json --format json`),
+ verify('同意写入后创建有效草稿，查询 slug 并导出类型。检查返回标题和 answer，以及生成的 ContentMap 中的 faq 类型。','After authorizing the write create the valid draft, read its slug and export types. Check title and answer in the response and faq under ContentMap.',`klz content create --type faq --file faq.json
+klz content get --type faq --slug start --format json
+klz schema export --ts --module @klozon-ai/core --out ./lab-types.ts
+klz change plan --format json`),
+ recover('如果 slug 已存在，不要覆盖原记录。换一个测试标识重新校验。修改必填字段前先导出并验证存量记录，检查关联视图和模块，最后更新应用类型。','Do not overwrite an existing slug. Validate with a new test identifier. Before tightening required fields export and test existing records, inspect dependent views and modules, then refresh application types.'))
+before('route','先执行 klz new route-lab --headless，再进入 route-lab。实验使用 SQLite 与默认本机端口。','Run klz new route-lab --headless and enter route-lab. Use the default local port and SQLite.')
+extend('route',
+ step('验证 HTTP 之外的入口','Verify the CLI entry','保持 HTTP 服务运行。另开终端进入相同工作区，调用同一动作并检查返回的 message。通过路由导出生成 RouteMap 供客户端使用。','Leave HTTP running. In a second shell at the same root, call the same route and inspect message. Export RouteMap for the application.',`klz route list --format json
+klz route run echo --param message=hello --format json
+klz route export --ts --module @klozon-ai/core --out ./lab-routes.ts`),
+ verify('对照正常请求。缺必填参数与多余参数应得到 400 INVALID_QUERY。错误方法应得到 404 ROUTE_NOT_FOUND。记录响应状态和 error.code。','Compare with the successful request. Missing and undeclared arguments should return 400 INVALID_QUERY. A method mismatch should return 404 ROUTE_NOT_FOUND. Capture status and error.code.',`curl -i 'http://127.0.0.1:8080/api/v1/ext/echo'
+curl -i 'http://127.0.0.1:8080/api/v1/ext/echo?message=ok&unknown=1'
+curl -i -X POST 'http://127.0.0.1:8080/api/v1/ext/echo'`),
+ recover('服务拒绝启动时先检查重复路由 ID、SQL 文件位置和绑定名，再执行 route check。写接口必须声明 agent、权限和站点能力依赖。先用试验库验证事务回滚与事件，再接入业务。','If startup fails inspect duplicate IDs, SQL paths and binding names, then rerun route check. Require agent authentication and explicit permissions for writes. Declare any capability dependency. Verify rollback and events in a disposable database before integration.'))
+before('module','准备两个独立 headless 工作区 author 与 consumer。在 author 内开始，确认不存在 local-tools 模块或 distribution 目录。','Create separate author and consumer headless sites. Start in author without an existing local-tools module or distribution folder.')
+topic('tutorials/module')[4][0][2]=topic('tutorials/module')[4][0][2].replace('klz add local-tools','export REGISTRY="$PWD/distribution"\ncd ../consumer\nklz add local-tools')
+extend('module',
+ step('安装到消费者工作区','Install in the consumer','检查试算中的名称、版本和来源摘要。授权后安装并运行测试。查看 module.yaml 中的 echo 入口和 schema:read 授权。','Check name, version and source digest in the preview. Once approved install and test. Inspect the echo entry and schema:read permission in module.yaml.',`klz add local-tools --registry "$REGISTRY"
+klz module inspect local-tools
+klz module test local-tools
+klz run local-tools.echo -p value=hello`),
+ step('改写站点副本','Customize the site copy','仅对刚生成的实验代码操作。保留原脚本和样例，再为输出添加前缀。先运行原测试确认它能捕获变化，然后按批准后的新契约更新断言。','Use only the freshly generated lab files. Keep the original script and fixture. Add an output prefix. Run the old test to confirm it detects the change before replacing the assertion with the approved expectation.',`cp modules/local-tools/scripts/echo.js original-echo.js
+cp modules/local-tools/tests/echo.json original-test.json
+echo 'function run({ params }) { return "site:" + params.value; }' > modules/local-tools/scripts/echo.js
+klz module test local-tools`),
+ verify('新的输出应为 site:hello。在 author 再次运行同一命令仍应返回 hello，表明消费者独立拥有源码。','Expect site:hello. In author the same command should still return hello, demonstrating independent ownership.',`echo '{"action":"echo","params":{"value":"sample"},"expected":"site:sample"}' > modules/local-tools/tests/echo.json
+klz module check local-tools
+klz module test local-tools
+klz run local-tools.echo -p value=hello`),
+ recover('冲突时比对初始摘要和当前源码。测试不通过时恢复保留的两个文件并再次检查。需要分发定制版本时更新版本号，在新的目录重新生成归档和目录索引。','Resolve conflicts by comparing initial integrity and current source. On failures restore both saved files and rerun tests. To distribute the customization, bump its version and generate a fresh archive and catalog in a new directory.'))
+before('service','需要 Go 工具链、两个独立进程环境和空闲的 8182 端口。另建用于诊断的终端，避免复用迁移凭证。','Use the Go toolchain, independent process environments and port 8182. Keep a separate diagnostic shell so migration credentials stay isolated.')
+extend('service',
+ step('检查服务声明','Inspect the descriptor','探测端点不需要 Agent 令牌。比对工作区清单的 protocol、name、version 与返回站点标识。receipt 的权限为 receipt:serve，事件为 receipt.recorded，服务迁移为 0001_service_receipt。','Discovery requires no Agent token. Compare protocol, name, version and the returned site with the workspace pin. Receipt declares receipt:serve, receipt.recorded and migration 0001_service_receipt.',`cat services/receipt.json
+curl -i http://127.0.0.1:8182/.well-known/klz-service`),
+ verify('以下 Python 脚本在隔离实验环境执行。将服务测试密钥注入该进程；切勿粘贴到命令历史。第一次提交和原样重试应返回相同回执。相同键不同字节应返回 409。','Run this Python script only in the isolated lab. Inject the service test secret into the process without pasting it into shell history. Exact retries should return the same receipt. Changed bytes under the same key should yield 409.',`python3 - <<'PY'
+import os, json, urllib.request, urllib.error, uuid
+key = uuid.uuid4().hex
+def submit(body):
+    req = urllib.request.Request('http://127.0.0.1:8182/receive', data=body,
+        headers={'Authorization':'Bearer '+os.environ['RECEIPT_SECRET'],
+                 'Idempotency-Key':key, 'Content-Type':'application/json'})
+    with urllib.request.urlopen(req, timeout=5) as res:
+        return json.load(res)
+assert submit(b'{"lab":1}') == submit(b'{"lab":1}')
+try:
+    submit(b'{"lab":2}')
+except urllib.error.HTTPError as e:
+    assert e.code == 409
+else:
+    raise AssertionError('missing conflict')
+PY`),
+ recover('401 检查测试密钥绑定。超时时使用原键和原字节核对，不能用新键盲目重试。协议摘要不符时检查进程目录和清单顺序。接收回执不能证明外部投递或支付成功。','For 401 inspect test credential binding. After timeout reconcile with identical key and bytes. If the protocol digest differs, inspect the process directory and manifest order. A receipt proves neither external delivery nor payment.'))
+before('agent','目标工作区须有 page 模型，宿主只持有独立 reader 的本站限时令牌。先在相同进程环境中核对当前身份。','The target must declare page. Give the host only a site-scoped, time-limited reader token. Verify the identity in the same process environment first.')
+extend('agent',
+ step('复现工具发现','Reproduce tool discovery','在工作区根目录向 stdio 服务逐行发送 JSON-RPC。notifications/initialized 不应有响应。检查 tools/list 只含 schema_show 和 content_list，确认返回的 inputSchema。','Send newline-delimited JSON-RPC to the stdio process at the workspace root. The initialized notification has no response. Verify that tools/list exposes only schema_show and content_list and inspect inputSchema.',`klz mcp serve --dir . --tools schema_show,content_list <<'RPC'
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"lab","version":"1"}}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"schema_show","arguments":{"type":"page"}}}
+RPC`),
+ verify('对比 ID 3 结果和 schema show 的字段名。让宿主汇报实际工具、当前页记录数量和已见 slug，不允许将当前页长度当总量。重复请求时确认宿主没有尝试写入。','Compare field names in response 3 with schema show. Ask the host for actual tools, page size and observed slugs. Do not assume one page is the entire collection. Confirm repeated reads do not trigger writes.',`klz doctor --require schema:read --format json
+klz doctor --require content:page:read --format json
+klz content list --type page --format json`),
+ recover('握手失败核对两个进程使用的绝对路径、协议与当前目录。工具不可见先检查白名单。权限拒绝检查有效权限与类型范围。将巡检结果保存为脱敏记录，交由独立撰稿身份处理。','For handshake issues compare executable paths, protocol and working directory. Inspect the allowlist for missing tools and effective grants and type scope for denial. Preserve a redacted report for a separate writing identity.'))
+before('team','按此示例创建五个独立身份，每个在独立终端由宿主注入限时令牌。在同一已迁移的测试站点执行。','Provision five distinct identities, each in a separate terminal with a short-lived host-injected token. Work in one migrated test site.')
+topic('tutorials/team')[4][0][1]=['coordinator 需要 workflow:read 和 workflow:run。gate 需要 workflow:approve。left、right 与 writer 各需要 workflow:task。核对 delegations、minimumUnits 和 blockers。保存试算摘要为 DIGEST，批准后入队，将运行 ID 记为 RUN。最后一条命令保持常驻。','Grant coordinator workflow:read and workflow:run, gate workflow:approve and each of left, right and writer workflow:task. Inspect delegations, minimumUnits and blockers. Save the preview digest as DIGEST. After approval enqueue and set RUN to the returned ID. Leave the final process running.']
+topic('tutorials/team')[4][0][2]=topic('tutorials/team')[4][0][2].replace('--dry-run','--dry-run --format json').replace('--once','--format json')
+topic('tutorials/team')[4][1]=step('审核派发','Review dispatch','gate 审阅 stage 为 dispatch 的提案，确认各分支输入、预算和接收人。分别将该提案的 id 和 approval 赋给环境变量，获准后提交。','Gate checks the dispatch proposal for branch inputs, budget and recipients. Set PROPOSAL and APPROVAL to its id and approval values. Submit after review.',`klz approval list --format json
+klz approval approve "$PROPOSAL" --confirm "$APPROVAL"`)
+extend('team',
+ step('认领与续租','Claim and renew','left 与 right 共用 RUN，但各自持有不同的 claim。将本次返回的租约值保存在对应执行进程。长任务按 expires 提前续租。','Left and right share RUN but receive distinct claims. Keep each returned lease inside its own process. Renew long tasks before expires.',`klz runs tasks --available --format json
+klz runs claim "$RUN" --format json
+klz runs heartbeat "$RUN" --claim "$CLAIM" --format json`),
+ step('提交与类型校验','Submit typed output','每个执行人使用独立私有目录。left 提交 JSON 字符串，right 提交整数。只运行对应的文件准备命令。各自保存试算摘要为 RESULT_DIGEST，续租后重新试算。','Use a private directory per delegate. Left submits a JSON string and right an integer. Run only the matching file preparation command. Set RESULT_DIGEST separately from each preview. Preview again after renewal.',`umask 077
+# left
+echo '"reviewed"' > left.json
+# right
+echo '3' > right.json
+# RESULT is the absolute path to this delegate's own file.
+klz runs complete "$RUN" --claim "$CLAIM" --file "$RESULT" --dry-run --format json
+klz runs complete "$RUN" --claim "$CLAIM" --file "$RESULT" --confirm "$RESULT_DIGEST"`),
+ verify('两人均提交后，gate 重新获取 acceptance 提案，独立核对结果并按新摘要批准。writer 的派发与验收重复上述流程，输出为 JSON 字符串。负责人检查运行终态及每个分支进度。','After both submit, gate retrieves the acceptance proposal, inspects outputs and approves the fresh digest. Repeat dispatch and acceptance for writer with JSON string output. Coordinator verifies terminal state and branch progress.',`klz runs show "$RUN" --format json
+klz status --format json`),
+ recover('ready 长时间不变时检查收件箱轮询。leased 超时先核对外部副作用，再由原执行人重新认领。submitted 表示等待验收。重试前核对失败分支、剩余额度及保留的成功结果。','Investigate inbox polling for a long ready state. On expired leases reconcile any external effects before the original delegate claims again. Submitted means acceptance is pending. Check failed branches, remaining budget and retained outputs before retry.',`klz runs list --orphaned --format json
+klz runs retry "$RUN" --dry-run`))
+before('adapt','需要能读取模型、模块和工作流的开发身份。使用带 page.summary 的一次性工作区，确保 changes/revise 尚不存在。','Use a developer who can read models, modules and workflows. Choose a disposable site with page.summary and no existing changes/revise.')
+topic('tutorials/adapt')[4][0]=step('捕获基线','Capture a baseline','先核对 page-review 的 audit 动作读取 slug、title、summary。保留初始测试结果。候选 schemas 替换完整目录，遗漏文件可能被理解为删除。','Confirm the page-review audit action reads slug, title and summary. Save baseline test results. A candidate schemas directory replaces the entire set. Omitted models may count as deletions.',`klz module inspect page-review
+klz module test page-review
+klz change plan --format json
+mkdir -p changes/revise
+cp -R schemas changes/revise/`)
+extend('adapt',
+ step('观察阻断','Observe a blocker','仅在候选 schemas/page.yaml 中临时删除 summary 字段定义及其在 fieldSets 中的引用。比较 actions、templateIssues、workflows 和 breaking。gate 非零时继续读取 data，不要进入 apply。','Temporarily remove the summary definition and its fieldSets references only from candidate schemas/page.yaml. Compare actions, templateIssues, workflows and breaking. When the gate exits nonzero inspect data and do not apply.',`klz change plan revise --format json
+klz change plan revise --gate --format json`),
+ step('以兼容方式演进','Evolve compatibly','本次改为增加可选字段 excerpt，保留旧字段。下面的脚本只改候选文件，适用于两空格缩进的 page 模型。将完整 page-review 复制到提案，其他模块保持原状。','For this change add an optional excerpt while keeping the original field. The script touches only the candidate and expects the two-space page model. Copy the whole page-review module into the proposal without replacing other modules.',`cp schemas/page.yaml changes/revise/schemas/page.yaml
+mkdir -p changes/revise/modules
+cp -R modules/page-review changes/revise/modules/
+python3 - <<'PY'
+from pathlib import Path
+p = Path('changes/revise/schemas/page.yaml')
+s = p.read_text()
+assert '  excerpt:' not in s and 'fields:\\n' in s
+p.write_text(s.replace('fields:\\n', 'fields:\\n  excerpt: {type: text}\\n', 1))
+PY`),
+ step('调整消费者','Update the consumer','在候选 module.yaml 的 audit.read.fields 加入 excerpt。仅修改候选 scripts/audit.js，在解构字段中加入 excerpt，并将缺少摘要的判断改为下方表达式。保留现有 summary 数据作为兼容输入。','In the candidate module.yaml add excerpt to audit.read.fields. In the candidate scripts/audit.js include excerpt in the destructured fields and use the following missing-summary check. Existing summary data remains a compatible input.',`for (const { slug, title, summary, excerpt } of rows) {
+  if (!excerpt?.trim() && !summary?.trim()) {
+    findings.push({ slug, reason: "missing-summary" });
+  }
+  if (Array.from(title).length > maxTitle) {
+    findings.push({ slug, reason: "long-title" });
+  }
+}`),
+ verify('检查 gatePassed，确认 actions 中的依赖问题已解决。候选构建验证前后两版。抽查仅有 summary、仅有 excerpt 和两者皆空的样本，只有最后一种应产生 missing-summary。','Check gatePassed and confirm dependency issues are cleared under actions. Build both baseline and candidate. Test rows with only summary, only excerpt and neither. Only the final case should yield missing-summary.',`klz change plan revise --gate --format json
+klz change check revise --format json`),
+ recover('依赖仍阻断时定位旧模型、工作流摘要、模板清单或权限，不跳过检查。隔离检查成功后把 ID 和摘要交独立审批人。字段删除需要另一个有数据迁移与回退方案的提案。','Trace remaining failures to models, workflow fingerprints, template requirements or permissions. Keep checks enabled. Hand ID and digest to a reviewer after isolation succeeds. Remove old fields in a separate proposal with migration and rollback.'))
+before('release','准备已审核的 Starter、可用的依赖源、独立目录及本地测试配置。此流程止于本地产物与模拟验收。','Prepare a reviewed Starter, working package registry, clean directory and isolated test configuration. The lab ends at a local artifact and rehearsal.')
+topic('tutorials/release')[4][0][2]=topic('tutorials/release')[4][0][2].replace('klz doctor --intent handoff --format json','')
+extend('release',
+ step('检查部署范围','Inspect the deployment boundary','检查站点路径和服务端口。新目录内查看生成的进程配置与运行入口，排除本机 .env、真实凭证、数据库和临时日志。发现污染时停止交付，清理来源后重新生成。','Check paths and service ports. Inspect the generated process configuration and entry points in the fresh directory. Exclude local .env, live credentials, databases and transient logs. If contaminated, stop and regenerate from a clean source.',`find ./bundle -maxdepth 2 -type f
+find ./bundle -name '.env' -o -name '*.db' -o -name '*.log'
+klz doctor --intent build --format json`),
+ step('独立演练恢复','Rehearse recovery independently','在源工作区生成内容备份。为测试环境配好独立数据库、迁移、相同站点名和专用凭证之后，核对 test 目标。只读取恢复计划，不对生产库导入。','Create a content backup in the source workspace. Provision a separate test database with migrations, the same site key and dedicated credentials. Verify the test target. Review the restore plan without importing into production.',`klz deploy backup --out ./before-delivery
+klz deploy plan --in ./before-delivery --env test --format json
+klz doctor --intent deploy --env test --format json`),
+ verify('在可信目标的测试进程中注入环境配置。按输出地址检查首页、API 单例和媒体链接。比较浏览器内容与站点记录。用执行身份再核对 handoff 的 deferredChecks、issues 和 deliveries。','Inject settings into trusted test processes. Check the homepage, singleton and media links at the reported origins. Compare browser content with site records. As the runner inspect deferredChecks, issues and deliveries under handoff.',`klz preview
+klz doctor --intent handoff --format json`),
+ recover('存在工作流时，单次轮询或入队不能证明交付。需要当前令牌与工作流摘要下含真实完成步骤的合格运行。交付失败时保留旧包和备份，分开核对部署诊断、运行证据及第三方回执。','With workflows, a poll or enqueue is insufficient. A qualifying run must include actual completed steps under the current token and workflow digest. Keep the previous artifact and backup on failure. Check deployment diagnostics, run evidence and third-party receipts separately.'))
+before('website','仅在已经恢复官网数据的本地副本进行编辑。单独检出源码没有已发布记录或运行凭证，不能直接开展修订。','Edit only a local restored copy of the site. A source checkout alone lacks published records and runtime credentials needed for revisions.')
+extend('website',
+ step('检查双重事实来源','Trace both sources','从官网根目录检查已发布 page/home 的 content 对象和 site_config。技术正文由 scripts/docs-guides.mjs 管理，工具参考从正式 CLI 和 SDK 生成。分别确认负责修订内容和生成代码的身份。','From the website root inspect the published page/home content and site_config. Technical prose lives in scripts/docs-guides.mjs inside the frontend. CLI and SDK references are generated. Identify separate owners for content and generated code.',`klz schema show --type page --format json
+klz content get --type page --slug home --format json
+klz content get --type site_config --slug site-config --format json`),
+ step('准备首页双语修订','Prepare a bilingual revision','只在副本内调整 scripts/editorial/home.json 的中英文文案。content 字段按对象整体更新，需要同时保留两种语言和未修改字段。脚本默认只显示试算差异；复核后才使用 --stage 保存草稿。','Edit both translations in scripts/editorial/home.json only in the local copy. The content object is replaced as a unit, so retain both languages and untouched fields. The script shows a diff by default. Stage the draft only after review.',`python3 scripts/editorial/revise.py home
+python3 scripts/editorial/revise.py home --stage
+klz content revision show --type page --slug home --id "$REV" --format json
+klz content revision preview --type page --slug home --id "$REV" --ttl 15m`),
+ verify('将脚本输出的修订 ID 设为 REV。预览进程返回的 apiUrl 设为 API，在另一终端启动独立前端。核对 / 与 /en，并确认普通开发端口仍显示旧内容。之后从站点根目录重跑文档、示例和能力矩阵检查。','Set REV to the staged ID and API to the preview process apiUrl. In another shell start an isolated frontend. Compare / and /en and verify the normal development port retains published copy. Then rerun docs, examples and matrix checks from the site root.',`klz dev --api-url "$API" --host 127.0.0.1 --web-port 14321
+pnpm --dir template/astro run check:drift
+pnpm --dir template/astro run check:examples
+pnpm --dir template/astro run check:coverage`),
+ recover('若 publishable 为 false，先比较当前基线与校验错误，禁止自动发布。若生成快照漂移，核对工具提交与 SDK 构建后生成候选差异。内容交发布人，工程契约走独立变更集。','When publishable is false compare the current baseline and validation errors before any publication. On snapshot drift check the tool commit and SDK build, then regenerate a candidate diff. Route content to the publisher and engineering contracts through a separate change set.'))
