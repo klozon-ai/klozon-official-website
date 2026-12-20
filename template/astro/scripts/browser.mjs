@@ -73,6 +73,49 @@ try {
           issues.push([path, width, v.id, v.impact, v.nodes[0].target, v.nodes[0].failureSummary]);
       }
       if (route === '/') {
+        const cards = page.locator('#capabilities .tile');
+        const destinations = ['team', 'content', 'schema', 'modules', 'security'];
+        assert.deepEqual(
+          await cards.evaluateAll((items) => items.map((item) => item.pathname)),
+          destinations.map((id) => prefix + '/product/' + id),
+        );
+        for (const card of await cards.all()) {
+          await card.scrollIntoViewIfNeeded();
+          await card.locator('svg').waitFor();
+          await page.waitForFunction(
+            (el) => el.getAnimations({ subtree: true }).some((a) => a instanceof CSSAnimation),
+            await card.elementHandle(),
+          );
+        }
+        if (width === 1440 || width === 390) {
+          await page.emulateMedia({ reducedMotion: 'reduce' });
+          assert.equal(
+            await cards.evaluateAll(
+              (items) => items.flatMap((el) => el.getAnimations({ subtree: true })).length,
+            ),
+            0,
+          );
+          await page.locator('#capabilities').screenshot({
+            path: target + '/capabilities-' + width + '.jpg',
+            quality: 91,
+            style: '.top,.skip{visibility:hidden!important}',
+          });
+          await page.emulateMedia({ reducedMotion: 'no-preference' });
+          const first = cards.first();
+          await first.evaluate((el) =>
+            el.getAnimations({ subtree: true }).forEach((a) => {
+              a.finish();
+            }),
+          );
+          await first.focus();
+          assert(
+            await first.evaluate((el) =>
+              el
+                .getAnimations({ subtree: true })
+                .some((a) => a instanceof CSSAnimation && a.playState === 'running'),
+            ),
+          );
+        }
         await page.locator('.traceSteps button').nth(3).click();
         assert.match(await page.locator('.terminal:visible').innerText(), /Reviewer/);
         await page.locator('.install button').click();

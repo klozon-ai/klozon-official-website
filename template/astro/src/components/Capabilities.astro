@@ -1,0 +1,627 @@
+---
+interface Props {
+  locale: 'zh' | 'en';
+}
+const en = Astro.props.locale === 'en';
+const t = (zh: string, english: string) => (en ? english : zh);
+const prefix = en ? '/en' : '';
+const cards = [
+  {
+    id: 'team',
+    title: t('多个 Agent，分工协作', 'Agents working in parallel'),
+    copy: t(
+      '研究员和编辑并行处理任务，汇总结果后交给独立审核人。',
+      'Delegate research and editing in parallel, then send both results to an independent reviewer.',
+    ),
+  },
+  {
+    id: 'content',
+    title: t('先预览，再发布', 'Preview before publishing'),
+    copy: t(
+      '在隔离环境里比较修订，访客看到的页面保持不变。',
+      'Compare revisions in isolation while visitors keep seeing the published page.',
+    ),
+  },
+  {
+    id: 'schema',
+    title: t('用 Schema 约束内容', 'Schema validation'),
+    copy: t(
+      '写入前，校验字段类型和必填项。',
+      'Define types and required fields. Validate every record before writing.',
+    ),
+  },
+  {
+    id: 'modules',
+    title: t('模块随站点而变', 'Editable modules'),
+    copy: t(
+      '模块源码归站点所有，可按需修改和测试。',
+      'Install source you own. Let agents adapt it to your site and rerun its tests.',
+    ),
+  },
+  {
+    id: 'security',
+    title: t('按职责授予权限', 'Scoped permissions'),
+    copy: t(
+      '撰稿人可以保存草稿，发布需要单独授权。',
+      'Writers can save drafts. Publishing requires a separate grant.',
+    ),
+  },
+];
+const wires = [
+  'M88 87H125Q140 87 140 72V54Q140 37 157 37H183',
+  'M88 87H125Q140 87 140 102V120Q140 137 157 137H183',
+  'M315 37H340Q356 37 356 53V72Q356 87 371 87H405',
+  'M315 137H340Q356 137 356 121V102Q356 87 371 87H405',
+];
+---
+
+<section id="capabilities" class="wrap band features" aria-labelledby="caps-title">
+  <div class="eyeline">01 / {t('核心能力', 'Core capabilities')}</div>
+  <div class="heading">
+    <h2 id="caps-title">{t('Agent 如何协作运营网站？', 'How agents run a website')}</h2>
+    <a class="jump" href={prefix + '/product'}>
+      {t('全部产品能力', 'Explore all capabilities')} →
+    </a>
+  </div>
+  <div class="bento">
+    {cards.map((card) => (
+      <a class={'tile ' + card.id} href={prefix + '/product/' + card.id}>
+        <div class="diagram" aria-hidden="true">
+          {card.id === 'team' && (
+            <svg viewBox="0 0 500 174">
+              {wires.map((d, k) => (
+                <g>
+                  <path d={d} class="wire" />
+                  <path
+                    d={d}
+                    pathLength="1"
+                    class="pulse"
+                    style={'--delay:' + (k < 2 ? 0.15 : 1.65) + 's'}
+                  />
+                </g>
+              ))}
+              <g transform="translate(58 87)">
+                <rect x="-30" y="-30" width="60" height="60" rx="16" fill="#5449e5" />
+                <g stroke="white" stroke-width="2.4" fill="none">
+                  <path d="M-12-7L0-14 12-7V7L0 14-12 7Z M-12-7L0 0 12-7M0 0V14" />
+                </g>
+                <text y="53" text-anchor="middle">
+                  {t('编排', 'Runner')}
+                </text>
+              </g>
+              {[t('研究', 'Research'), t('编辑', 'Editor')].map((label, k) => (
+                <g transform={'translate(183 ' + (k ? 114 : 14) + ')'}>
+                  <g class="arrive" style={'--delay:' + (k ? 1.05 : 0.85) + 's'}>
+                    <rect width="132" height="46" rx="10" class="panel" />
+                    <circle cx="24" cy="23" r="14" fill="var(--wash)" />
+                    <g class="stroke">
+                      {k ? (
+                        <path d="M18 26l9-9 3 3-9 9h-3zM25 19l3 3" />
+                      ) : (
+                        <>
+                          <circle cx="23" cy="22" r="5" />
+                          <path d="M27 26l4 4" />
+                        </>
+                      )}
+                    </g>
+                    <text x="46" y="28">
+                      {label}
+                    </text>
+                  </g>
+                </g>
+              ))}
+              <g transform="translate(435 87)">
+                <rect x="-30" y="-30" width="60" height="60" rx="16" class="panel" />
+                <circle r="16" fill="var(--mint)" />
+                <path d="M-7 0l5 5 10-11" class="check" pathLength="1" style="--delay:2.55s" />
+                <text y="53" text-anchor="middle">
+                  {t('验收', 'Review')}
+                </text>
+              </g>
+            </svg>
+          )}
+          {card.id === 'content' && (
+            <svg viewBox="0 0 360 174">
+              {[0, 1].map((k) => (
+                <g transform={k ? 'translate(147 46)' : 'translate(31 13)'}>
+                  <g class={k ? 'slide' : ''}>
+                    <rect
+                      width="181"
+                      height="112"
+                      rx="10"
+                      class="panel"
+                      style={k ? 'stroke:var(--accent)' : ''}
+                    />
+                    <circle cx="17" cy="16" r="4" fill={k ? 'var(--accent)' : 'var(--good)'} />
+                    <text x="29" y="21">
+                      {k ? t('修订预览', 'Preview') : t('已发布', 'Published')}
+                    </text>
+                    <path d="M0 32H181" stroke="var(--line)" />
+                    <rect
+                      x="14"
+                      y="46"
+                      width="57"
+                      height="51"
+                      rx="5"
+                      fill={k ? 'var(--wash)' : 'var(--line)'}
+                    />
+                    <path
+                      d="M20 89l16-19 10 10 7-8 12 17Z"
+                      fill={k ? 'var(--accent)' : 'var(--muted)'}
+                      opacity=".7"
+                    />
+                    <circle cx="52" cy="59" r="5" fill={k ? 'var(--accent)' : 'var(--muted)'} />
+                    <path
+                      d="M86 68H161M86 80H145M86 92H152"
+                      stroke="var(--line)"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M86 51H149"
+                      pathLength="1"
+                      class={k ? 'edit' : ''}
+                      stroke={k ? 'var(--accent)' : 'var(--muted)'}
+                      stroke-width="7"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                </g>
+              ))}
+              <path d="M67 132v4q0 11 11 11h48m-6-6 6 6-6 6" class="stroke" />
+            </svg>
+          )}
+          {card.id === 'schema' && (
+            <svg viewBox="0 0 320 174">
+              <rect x="39" y="16" width="242" height="142" rx="11" class="panel" />
+              <text x="57" y="41" class="code">
+                page.yaml
+              </text>
+              <path d="M39 54H281" stroke="var(--line)" />
+              {['title', 'slug', 'content'].map((field, k) => (
+                <g transform={'translate(51 ' + (60 + 31 * k) + ')'}>
+                  <rect
+                    width="218"
+                    height="26"
+                    rx="4"
+                    fill="var(--wash)"
+                    class="scan"
+                    style={'--delay:' + k * 0.65 + 's'}
+                  />
+                  <text class="code" x="7" y="18">
+                    {field}
+                  </text>
+                  <text class="code type" x="110" y="18">
+                    {k === 2 ? 'json' : 'string'}
+                  </text>
+                  <path
+                    d="M193 13l4 4 8-9"
+                    class="check"
+                    pathLength="1"
+                    style={'--delay:' + (k * 0.65 + 0.4) + 's'}
+                  />
+                </g>
+              ))}
+            </svg>
+          )}
+          {card.id === 'modules' && (
+            <svg viewBox="0 0 320 174">
+              <path
+                d="M23 95L160 27 297 95 160 163Z"
+                stroke="var(--accent)"
+                opacity=".4"
+                stroke-dasharray="4 4"
+                fill="none"
+              />
+              {[
+                [160, 53],
+                [105, 81],
+                [215, 81],
+                [160, 109],
+              ].map(([x, y], k) => (
+                <g transform={'translate(' + x + ' ' + y + ')'}>
+                  <g class={k === 2 ? 'insert' : ''}>
+                    <path
+                      d="M-50 0v18L0 43 50 18V0"
+                      stroke={k === 2 ? '#4536c9' : 'var(--edge)'}
+                      fill={k === 2 ? '#4536c9' : 'var(--wash)'}
+                    />
+                    <path d="M0 25V43" stroke={k === 2 ? '#958efc' : 'var(--edge)'} />
+                    <path
+                      d="M0-25L50 0 0 25-50 0Z"
+                      fill={k === 2 ? '#594dea' : 'var(--paper)'}
+                      stroke={k === 2 ? '#4536c9' : 'var(--edge)'}
+                    />
+                    <g
+                      transform="matrix(1 .5 -1 .5 0 0)"
+                      class="stroke"
+                      style={k === 2 ? 'stroke:white;stroke-width:3' : ''}
+                    >
+                      <path
+                        d={
+                          [
+                            'M-10-6H10M-10 0H10M-10 6H5',
+                            'M-9 0L-14 5-9 10M9-10L14-5 9 0M-3 12L3-12',
+                            'M-11 0H11M0-11V11',
+                            'M-10-8H10V8H-10ZM-10-1H10',
+                          ][k]
+                        }
+                      />
+                    </g>
+                  </g>
+                </g>
+              ))}
+            </svg>
+          )}
+          {card.id === 'security' && (
+            <svg viewBox="0 0 320 174">
+              <path
+                d="M74 87H108Q122 87 122 73V55Q122 41 136 41H163M74 87H108Q122 87 122 101V119Q122 133 136 133H163"
+                class="wire"
+              />
+              <g transform="translate(52 87)">
+                <circle r="27" class="panel" />
+                <g class="stroke">
+                  <circle cy="-6" r="6" />
+                  <path d="M-11 12C-11-1 11-1 11 12" />
+                </g>
+                <text y="49" text-anchor="middle">
+                  {t('撰稿人', 'Writer')}
+                </text>
+              </g>
+              {[t('保存草稿', 'Draft'), t('发布', 'Publish')].map((label, k) => (
+                <g transform={'translate(163 ' + (k ? 111 : 19) + ')'}>
+                  <g class="arrive" style={'--delay:' + (k ? 1.6 : 0.3) + 's'}>
+                    <rect width="134" height="44" rx="9" class="panel" />
+                    <text x="14" y="27">
+                      {label}
+                    </text>
+                    <circle cx="109" cy="22" r="14" fill={k ? 'var(--soft)' : 'var(--mint)'} />
+                    {k ? (
+                      <g class="stroke">
+                        <rect x="103" y="21" width="12" height="9" rx="2" />
+                        <path d="M105 21v-3a4 4 0 0 1 8 0v3" class="lock" />
+                      </g>
+                    ) : (
+                      <path d="M103 22l4 4 8-9" class="check" pathLength="1" style="--delay:.8s" />
+                    )}
+                  </g>
+                </g>
+              ))}
+            </svg>
+          )}
+        </div>
+        <div class="copy">
+          <h3>
+            {card.title}
+            <span aria-hidden="true">↗</span>
+          </h3>
+          <p>{card.copy}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>
+<style>
+  .features {
+    border-top: 0;
+  }
+  .heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+  .heading a {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .tile {
+    --edge: color-mix(in srgb, var(--accent) 26%, var(--line));
+    --wash: color-mix(in srgb, var(--accent) 10%, var(--paper));
+    --mint: color-mix(in srgb, var(--good) 13%, var(--paper));
+    grid-column: span 4;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--paper);
+    overflow: hidden;
+    transition:
+      border-color 0.25s,
+      box-shadow 0.25s;
+  }
+  .team {
+    grid-column: span 7;
+  }
+  .content {
+    grid-column: span 5;
+  }
+  .tile:is(:hover, :focus-visible) {
+    border-color: var(--edge);
+    box-shadow: 0 6px 24px #2420550d;
+  }
+  .copy {
+    padding: 22px clamp(19px, 2vw, 30px) 25px;
+  }
+  .copy h3 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: clamp(19px, 1.6vw, 23px);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    margin: 0;
+  }
+  .copy span {
+    font-size: 17px;
+    color: var(--accent);
+    font-weight: 400;
+    transition: translate 0.2s;
+  }
+  .tile:is(:hover, :focus-visible) span {
+    translate: 2px -2px;
+  }
+  .copy p {
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 8px 0 0;
+    text-wrap: pretty;
+  }
+  .diagram {
+    display: grid;
+    place-items: center;
+    background-color: var(--soft);
+    border-bottom: 1px solid var(--line);
+    height: 186px;
+    padding: 6px 12px;
+    color: var(--ink);
+  }
+  .team .diagram,
+  .content .diagram {
+    height: 208px;
+  }
+  .team .diagram,
+  .modules .diagram {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--accent) 14%, transparent) 0.9px,
+      transparent 1px
+    );
+    background-position: center;
+    background-size: 16px 16px;
+  }
+  .team .diagram {
+    background-color: color-mix(in srgb, var(--accent) 6%, var(--paper));
+  }
+  .content .diagram {
+    background-color: color-mix(in srgb, var(--good) 5%, var(--paper));
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 540px;
+    overflow: visible;
+  }
+  .diagram {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  text {
+    fill: currentColor;
+    font-size: 14px;
+    font-weight: 550;
+  }
+  .code {
+    font: 13px var(--font-mono);
+  }
+  .type {
+    fill: var(--accent);
+  }
+  .panel {
+    fill: var(--paper);
+    stroke: var(--edge);
+    stroke-width: 1.3;
+  }
+  .wire,
+  .stroke,
+  .check,
+  .pulse {
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .wire {
+    stroke: var(--edge);
+  }
+  .pulse,
+  .stroke {
+    stroke: var(--accent);
+  }
+  .check {
+    stroke: var(--good);
+    stroke-width: 2.5;
+  }
+  .pulse {
+    opacity: 0;
+  }
+  .scan {
+    opacity: 0;
+  }
+  .play .arrive {
+    animation: arrive 0.65s var(--delay) both;
+  }
+  .play .check,
+  .play .edit {
+    stroke-dasharray: 1;
+    animation: draw 0.65s var(--delay, 1s) ease-out both;
+  }
+  .play .pulse {
+    stroke-dasharray: 0.25 1;
+    animation: flow 1.05s var(--delay) linear both;
+  }
+  .play .slide {
+    animation: slide 1.15s ease-in-out both;
+  }
+  .play .scan {
+    animation: scan 1s var(--delay) both;
+  }
+  .play .insert {
+    animation: insert 2.4s ease-in-out both;
+  }
+  .play .lock {
+    animation: lock 0.55s 2s ease-out both;
+  }
+  @keyframes flow {
+    0% {
+      stroke-dashoffset: 0.25;
+      opacity: 0;
+    }
+    20%,
+    75% {
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: -1;
+      opacity: 0;
+    }
+  }
+  @keyframes arrive {
+    from {
+      transform: translateX(-9px);
+      opacity: 0.35;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes slide {
+    from {
+      transform: translate(-68px, -18px);
+      opacity: 0.25;
+    }
+    to {
+      transform: translate(0);
+      opacity: 1;
+    }
+  }
+  @keyframes scan {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    35%,
+    70% {
+      opacity: 1;
+    }
+  }
+  @keyframes insert {
+    0% {
+      transform: translate(32px, -48px);
+      opacity: 0.12;
+    }
+    35% {
+      transform: translate(0, -42px);
+      opacity: 1;
+    }
+    75% {
+      transform: translate(0, 0);
+    }
+    85% {
+      transform: translate(0, -4px);
+    }
+    100% {
+      transform: translate(0, 0);
+    }
+  }
+  @keyframes lock {
+    from {
+      transform: translateY(-5px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @media (max-width: 960px) {
+    .bento {
+      gap: 14px;
+    }
+    .tile {
+      grid-column: span 6;
+    }
+    .team {
+      grid-column: span 12;
+    }
+    .content .diagram {
+      height: 186px;
+    }
+  }
+  @media (max-width: 650px) {
+    .heading {
+      display: block;
+      margin: 12px 0 22px;
+    }
+    .heading h2 {
+      margin-bottom: 8px;
+    }
+    .tile {
+      grid-column: span 12;
+    }
+    .diagram,
+    .content .diagram,
+    .team .diagram {
+      height: 168px;
+    }
+    .team .diagram {
+      padding-inline: 0;
+    }
+    .team text {
+      font-size: 16px;
+    }
+    .copy {
+      padding: 19px 20px 21px;
+    }
+  }
+</style>
+<script>
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('play');
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.35 },
+    );
+    for (const tile of document.querySelectorAll<HTMLElement>('#capabilities .tile')) {
+      observer.observe(tile);
+      const replay = () => {
+        const parts = tile
+          .getAnimations({ subtree: true })
+          .filter((anim) => anim instanceof CSSAnimation);
+        if (parts.every((anim) => anim.playState === 'finished')) for (const part of parts) part.play();
+      };
+      tile.addEventListener('pointerenter', replay);
+      tile.addEventListener('focus', replay);
+    }
+  }
+</script>

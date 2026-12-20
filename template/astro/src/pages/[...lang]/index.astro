@@ -1,6 +1,7 @@
 ---
 import Shell from '../../layouts/Shell.astro';
 import { version, commit, operationContract } from '../../lib/release.json';
+import Capabilities from '../../components/Capabilities.astro';
 import Trace from '../../components/Trace.astro';
 import { homepage } from '../../lib/klozon';
 if (Astro.params.lang && Astro.params.lang !== 'en') return new Response('Not found', { status: 404 });
@@ -108,8 +109,9 @@ const rows = [
         <a href={pre + '/docs/sdk/storefront'}>Storefront</a>
       </div>
     </div>
+    <Capabilities {locale} />
     <section class="wrap band steps">
-      <div class="eyeline">01 / Lifecycle</div>
+      <div class="eyeline">02 / Lifecycle</div>
       <h2>{t('网站交付之后，谁来维护？', 'Who runs the site after launch?')}</h2>
       {rows.map((r) => (
         <a class="step" href={pre + r[6]}>
@@ -124,7 +126,7 @@ const rows = [
     <section class="band">
       <div class="wrap halves">
         <div>
-          <div class="eyeline">02 / Runtime</div>
+          <div class="eyeline">03 / Runtime</div>
           <h2>{t('让每个角色只做授权的事', 'Give each role a clear boundary')}</h2>
           <p>
             {t(
@@ -147,7 +149,7 @@ const rows = [
     <section class="band">
       <div class="wrap halves">
         <div>
-          <div class="eyeline">03 / Ecosystem</div>
+          <div class="eyeline">04 / Ecosystem</div>
           <h2>{t('业务留在你的网站里', 'Your site owns its business logic')}</h2>
           <p>
             {t(
@@ -274,7 +276,7 @@ const rows = [
     color: var(--accent);
   }
   .steps {
-    border: none;
+    border-top: 1px solid var(--line);
   }
   .step {
     display: grid;
