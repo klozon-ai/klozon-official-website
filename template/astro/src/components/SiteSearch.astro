@@ -319,7 +319,9 @@ const title = zh ? '全站搜索' : 'Search Klozon';
     openSearch();
   });
   modal.addEventListener('close', () => {
-    previous?.focus({ preventScroll: true });
+    // A queued close event must not steal focus from a new search or another field.
+    if (!modal.open && document.activeElement === document.body)
+      previous?.focus({ preventScroll: true });
   });
   modal.querySelector('.dismiss')!.addEventListener('click', () => modal.close());
   modal.addEventListener('click', (e) => {
