@@ -89,12 +89,6 @@ button:hover {
   height: 72px;
   justify-content: space-between;
 }
-.brand {
-  font-weight: 730;
-  letter-spacing: -1.1px;
-  font-size: 25px;
-  gap: 9px;
-}
 .tools {
   flex-shrink: 0;
   white-space: nowrap;
@@ -247,14 +241,6 @@ button:hover {
   .tools .git {
     display: none;
   }
-  .brand {
-    font-size: 22px;
-    gap: 6px;
-  }
-  .brand img {
-    width: 27px;
-    height: 27px;
-  }
   .intro,
   .story {
     padding-top: 40px;
@@ -279,29 +265,15 @@ button:hover {
 
 .brand .wordmark {
   display: block;
-  width: 126px;
+  width: 140px;
   height: auto;
 }
-.brand .night-logo,
 [data-theme='dark'] .brand .wordmark {
-  display: none;
-}
-[data-theme='dark'] .brand .night-logo {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-.brand .night-logo img {
-  width: 38px;
-  height: 38px;
+  filter: brightness(0) invert(1);
 }
 @media (max-width: 580px) {
   .brand .wordmark {
-    width: 105px;
-  }
-  .brand .night-logo img {
-    width: 31px;
-    height: 31px;
+    width: 110px;
   }
 }
 main h1,

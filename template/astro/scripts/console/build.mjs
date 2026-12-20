@@ -1,5 +1,6 @@
 // Regenerate from template/astro with node scripts/console/build.mjs --audit.
-import { writeFileSync } from 'node:fs';
+import { load } from 'cheerio';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -324,6 +325,16 @@ function controls() {
     slab('key', plan(x + 1, -1, 13, 8, 1.8), 2, 3, { inner: top(x + 1, -1, 5, rect(4, 3, 5, 2, 1)) });
   }
 }
+function processorMark() {
+  const source = readFileSync(new URL('../../public/Klozon-icon.svg', import.meta.url), 'utf8');
+  const $ = load(source, { xml: true });
+  const [x, y, w, h] = $('svg').attr('viewBox').split(' ').map(Number);
+  const scale = 24 / Math.max(w, h);
+  const dx = -(x + w / 2) * scale;
+  const dy = -(y + h / 2) * scale;
+  $('path').removeAttr('fill').addClass('mark');
+  return `<g transform="matrix(${scale} 0 0 ${scale} ${dx} ${dy})">${$('svg').html().trim()}</g>`;
+}
 function carriage() {
   const x = start;
   for (const y of [15, 47])
@@ -363,7 +374,7 @@ function carriage() {
     lit: true,
     skin: 'processor',
     bevel: 1,
-    inner: top(x, 34, 24, '<path class="mark" d="M-9 -9h5V9h-5ZM-2 -1L5 -9H11L3 0L11 9H5L-2 1Z"/>'),
+    inner: top(x, 34, 24, processorMark()),
   });
 }
 chassis();

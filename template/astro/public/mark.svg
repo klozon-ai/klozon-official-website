@@ -1,1 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#4f46e5"/><path fill="white" d="M6 6h5v20H6zM13 15l8-9h6l-9 10 9 10h-6l-8-9z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -6 108 108" role="img" aria-label="Klozon">
+<path fill="#1145BD" fill-rule="evenodd" d="M0 52C0 42 10 32 22 22C36 10 55 0 70 0C91 0 98 16 98 41C98 61 93 81 85 90C81 94.5 76 96 69 96C52 96 25 85 10 72C3 66 0 59 0 52Z
+M12 48C47 47 56 39 82 13C65 40 59 59 77 85C54 59 46 48 12 48Z"/>
+</svg>
