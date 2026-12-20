@@ -1386,7 +1386,7 @@
       "docs": "/docs/cli/content-revision-list",
       "verification": "operation discovery + help",
       "evidence": "klz help content revision list --format json",
-      "example": "klz content revision list --type page --slug \"$SLUG\""
+      "example": "klz content revision list --type page --slug \"$SLUG\"\nklz content revision list --type page --slug home --format json"
     },
     {
       "phase": "P1",
@@ -3476,7 +3476,7 @@
       "docs": "/docs/cli/stats",
       "verification": "operation discovery + help",
       "evidence": "klz help stats --format json",
-      "example": "klz stats --type page --metrics count"
+      "example": "klz stats --type page --metrics count\nklz stats --type page --metrics count --format json"
     },
     {
       "phase": "P13",

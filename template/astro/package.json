@@ -21,10 +21,11 @@
     "check:links": "node scripts/links.mjs",
     "check:i18n": "node --test scripts/test.mjs",
     "check:coverage": "cd ../.. && node scripts/matrix.mjs --check",
-    "check:deprecated": "node scripts/docs.mjs --check",
-    "check:drift": "node scripts/docs.mjs --check && node scripts/releases.mjs --check && pnpm run check:ecosystem && pnpm run check:coverage",
+    "check:deprecated": "node scripts/legacy.mjs",
+    "check:drift": "node scripts/legacy.mjs && node scripts/docs.mjs --check && node scripts/releases.mjs --check && pnpm run check:ecosystem && pnpm run check:coverage",
     "check:site": "node scripts/check-site.mjs",
-    "check:release": "pnpm lint && pnpm test && pnpm run check:drift && pnpm run check:examples && (cd ../.. && klz check --profile release --format json) && pnpm run check:site"
+    "check:release": "pnpm lint && pnpm test && pnpm run check:drift && pnpm run check:examples && (cd ../.. && klz check --profile release --format json) && pnpm run check:site",
+    "ops:draft": "node scripts/editorial.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^9.5.5",

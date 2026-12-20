@@ -1,4 +1,7 @@
 ---
 import ProductDetail from '../../../components/ProductDetail.astro'
+import { products } from '../../../lib/products'
+const product = products.find(item => item.id === Astro.params.id)
+if (!product) return new Response('Not found', {status: 404})
 ---
-<ProductDetail en={true}/>
+<ProductDetail p={product} en={true}/>

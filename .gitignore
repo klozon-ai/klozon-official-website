@@ -21,3 +21,8 @@ coverage/
 .DS_Store
 .playwright-cli/
 .history/
+
+# Private run evidence, deployment exports and isolated review bundles
+.klz-releases/
+deploy-out-*/
+*.key

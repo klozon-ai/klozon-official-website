@@ -2112,6 +2112,277 @@
    ]
   },
   {
+   "slug": "getting-started/maintenance",
+   "group": 0,
+   "title": [
+    "更新、回退与卸载",
+    "Update, revert and uninstall"
+   ],
+   "desc": [
+    "用可执行文件的真实路径识别安装来源。站点数据、SDK 与 CLI 分开管理。",
+    "Resolve the active executable first. Site data, SDK packages and the CLI have separate lifecycles."
+   ],
+   "blocks": [
+    [
+     [
+      "更新前留存证据",
+      "Before updating"
+     ],
+     [
+      "记录 executable、commit 和 operationContract。停止受影响的 worker，保留当前二进制和可恢复的数据库备份。在新目录验证目标版本和四个 Skills。",
+      "Save the executable path, commit and operation contract. Stop affected workers and preserve the binary and a restorable backup. Check the target version and four Skills in a new directory."
+     ],
+     "klz version --format json\nklz upgrade --help\nklz doctor --format json"
+    ],
+    [
+     [
+      "安装源缺少版本",
+      "Registry lag"
+     ],
+     [
+      "若 npm 返回 ETARGET，检查当前 registry，再比较官方 registry 返回的版本和完整性。仅为本次命令指定来源，保留现有项目的锁文件与包管理器。",
+      "On npm ETARGET compare your registry against the version and integrity reported by npm upstream. Override the registry per command and keep the project package manager and lockfile."
+     ],
+     "npm config get registry\nnpm view @klozon-ai/astro@1.0.0 version dist.integrity --registry=https://registry.npmjs.org/"
+    ],
+    [
+     [
+      "回退与卸载",
+      "Revert or uninstall"
+     ],
+     [
+      "先停掉引用旧路径的服务和 MCP 客户端，再用原安装方式移除程序或将已确认的单文件移至备份目录。检查 PATH 中是否仍有其他副本。不要删除站点目录、媒体或数据库。回退二进制前验证旧版本能否读取新迁移；不兼容时在隔离环境恢复配套快照。",
+      "Stop services and MCP clients using the old path. Use the original installer to remove it or move the verified standalone binary into backup storage. Look for additional copies on PATH. Preserve site directories, media and data. Before reverting, check migration compatibility and restore a matching snapshot in isolation if required."
+     ],
+     "# macOS / Linux\ncommand -v klz\n# PowerShell\nGet-Command klz -All"
+    ]
+   ]
+  },
+  {
+   "slug": "architecture/workspace",
+   "group": 1,
+   "title": [
+    "从目录到运行实例",
+    "From files to a running site"
+   ],
+   "desc": [
+    "从根目录定位配置、源码、内容和运行状态。",
+    "Trace configuration, source, content and runtime state from the site root."
+   ],
+   "blocks": [
+    [
+     [
+      "路径由配置决定",
+      "Resolve paths from configuration"
+     ],
+     [
+      "先核对 doctor 返回的 root、site、frontend 与 environment。框架目录可能嵌套在模板中，manifest 也可能与框架目录同级。下例是官网布局，其他项目以 paths 为准。",
+      "Read root, site, frontend and environment from doctor. The frontend can be nested with a sibling manifest. This example follows the portal. Use your own paths for other sites."
+     ],
+     "klozon.yaml\nschemas/                 views/\ntemplate/template.manifest.json\ntemplate/astro/src/\nmodules/                 workflows/\ndata/                    media/\nbackups/                 .env"
+    ],
+    [
+     [
+      "选择存储层",
+      "Choose the storage layer"
+     ],
+     [
+      "页面和 FAQ 使用 contents 的公共列与 payload。高频事务写入采用站点自有表或独立服务。视图聚合读取，路由用绑定参数执行站点事务。服务私有表由服务迁移负责，不经本地 SQL 访问。",
+      "Pages and FAQs use shared columns and payload in contents. Place frequent transactional writes in site tables or a separate service. Views aggregate reads and routes bind transaction parameters. The service owns its private tables and migrations."
+     ],
+     null
+    ],
+    [
+     [
+      "配置排障",
+      "Diagnose configuration"
+     ],
+     [
+      "确认 CLI 和宿主使用同一个站点根目录。flag 优先于环境变量，外部 KLZ_CONFIG 覆盖内嵌值。数据库连接及令牌单独注入，输出配置时复核敏感字段。",
+      "Check that the CLI and host agree on the site root. Flags override environment values and KLZ_CONFIG overrides embedded settings. Inject credentials independently and review output before sharing."
+     ],
+     "klz config show --format json\nklz site describe --format json"
+    ]
+   ]
+  },
+  {
+   "slug": "content/quality",
+   "group": 4,
+   "title": [
+    "媒体、检索与内容质量",
+    "Media, search and content quality"
+   ],
+   "desc": [
+    "用同一条公开记录定位列表、搜索和页面显示差异。",
+    "Use one published record to reconcile listings, search and rendered pages."
+   ],
+   "blocks": [
+    [
+     [
+      "按状态隔离",
+      "Check status first"
+     ],
+     [
+      "在正确站点读取 slug，检查 status 和更新时间。已发布对象的新修订只在专用预览中检查。未发布内容不能用公开列表验收。",
+      "Read the slug under the correct site and inspect status and update time. Use the dedicated preview for revisions. Public lists cannot verify unpublished content."
+     ],
+     "klz content get --type page --slug home --format json\nklz content revision list --type page --slug home --format json"
+    ],
+    [
+     [
+      "核对媒体引用",
+      "Inspect media references"
+     ],
+     [
+      "先检查 Schema 中 media 标记。上传需媒体权限，保存返回的引用，再用 SDK 按当前媒体域名解析。迁移前核对文件和数据库引用是否成对，公开页面不得包含临时签名或令牌。",
+      "Inspect media flags first. Upload under a media grant, store the returned reference and resolve it against the current media origin. Reconcile files and records before transfer. Keep temporary signatures and credentials out of public HTML."
+     ],
+     "klz media list --format json\nklz media upload --help"
+    ],
+    [
+     [
+      "检查索引滞后",
+      "Investigate stale results"
+     ],
+     [
+      "先查详情，再用标题关键词查公开检索。检查发布状态、站点、类型和缓存。只有确认需要并获授权后才重建索引。stats 的分组和指标需满足字段许可。",
+      "Read the detail endpoint before searching for a title term. Inspect publication, site, type and cache. Reindex only when needed and authorized. Stats grouping and metrics must respect the schema."
+     ],
+     "curl 'http://127.0.0.1:8080/api/v1/contents/page/home?site=demo'\ncurl 'http://127.0.0.1:8080/api/v1/search?site=demo&types=page&q=Home'\nklz ai reindex --help\nklz stats --type page --metrics count --format json"
+    ]
+   ]
+  },
+  {
+   "slug": "api/responses",
+   "group": 5,
+   "title": [
+    "请求、响应与错误处理",
+    "Requests, responses and failures"
+   ],
+   "desc": [
+    "分别处理 HTTP 状态、JSON 信封和业务结果。",
+    "Handle HTTP status, JSON envelopes and domain results separately."
+   ],
+   "blocks": [
+    [
+     [
+      "对齐请求与返回值",
+      "Match request and result"
+     ],
+     [
+      "选择字段后直接从 data 中读取。列表返回数组和分页元数据，单例用单独的入口。下方是说明结构的示例，站点记录和总数会变化。",
+      "Read projected fields directly from data. Lists include pagination and singletons use a dedicated endpoint. This illustrative response shows the structure only. Counts and records depend on the site."
+     ],
+     "GET /api/v1/contents/page?site=demo&fields=slug,title&page=1&pageSize=10\n{\"ok\":true,\"data\":[{\"slug\":\"home\",\"title\":\"Home\"}],\"meta\":{\"pagination\":{\"page\":1,\"pageSize\":10,\"total\":1,\"pageCount\":1}},\"error\":null}"
+    ],
+    [
+     [
+      "处理失败",
+      "Handle failures"
+     ],
+     [
+      "400 先检查字段白名单、参数位置和类型。401 核对身份与令牌，403 核对操作权限、站点范围和 capability。404 检查方法、契约 ID 和公开状态。504 时先核对审计及幂等标识，再决定是否重试。",
+      "For 400 inspect allowlists, parameter locations and types. On 401 check identity and token. On 403 inspect grants, site scope and capability. Check method, ID and publication for 404. After 504 reconcile audit evidence and idempotency before retrying."
+     ],
+     "{\"ok\":false,\"data\":null,\"error\":{\"code\":\"INVALID_QUERY\",\"message\":\"…\"}}"
+    ],
+    [
+     [
+      "缓存与会话",
+      "Caching and sessions"
+     ],
+     [
+      "公共缓存键区分站点、语言和查询参数。将用户会话留给独立交互组件。带有身份的运行历史、私有交付物、预览和写入均绕过共享缓存。发布后检查源站和边缘节点的同一 URL。",
+      "Partition shared cache entries by site, language and query. Keep user sessions in separate interactive components. Bypass shared caches for authenticated history, private artifacts, previews and writes. Compare the same URL at origin and edge after release."
+     ],
+     null
+    ]
+   ]
+  },
+  {
+   "slug": "changes/attached",
+   "group": 11,
+   "title": [
+    "已有前端的隔离交付",
+    "Delivery for attached frontends"
+   ],
+   "desc": [
+    "核对嵌套目录、模板清单与输入数据，避免验证了另一份站点。",
+    "Check nested paths, the manifest and published inputs to verify the intended site."
+   ],
+   "blocks": [
+    [
+     [
+      "定位 1.0.0 的已知限制",
+      "Identify a 1.0.0 limitation"
+     ],
+     [
+      "正式构建 d93688e 的隔离检查会使用默认 Headless 种子。自定义 page 结构可能在 content apply 时被额外字段阻断。嵌套前端还可能缺少独立清单或出现目录摘要不一致。保留失败证据，不要为了通过而修改业务模型。",
+      "The d93688e isolated check uses default headless seed data. Extra fields can block content apply on a custom page schema. Nested frontends can also lose an external manifest or trigger a tree digest mismatch. Preserve evidence and keep the intended model."
+     ],
+     null
+    ],
+    [
+     [
+      "复现与验证修复",
+      "Reproduce and verify the fix"
+     ],
+     [
+      "官网脚本仅在受信任的本地开发工作区运行。它备份 SQLite 至临时目录，用独立审核者检查新增字段，完成两次冻结导出，最后验证回退。引擎本地提交 e52eee4 包含修复，尚未发布。",
+      "Run the portal script only on a trusted local development checkout. It copies SQLite into a temporary workspace, adds a field, requires a separate review identity, verifies both frozen exports and checks rollback. Local engine commit e52eee4 contains the unreleased fix."
+     ],
+     "python3 scripts/delivery.py\n# Local source build for comparison\nKLZ_BIN=\"$PWD/../klozon/bin/klz\" python3 scripts/delivery.py"
+    ]
+   ]
+  },
+  {
+   "slug": "deployment/operations",
+   "group": 13,
+   "title": [
+    "部署清单与恢复演练",
+    "Deployment and restore checklist"
+   ],
+   "desc": [
+    "在相同版本的隔离环境演练构建、启动、探测和恢复。",
+    "Rehearse build, startup, probing and recovery on matching versions in isolation."
+   ],
+   "blocks": [
+    [
+     [
+      "启动顺序",
+      "Startup order"
+     ],
+     [
+      "首先恢复独立数据库和媒体，验证迁移版本，再启动回环 API 和 SSR 进程。将 KLOZON_BASE_URL 指向 API。正式构建核对站点域名与媒体地址。反向代理只向外暴露必要的公开路径。",
+      "Restore the site database and media first. Check the migration ledger and start the loopback API and SSR server. Set KLOZON_BASE_URL to the API. Check canonical and media origins during build. Expose only intended public paths at the proxy."
+     ],
+     "klz doctor --intent build --format json\nklz check --profile release --format json\nklz doctor --intent deploy --format json"
+    ],
+    [
+     [
+      "备份和恢复",
+      "Back up and restore"
+     ],
+     [
+      "在同一维护窗口暂停写入和调度。内容与媒体备份和私有运行快照分开保管。SQLite 使用一致性备份，不能只复制活动数据库的主文件。远程数据库使用各自的备份工具。把快照恢复到新目录并确认保持暂停。",
+      "Quiesce writes and scheduling in one maintenance window. Store content and media separately from private operational snapshots. Use a consistent SQLite backup instead of copying only the live main file. Use native tools for remote databases. Restore into a new root and verify the paused state."
+     ],
+     "klz deploy backup --out ./backups/content-trial --format json\nklz deploy backup --operations --out ./backups/run-trial --format json"
+    ],
+    [
+     [
+      "上线判据",
+      "Acceptance criteria"
+     ],
+     [
+      "依次检查公开详情、首页 HTML、媒体、文档索引和受控写入。由当前运行身份复核调度与轮询证据。没有外部回执时禁止将队列完成解释为客户收到通知。",
+      "Check a public detail, home HTML, media, documentation indexes and an authorized write. Verify schedules and polling under the actual runner credential. A completed queue cannot prove notification delivery without an external receipt."
+     ],
+     "klz status --format json\nklz doctor --intent handoff --format json"
+    ]
+   ]
+  },
+  {
    "slug": "cli/add",
    "group": 2,
    "title": [
@@ -4747,7 +5018,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz content revision list --type page --slug \"$SLUG\""
+     "klz content revision list --type page --slug \"$SLUG\"\nklz content revision list --type page --slug home --format json"
     ],
     [
      [
@@ -11449,7 +11720,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz stats --type page --metrics count"
+     "klz stats --type page --metrics count\nklz stats --type page --metrics count --format json"
     ],
     [
      [

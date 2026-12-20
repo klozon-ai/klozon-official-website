@@ -17,3 +17,7 @@ fields:
   content:
     type: json
     description: Localized page content payload
+  seoTitle:
+    type: string
+  seoDescription:
+    type: text

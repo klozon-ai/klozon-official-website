@@ -1,5 +1,6 @@
 ---
 import '../styles/portal.css';
+import release from '../lib/release.json';
 import { menu } from '../lib/klozon';
 import { absoluteUrl } from '../lib/seo';
 interface Props {
@@ -32,7 +33,7 @@ const schema = [
       ? {
           applicationCategory: 'DeveloperApplication',
           operatingSystem: 'macOS, Linux, Windows',
-          softwareVersion: '1.0.0',
+          softwareVersion: release.version.slice(1),
         }
       : {}),
   },
@@ -136,7 +137,7 @@ const schema = [
     <footer class="bottom">
       <div class="wrap">
         <strong>
-          Klozon <small>v1.0.0</small>
+          Klozon <small>{release.version}</small>
         </strong>
         {[
           ['services', '独立服务', 'Services'],
