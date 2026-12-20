@@ -1,5 +1,6 @@
 ---
 import '../styles/portal.css';
+import Footer from '../components/Footer.astro';
 import release from '../lib/release.json';
 import { menu } from '../lib/klozon';
 import { absoluteUrl } from '../lib/seo';
@@ -134,23 +135,7 @@ const schema = [
     </header>
     <div id="start" tabindex="-1"></div>
     <slot />
-    <footer class="bottom">
-      <div class="wrap">
-        <strong>
-          Klozon <small>{release.version}</small>
-        </strong>
-        {[
-          ['services', '独立服务', 'Services'],
-          ['blog', '工程实践', 'Blog'],
-          ['changelog', '更新日志', 'Changelog'],
-          ['showcase/klozon', '本站案例', 'How we built this'],
-          ['docs/security', '安全治理', 'Security'],
-        ].map(([id, cn, en]) => (
-          <a href={prefix + '/' + id}>{zh ? cn : en}</a>
-        ))}
-        <a href="/llms.txt">llms.txt</a>
-      </div>
-    </footer>
+    <Footer {locale} {path} />
     <script>
       const root = document.documentElement;
       document.querySelector('#theme')?.addEventListener('click', () => {

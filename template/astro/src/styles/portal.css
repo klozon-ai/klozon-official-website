@@ -75,8 +75,7 @@ button:hover {
 .top > .wrap,
 .tools,
 .brand,
-.top nav,
-.bottom > .wrap {
+.top nav {
   display: flex;
   align-items: center;
   gap: clamp(16px, 2vw, 34px);
@@ -130,24 +129,6 @@ button:hover {
 }
 .skip:focus {
   top: 0;
-}
-.bottom {
-  border-top: 1px solid var(--line);
-  padding: 44px 0;
-  font-size: 14px;
-  color: var(--muted);
-}
-.bottom > .wrap {
-  flex-wrap: wrap;
-}
-.bottom strong {
-  margin-right: auto;
-  color: var(--ink);
-  font-size: 20px;
-}
-.bottom small {
-  color: var(--muted);
-  font: 12px var(--font-mono);
 }
 .eyeline {
   font: 600 12px var(--font-mono);
@@ -257,9 +238,6 @@ button:hover {
   }
   .band {
     padding: 48px 0;
-  }
-  .bottom strong {
-    width: 100%;
   }
 }
 @media (max-width: 580px) {

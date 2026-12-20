@@ -1,0 +1,236 @@
+---
+import type { Locale } from '../lib/i18n';
+import release from '../lib/release.json';
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+
+const { locale, path } = Astro.props;
+const prefix = locale === 'en' ? '/en' : '';
+const t = (zh: string, en: string) => (prefix ? en : zh);
+
+const groups = [
+  {
+    title: t('产品能力', 'Product'),
+    links: [
+      ['/product', t('产品概览', 'Overview')],
+      ['/agents', t('AI Agent 与 Skills', 'AI agents & Skills')],
+      ['/product/content', t('无头内容管理', 'Headless content')],
+      ['/product/workflows', t('工作流编排', 'Workflows')],
+      ['/product/changes', t('变更审批与回退', 'Review & rollback')],
+      ['/docs/security', t('权限与安全治理', 'Security & access')],
+    ],
+  },
+  {
+    title: t('开发者', 'Developers'),
+    links: [
+      ['/docs', t('开发者文档', 'Documentation')],
+      ['/docs/cli', t('CLI 命令参考', 'CLI reference')],
+      ['/docs/api', t('HTTP API 参考', 'HTTP API reference')],
+      ['/docs/sdk', t('多框架 SDK', 'Framework SDKs')],
+      ['/docs/schema', t('Schema 数据模型', 'Schema & data')],
+      ['/docs/agents', t('MCP 接入指南', 'MCP integration')],
+    ],
+  },
+  {
+    title: t('方案与生态', 'Ecosystem'),
+    links: [
+      ['/solutions', t('解决方案', 'Solutions')],
+      ['/templates', t('行业模板', 'Website templates')],
+      ['/modules', t('可编辑模块', 'Editable modules')],
+      ['/services', t('独立服务', 'Services')],
+      ['/docs/templates/author', t('自定义模板', 'Build a template')],
+      ['/docs/tutorials/module', t('开发站点模块', 'Create a module')],
+    ],
+  },
+  {
+    title: t('学习与实践', 'Learn'),
+    links: [
+      ['/docs/tutorials', t('实战教程', 'Tutorials')],
+      ['/docs/tutorials/company', t('创建企业官网', 'Build a company site')],
+      ['/docs/tutorials/attach', t('接入已有网站', 'Connect an existing site')],
+      ['/docs/tutorials/team', t('组建多 Agent 团队', 'Multi-agent teams')],
+      ['/docs/deployment', t('部署与自托管', 'Self-hosting')],
+      ['/showcase/klozon', t('Klozon 官网实践', 'Inside Klozon')],
+    ],
+  },
+];
+---
+
+<footer>
+  <div class="wrap">
+    <div class="directory">
+      <div class="identity">
+        <a class="brand" href={prefix || '/'}>
+          <img src="/mark.svg" alt="" width="30" height="30" />
+          Klozon
+        </a>
+        <p>
+          {t(
+            '为 AI Agent 设计的网站与数字业务运行引擎。',
+            'A self-hosted website engine built for AI agents.',
+          )}
+        </p>
+        <a class="jump" href={prefix + '/docs/getting-started'}>
+          {t('快速开始', 'Get started')} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <nav aria-label={t('页脚导航', 'Footer')}>
+        {groups.map((group) => (
+          <div>
+            <h2>{group.title}</h2>
+            <ul>
+              {group.links.map(([href, label]) => (
+                <li>
+                  <a href={prefix + href} aria-current={path === href ? 'page' : undefined}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+    <div class="utilities">
+      <a href={prefix + '/changelog'}>
+        <span class="version">{release.version}</span> {t('更新日志', 'Changelog')}
+      </a>
+      <a href={prefix + '/blog'}>{t('工程实践', 'Engineering blog')}</a>
+      <a href="/sitemap-index.xml">{t('站点地图', 'Sitemap')}</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="https://github.com/klozon-ai/klozon">
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</footer>
+<style>
+  footer {
+    background: var(--soft);
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .directory {
+    display: grid;
+    grid-template-columns: 1fr 3.4fr;
+    gap: 5%;
+    padding-block: 58px 48px;
+  }
+  .brand {
+    width: fit-content;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  p {
+    margin: 15px 0;
+    max-width: 26ch;
+    line-height: 1.8;
+    text-wrap: pretty;
+  }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+  h2 {
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 2;
+    margin: 0 0 10px;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li a,
+  .jump,
+  .utilities a {
+    display: inline-block;
+    padding: 6px 0;
+    line-height: 1.5;
+  }
+  a[aria-current] {
+    color: var(--accent);
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .brand:hover {
+    text-decoration: none;
+  }
+  .utilities {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 26px;
+    border-top: 1px solid var(--line);
+    padding: 20px 0 24px;
+    font-size: 13px;
+  }
+  .utilities a:first-child {
+    margin-right: auto;
+  }
+  .version {
+    font: 12px var(--font-mono);
+    color: var(--ink);
+    padding: 3px 7px;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    margin-right: 6px;
+  }
+  @media (max-width: 1000px) {
+    .directory {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-block: 40px 32px;
+    }
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    p {
+      margin: 0;
+      max-width: none;
+    }
+    .jump {
+      margin-left: auto;
+      white-space: nowrap;
+    }
+  }
+  @media (max-width: 740px) {
+    nav {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px 18px;
+    }
+    .identity {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+    p {
+      grid-column: 1/-1;
+      grid-row: 2;
+    }
+    .utilities {
+      gap: 4px 18px;
+    }
+    .utilities a:first-child {
+      width: 100%;
+    }
+    li a {
+      padding: 8px 0;
+    }
+    h2 {
+      margin-bottom: 4px;
+    }
+  }
+</style>

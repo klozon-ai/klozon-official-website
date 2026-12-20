@@ -29,6 +29,24 @@ async function pool(items, fn) {
 }
 await pool(pages, async (path) => {
   const $ = load(await (await read(path)).text());
+  const footer = $('footer nav a');
+  const lang = path === '/en' || path.startsWith('/en/') ? '/en/' : '/';
+  const targets = new Set();
+  footer.each((_, el) => {
+    const link = $(el);
+    const href = link.attr('href') || '';
+    if (
+      !href.startsWith(lang) ||
+      (lang === '/' && href.startsWith('/en/')) ||
+      !pages.includes(href) ||
+      !link.text().trim() ||
+      targets.has(href)
+    ) {
+      failures.push([path, 'invalid footer link', href]);
+    }
+    targets.add(href);
+  });
+  if (!targets.size) failures.push([path, 'missing footer navigation']);
   const canon = $('link[rel=canonical]').attr('href');
   if (
     !canon ||
