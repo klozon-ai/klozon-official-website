@@ -79,6 +79,8 @@ for (const extra of [
   '/llms-full.txt',
   '/llms.txt',
   '/klozon-share.png',
+  '/search-index.json',
+  '/en/search-index.json',
   '/docs/search.json',
   '/en/docs/search.json',
 ])

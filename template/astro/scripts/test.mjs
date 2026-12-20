@@ -1,3 +1,4 @@
+import { mergeIndex, prepareIndex, results } from '../src/lib/site-search.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -33,4 +34,36 @@ test('translations and command references are complete', () => {
       assert(pair[0]?.trim() && pair[1]?.trim(), p.slug);
   }
   assert.equal(pages.filter((p) => p.slug.startsWith('cli/')).length, 150);
+});
+
+test('site search ranks commands, handles separators, matches full text and preserves locale', () => {
+  const docs = [
+    { slug: 'cli/content-list', title: 'klz content list', desc: '列出内容', body: '--page-size' },
+    { slug: 'content', title: '内容治理', desc: '内容修订', body: 'klz content list 隔离预览' },
+    { slug: 'cli/content-apply', title: 'klz content apply', desc: '写入', body: 'klz content list' },
+  ];
+  const index = prepareIndex(
+    mergeIndex(
+      docs,
+      [
+        {
+          group: 'modules',
+          href: '/en/modules/seo-audit',
+          title: 'seo-audit',
+          desc: '页面检查',
+          body: 'seo-audit.audit',
+        },
+      ],
+      '/en',
+    ),
+  );
+  assert.equal(results(index, 'KLZ content LIST')[0].items[0].href, '/en/docs/cli/content-list');
+  assert.equal(results(index, 'content list')[0].group, 'cli');
+  assert.equal(results(index, 'klz content list --type page')[0].items[0].title, 'klz content list');
+  assert.equal(results(index, '--page-size')[0].items[0].title, 'klz content list');
+  assert.equal(results(index, '隔离预览')[0].group, 'docs');
+  assert.equal(results(index, 'SEO audit')[0].group, 'modules');
+  assert.equal(results(index, 'SEO audit', 'cli').length, 0);
+  assert.equal(results(index, 'content', 'cli')[0].count, 2);
+  assert.deepEqual(results(index, '<svg>'), []);
 });

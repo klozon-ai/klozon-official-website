@@ -1,5 +1,6 @@
 ---
 import '../styles/portal.css';
+import SiteSearch from '../components/SiteSearch.astro';
 import Footer from '../components/Footer.astro';
 import release from '../lib/release.json';
 import PrimaryNav from '../components/PrimaryNav.astro';
@@ -93,7 +94,14 @@ const schema = [
         </a>
         <PrimaryNav {locale} {path} />
         <div class="tools">
-          <a class="find" aria-label={zh ? '搜索文档' : 'Search docs'} href={prefix + '/docs#search'}>
+          <a
+            class="find"
+            aria-haspopup="dialog"
+            aria-controls="site-search"
+            aria-keyshortcuts="Meta+k Control+k"
+            aria-label={zh ? '全站搜索' : 'Search site'}
+            href={prefix + '/docs#search'}
+          >
             <svg
               width="18"
               height="18"
@@ -105,6 +113,7 @@ const schema = [
               <circle cx="10" cy="10" r="7" />
               <path d="m15 15 6 6" />
             </svg>
+            <kbd aria-hidden="true">⌘ K</kbd>
           </a>
           <a id="language" href={zh ? enPath : path} lang={zh ? 'en' : 'zh'}>
             {zh ? 'EN' : '中文'}
@@ -127,6 +136,7 @@ const schema = [
         </div>
       </div>
     </header>
+    <SiteSearch {locale} />
     <div id="start" tabindex="-1"></div>
     <slot />
     <Footer {locale} {path} />

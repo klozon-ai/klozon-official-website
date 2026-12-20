@@ -94,6 +94,7 @@ input.addEventListener('input',async()=>{
  }catch{index=undefined;results.textContent=zh?'搜索索引加载失败，请重试':'Search failed. Please retry.'}
 })
 document.addEventListener('keydown',e=>{
+ if(document.querySelector('#site-search[open]'))return
  if(e.key==='/'&&!['INPUT','TEXTAREA'].includes((e.target as HTMLElement).tagName)){e.preventDefault();input.focus()}
  if(e.key==='Escape'){input.value='';results.hidden=true;input.blur()}
 })

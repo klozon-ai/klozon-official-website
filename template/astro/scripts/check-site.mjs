@@ -40,7 +40,7 @@ try {
     PORT: String(web),
     HOST: '127.0.0.1',
   });
-  for (const script of ['links', 'browser', 'navigation'])
+  for (const script of ['links', 'browser', 'navigation', 'search'])
     execFileSync('node', ['scripts/' + script + '.mjs'], {
       env: { ...process.env, PORTAL_URL: local(web) },
       stdio: 'inherit',
