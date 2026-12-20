@@ -1,8 +1,10 @@
 ---
 import Shell from '../../layouts/Shell.astro';
-import Illustration from '../../components/business/Illustration.astro';
-import Hero from '../../components/business/Hero.astro';
-import '../../styles/business.css';
+import ProductFlow from '../../components/ProductFlow.astro';
+import PromptCopy from '../../components/PromptCopy.astro';
+import { installPrompt, flowerTasks } from '../../lib/prompts';
+import { templates } from '../../lib/eco';
+import { marketTitle } from '../../lib/market';
 import Capabilities from '../../components/Capabilities.astro';
 import Trace from '../../components/Trace.astro';
 import { homepage } from '../../lib/klozon';
@@ -16,16 +18,46 @@ if (!data) {
   Astro.response.status = 503;
   Astro.response.headers.set('Retry-After', '60');
 }
-const title = data?.title ?? 'Klozon · Build and run your website with AI',
+const tasks = flowerTasks(locale);
+const title = data?.title ?? 'Klozon',
   description = data?.description ?? data?.copy.intro ?? 'Klozon';
-const install =
-  'curl -fsSL https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.sh | sh';
 ---
 
 <Shell {locale} {title} {description} path="/">
   <main>
     {data ? (
-      <Hero {locale} {...data.copy} />
+      <section class="wrap launch" id="start-here">
+        <div>
+          <span class="eyeline">
+            {t(
+              '面向 AI Agent 的产品开发与运营引擎',
+              'Product development and operations for AI agents',
+            )}
+          </span>
+          <h1>
+            {data.copy.lead}
+            <br />
+            {data.copy.headline}
+          </h1>
+          <p class="lead">{data.copy.intro}</p>
+          <PromptCopy
+            {locale}
+            text={installPrompt(locale)}
+            label={t('复制安装提示词', 'Copy setup prompt')}
+            collapse
+          />
+          <p class="hint">
+            {t(
+              '粘贴到 Codex 或 Claude Code，按提示安装 Klozon Skills 和 klz。',
+              'Paste into Codex or Claude Code to set up Klozon Skills and klz.',
+            )}{' '}
+            <a class="jump" href={pre + '/docs/getting-started'}>
+              {t('手动安装', 'Manual setup')} ↗
+            </a>
+          </p>
+        </div>
+        <ProductFlow {locale} />
+      </section>
     ) : (
       <section class="wrap intro">
         <h1>{t('首页内容暂时无法读取', 'Home content unavailable')}</h1>
@@ -34,130 +66,345 @@ const install =
         </a>
       </section>
     )}
-    <section class="wrap py-12 sm:py-20">
-      <h2 class="m-0 text-center text-3xl font-semibold tracking-tight sm:text-4xl">
-        {t('你的生意，适合怎样的网站？', 'What kind of site fits your business?')}
-      </h2>
-      <p class="mb-9 mt-4 text-center text-(--muted)">
-        {t(
-          '选择你想帮客户解决的问题，准备一份给 AI 的建站需求。',
-          'Choose what customers should be able to do and prepare a brief for your assistant.',
-        )}
-      </p>
-      <div class="grid gap-5 md:grid-cols-3">
-        {[
-          [
-            'agency-services',
-            'company',
-            t('咨询工作室', 'Consulting studio'),
-            t('让客户了解你的专长，找到预约入口。', 'Show your expertise and help clients book.'),
-          ],
-          [
-            'ecommerce-store',
-            'commerce',
-            t('品牌小店', 'Independent shop'),
-            t(
-              '展示商品、规格和配送方式，收款服务另行接入。',
-              'Show products and delivery options. Connect payments separately.',
-            ),
-          ],
-          [
-            'docs-blog',
-            'knowledge',
-            t('内容与知识站', 'Knowledge hub'),
-            t(
-              '把散落的文章和问答，整理成读者能搜到的内容。',
-              'Turn scattered articles and FAQs into a searchable library.',
-            ),
-          ],
-        ].map(([slug, id, name, copy]) => (
-          <article class="group overflow-hidden rounded-2xl border border-solid border-(--line) bg-(--paper)">
-            <Illustration {id} />
-            <div class="p-6">
-              <h3 class="m-0 text-xl">{name}</h3>
-              <p class="mt-2 mb-4 text-sm leading-relaxed text-(--muted)">{copy}</p>
-              <a class="jump text-sm" href={pre + '/solutions#' + id}>
-                {t('写下建站需求', 'Create a brief')} →
-              </a>
-              <a class="ml-5 text-sm text-(--muted) hover:underline" href={pre + '/templates/' + slug}>
-                {t('查看模板', 'See template')} ↗
-              </a>
-            </div>
-          </article>
+    <section class="wrap runway" id="examples">
+      <div>
+        <h2>{t('用花店试一遍', 'Try it with Flora')}</h2>
+        <p>
+          {t(
+            '从第一条提示词开始，在同一个本地项目里接着试。',
+            'Start with the first prompt, then continue in the same local project.',
+          )}
+        </p>
+        <a class="jump" href={pre + '/solutions#choose'}>
+          {t('换成我的需求', 'Write my own brief')} →
+        </a>
+      </div>
+      <div>
+        <div class="task-nav">
+          {tasks.map(([title], i) => (
+            <button aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={'task-' + i} data-task>
+              {title}
+            </button>
+          ))}
+        </div>
+        {tasks.map(([, text, out], i) => (
+          <div hidden={i !== 0} id={'task-' + i} data-example>
+            <PromptCopy {locale} {text} />
+            <small>
+              {t('预期结果 · ', 'Expected result · ')}
+              {out}
+            </small>
+          </div>
         ))}
       </div>
     </section>
-    <Capabilities {locale} />
-    <section class="bg-(--soft) py-14 sm:py-20">
-      <div class="wrap grid items-center gap-10 md:grid-cols-2">
-        <div>
-          <span class="font-semibold text-(--accent)">{t('网站上线之后', 'After launch')}</span>
-          <h2 class="my-4 text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
-            {t('每周的重复工作，交给 AI 助手', 'Give your AI assistant a weekly routine')}
-          </h2>
-          <p class="leading-7 text-(--muted)">
-            {t(
-              '告诉它检查哪些页面、准备什么内容、谁来审核。设置好权限和运行时间后，助手按计划交稿，你可以随时查看进度。',
-              'Choose which pages to check, what to draft and who will review it. Once permissions and schedules are set, assistants deliver drafts you can track.',
-            )}
-          </p>
-          <a class="action primary mt-3" href={pre + '/agents'}>
-            {t('看一周的运营示例', 'See a week in action')} →
+    <section class="wrap band">
+      <div class="heading-row">
+        <h2>{t('已经有产品了？', 'Already building something?')}</h2>
+        <a class="jump" href={pre + '/product'}>
+          {t('了解引擎', 'Explore the engine')} →
+        </a>
+      </div>
+      <div class="paths">
+        {[
+          [
+            '/docs/tutorials/attach',
+            t('接入已有网站', 'Connect a website'),
+            t(
+              '保留现有前端，让 Agent 逐步接管内容更新和校验。',
+              'Keep your frontend and give agents scoped access to check and edit content.',
+            ),
+          ],
+          [
+            '/solutions#clients',
+            t('连接 App 和小程序', 'Connect apps and mini programs'),
+            t(
+              '用 HTTP API 读取同一份内容。各端独立设计界面，服务端统一校验权限。',
+              'Design each interface separately. Share records over HTTP and enforce permissions on the server.',
+            ),
+          ],
+          [
+            '/agents',
+            t('安排日常运营', 'Plan recurring work'),
+            t(
+              '为每周巡检和改稿指定执行人、审核人和时间。先看一次任务如何交接。',
+              'Assign owners and reviewers for recurring checks and changes. See a sample handoff.',
+            ),
+          ],
+        ].map(([href, label, copy]) => (
+          <a href={pre + href}>
+            <h3>{label} ↗</h3>
+            <p>{copy}</p>
           </a>
-        </div>
-        <div class="rounded-3xl border border-solid border-(--line) bg-(--paper) p-7 shadow-sm">
-          <h3 class="mt-0 text-xl">{t('Klozon 官网也这样运营', 'How Klozon runs this site')}</h3>
-          {[
-            [t('每天', 'Daily'), t('检查文档更新和站内链接', 'Check docs and internal links')],
-            [
-              t('每周', 'Weekly'),
-              t('抽查页面，整理双语教程草稿', 'Audit pages and draft bilingual guides'),
-            ],
-            [
-              t('发布前', 'Review'),
-              t('人工核对内容，确认后再发布', 'Review the draft before publishing'),
-            ],
-          ].map(([when, what]) => (
-            <div class="flex gap-4 border-0 border-t border-solid border-(--line) py-4 text-sm">
-              <b class="w-16 shrink-0 text-(--accent)">{when}</b>
-              {what}
-            </div>
-          ))}
-          <a class="jump text-sm" href={pre + '/showcase/klozon'}>
-            {t('查看官网实践', 'Explore this site')} →
-          </a>
-        </div>
+        ))}
       </div>
     </section>
-    <details class="wrap py-9">
-      <summary class="cursor-pointer text-lg font-semibold">
-        {t('开发者入口：安装、接入和部署', 'For developers · Install, integrate and deploy')}
-      </summary>
-      <div class="mt-7 grid min-w-0 gap-8 lg:grid-cols-2">
-        <div class="min-w-0">
-          <h2>{t('快速开始', 'Get started')}</h2>
-          <div class="install flex items-center gap-3 rounded-xl bg-(--soft) p-4 text-sm">
-            <code class="min-w-0 wrap-anywhere">{install}</code>
-            <button class="shrink-0 text-(--accent)" data-clip={install}>
-              {t('复制', 'Copy')}
-            </button>
-          </div>
-          <div class="mt-6 flex flex-wrap gap-5">
-            {[
-              ['docs/getting-started', t('安装指南', 'Installation')],
-              ['docs/sdk', 'TypeScript SDK'],
-              ['docs/deployment', t('自托管', 'Self-hosting')],
-              ['docs/security', t('安全', 'Security')],
-              ['services', t('独立服务', 'Services')],
-            ].map(([href, label]) => (
-              <a class="jump" href={pre + '/' + href}>
-                {label} ↗
-              </a>
-            ))}
-          </div>
-        </div>
-        <Trace {i} />
+    <section class="wrap band">
+      <div class="heading-row">
+        <h2>{t('从模板开始', 'Start from a template')}</h2>
+        <a class="jump" href={pre + '/templates'}>
+          {t('浏览模板市场', 'Browse the marketplace')} →
+        </a>
       </div>
-    </details>
+      <div class="paths">
+        {['agency-services', 'saas-landing-01', 'ecommerce-store'].map((id) => {
+          const item = templates.find((x) => x.name === id);
+          return (
+            item && (
+              <a href={pre + '/templates/' + id}>
+                <img
+                  loading="lazy"
+                  width="1440"
+                  height="936"
+                  src={'/previews/' + id + '-home.webp'}
+                  alt={marketTitle(item, locale)}
+                />
+                <h3>{marketTitle(item, locale)} ↗</h3>
+              </a>
+            )
+          );
+        })}
+      </div>
+      <a class="jump author" href={pre + '/templates/create'}>
+        {t('我是开发者，制作自己的模板', 'Developers · Build your own template')} →
+      </a>
+    </section>
+    <Capabilities {locale} />
+    <section class="wrap band">
+      <div class="heading-row">
+        <h2>{t('官网如何安排每周运营', 'How we plan weekly work')}</h2>
+        <a class="jump" href={pre + '/showcase/klozon'}>
+          {t('查看官网实践', 'Inside Klozon')} →
+        </a>
+      </div>
+      <p>
+        {t(
+          '本网站的工作流定义了每天检查链接、每周核对版本和起草双语教程的步骤。调度需单独启用，发布需另行授权。',
+          'Our workflows define daily link checks and weekly release reviews and bilingual drafts. Schedules need separate activation and publication needs approval.',
+        )}
+      </p>
+      <details class="engineering">
+        <summary>
+          {t('开发者入口 · 安装、接入和部署', 'Developers · Install, integrate and deploy')}
+        </summary>
+        <div class="technical">
+          <div>
+            <h3>{t('安装 Klozon Skills', 'Install Klozon Skills')}</h3>
+            <div class="install">
+              <code>npx skills add klozon-ai/klozon-skills --all</code>
+              <button class="jump" data-clip="npx skills add klozon-ai/klozon-skills --all">
+                {t('复制', 'Copy')}
+              </button>
+            </div>
+            <p>
+              {t(
+                '此命令安装全部 Skills，klz 引擎需单独安装。',
+                'This installs all skills. Install the klz engine separately.',
+              )}
+            </p>
+            <div class="cta">
+              {[
+                ['docs/getting-started', t('安装引擎', 'Install klz')],
+                ['docs/sdk', 'SDK'],
+                ['docs/api', 'HTTP API'],
+                ['docs/deployment', t('自托管', 'Self-host')],
+                ['modules', t('模块', 'Modules')],
+                ['services', t('独立服务', 'Services')],
+              ].map(([url, title]) => (
+                <a class="jump" href={pre + '/' + url}>
+                  {title} ↗
+                </a>
+              ))}
+            </div>
+          </div>
+          <Trace {i} />
+        </div>
+      </details>
+    </section>
   </main>
 </Shell>
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-task]');
+  tabs.forEach(
+    (tab) =>
+      (tab.onclick = () => {
+        tabs.forEach((b) => b.setAttribute('aria-pressed', String(tab === b)));
+        document
+          .querySelectorAll<HTMLElement>('[data-example]')
+          .forEach((el) => (el.hidden = el.id !== tab.getAttribute('aria-controls')));
+      }),
+  );
+</script>
+<style>
+  .launch,
+  .technical,
+  .runway,
+  .paths {
+    display: grid;
+    align-items: center;
+    gap: 4%;
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  }
+  .launch {
+    padding: clamp(38px, 4.2vw, 70px) 0;
+  }
+  .launch h1 {
+    font-size: clamp(36px, 4.3vw, 57px);
+    letter-spacing: -0.047em;
+    font-weight: 680;
+    line-height: 1.23;
+    margin: 20px 0;
+  }
+  .launch:lang(en) h1 {
+    letter-spacing: -0.045em;
+    font-size: clamp(42px, 4.65vw, 64px);
+    line-height: 1.06;
+  }
+  .lead {
+    font-size: clamp(16px, 1.35vw, 19px);
+    line-height: 1.85;
+    color: var(--muted);
+    max-width: 27em;
+    margin: 0 0 26px;
+  }
+  .hint {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 15px 0 0;
+  }
+  .runway {
+    grid-template-columns: 28fr 72fr;
+    align-items: start;
+    border-top: 1px solid var(--line);
+    padding: 38px 0 46px;
+  }
+  .runway h2 {
+    font: 700 clamp(26px, 2.5vw, 36px)/1.25 var(--display);
+    letter-spacing: -0.04em;
+    margin: 0;
+  }
+  .runway p,
+  .runway small {
+    color: var(--muted);
+  }
+  .runway small {
+    display: block;
+    margin-top: 10px;
+  }
+  .task-nav {
+    display: flex;
+    gap: clamp(14px, 3vw, 46px);
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+  .task-nav button {
+    padding: 6px 0 13px;
+    font-size: 16px;
+  }
+  .task-nav button[aria-pressed='true'] {
+    color: var(--accent);
+    box-shadow: 0 2px var(--accent);
+    font-weight: 600;
+  }
+  .paths {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 28px;
+  }
+  .paths h3 {
+    font-size: 19px;
+    margin: 10px 0 5px;
+  }
+  .paths p {
+    margin: 0;
+  }
+  .paths img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    display: block;
+  }
+  .author {
+    display: inline-block;
+    margin-top: 22px;
+  }
+  .engineering {
+    margin-top: 28px;
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+  }
+  .engineering summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .technical {
+    margin-top: 25px;
+    align-items: start;
+  }
+  .install {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    background: var(--soft);
+    padding: 16px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .install button {
+    flex-shrink: 0;
+  }
+  @media (max-width: 900px) {
+    .launch,
+    .technical,
+    .runway {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+    .launch {
+      max-width: 660px;
+    }
+    .launch h1 {
+      font-size: clamp(30px, 9.4vw, 56px);
+    }
+    .lead {
+      max-width: none;
+    }
+    .task-nav {
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .task-nav button {
+      font-size: 14px;
+    }
+    .runway p {
+      margin: 9px 0;
+    }
+    .paths {
+      grid-template-columns: 1fr;
+    }
+    .paths img {
+      max-width: 560px;
+    }
+  }
+  @media (max-width: 510px) {
+    .task-nav:lang(en) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+    .launch:lang(en) h1 {
+      font-size: 10.5vw;
+    }
+    .launch {
+      padding: 30px 0;
+    }
+    .launch h1 {
+      margin: 14px 0;
+    }
+    .lead {
+      margin-bottom: 18px;
+    }
+  }
+</style>

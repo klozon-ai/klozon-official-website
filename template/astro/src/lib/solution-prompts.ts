@@ -145,6 +145,18 @@ export function briefs(locale: Locale): Record<Scenario, Brief> {
         'Our goal this week is 【goal】. Propose separate authorized AI assistants for site checks, writing and review. Specify owners, deadlines, deliverables and acceptance criteria. Flag missing roles or access. Do not start a schedule.',
       ),
     ),
+    clients: plan(
+      t('接入 App 和小程序', 'Connect apps and mini programs'),
+      t('产品类型、公开字段与现有客户端', 'Product, public fields and existing clients'),
+      t(
+        '一份共享数据模型、两个端的示例请求和权限清单。',
+        'One shared data model, sample calls for both clients and an access checklist.',
+      ),
+      t(
+        '我要让【产品】的 App 和微信小程序读取同一份公开数据。请核对已有契约，说明需要哪些字段和权限，给出两个客户端的请求示例及预期结果。只用示例数据，管理凭证留在服务端。',
+        'My 【product】 app and WeChat mini program should read the same public data. Check existing contracts and propose fields, permissions, sample requests and responses for both clients. Use sample data only. Keep privileged credentials on the server.',
+      ),
+    ),
     custom: plan(
       t('定制业务流程', 'Design a custom process'),
       t('现有表单、办理步骤和审核规则', 'A sample form, process steps and review rules'),

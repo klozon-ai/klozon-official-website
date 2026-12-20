@@ -74,7 +74,7 @@ try {
     await page.waitForURL(url + '#leads');
     assert(await page.isVisible('#leads'));
     const choices = page.locator('.choices a');
-    assert.equal(await choices.count(), 12);
+    assert.equal(await choices.count(), 13);
     for (const pick of await choices.all()) {
       const hash = await pick.getAttribute('href');
       await click(pick);

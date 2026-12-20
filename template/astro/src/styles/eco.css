@@ -1,4 +1,4 @@
-.eco{padding-block:clamp(3rem,6vw,6rem);color:var(--ink)}
+.eco{padding-block:clamp(2.4rem,4vw,4.6rem);color:var(--ink)}
 .eco header{padding:1.6rem 0 3rem;max-width:52rem}
 .eco h1{font-size:clamp(2.45rem,5.3vw,4.4rem);line-height:1.1;letter-spacing:-.05em;font-weight:620;margin:1rem 0 1.5rem;overflow-wrap:anywhere}
 .eco h2,.eco h3{font-size:1.35rem;font-weight:600;letter-spacing:-.03em;margin:1rem 0 .65rem;line-height:1.35}
@@ -9,7 +9,7 @@
 .eco-grid,.eco-split{display:grid;gap:clamp(1.8rem,4vw,4rem);grid-template-columns:repeat(2,minmax(0,1fr))}
 .eco-split{padding:2rem 0;border-top:1px solid var(--line);margin-top:2rem}
 .eco-split a,.eco-back,.eco summary{color:var(--accent);cursor:pointer}
-.eco-grid img,.eco-preview{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+.eco-grid img,.eco-preview{border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--soft)}
 .eco-grid img{width:100%;height:auto;transition:transform .2s}
 .eco-grid a:hover img{transform:translateY(-3px)}
 .eco-grid a:hover h2,.eco-row:hover h2{color:var(--accent)}
@@ -17,7 +17,7 @@
 .eco-line h2,.eco-row h2,.eco-row p{margin:0}
 .eco-row{display:grid;grid-template-columns:1fr 2.6fr 1fr;gap:1rem;border-top:1px solid var(--line);align-items:center;padding:1.7rem 0}
 .eco-row small{text-align:right}
-.eco-preview img{width:100%}
+.eco-preview img{display:block;width:100%}
 .eco-preview img[hidden]{display:none}
 .eco-preview img[data-panel=mobile]{max-width:320px;margin:auto;display:block}
 .eco-preview img[data-panel=mobile][hidden]{display:none}
@@ -33,3 +33,5 @@
 .eco details{margin-bottom:2rem}
 @media(max-width:780px){.eco-grid,.eco-split,.eco-row{grid-template-columns:minmax(0,1fr)}.eco-row small{text-align:left}}
 @media(prefers-reduced-motion:reduce){.eco-grid a:hover img{transform:none}}
+
+.eco-split>*{min-width:0}.eco header{padding-block:1rem}.eco h1{font-family:var(--display)}.eco .prompt{margin:20px 0}.eco-split p{overflow-wrap:anywhere}.eco-code pre{margin:0}

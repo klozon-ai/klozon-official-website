@@ -44,6 +44,7 @@ try {
       '/docs/sdk/core',
       '/templates',
       '/templates/agency-services',
+      '/templates/create',
       '/modules',
       '/modules/analytics',
       '/agents',
@@ -59,7 +60,91 @@ try {
       ]);
       if (layout[0] > width + 1 || layout[1] !== theme) errors.push([path, width, layout]);
       checked.push([width, path || '/']);
-      if (route === '/' || route === '/agents') {
+      if (route === '/') {
+        const demo = page.locator('[data-flow]');
+        const hours = demo.locator('[data-time]');
+        await demo.locator('[data-summary]').first().click();
+        for (const [i, value] of ['18:00', '20:00', '20:00', '18:00'].entries()) {
+          await demo.locator('[data-next]').click();
+          const phase = (i + 1) % 4;
+          await page.locator('[data-flow][data-phase="' + phase + '"][data-settled="true"]').waitFor();
+          assert.deepEqual(await hours.allTextContents(), Array(3).fill(value));
+          assert.equal(
+            await demo.locator('[data-source]').textContent(),
+            phase === 0 ? '18:00' : '20:00',
+          );
+          assert.equal(
+            await demo
+              .locator('.verified')
+              .first()
+              .evaluate((el) => getComputedStyle(el).opacity),
+            phase === 3 ? '1' : '0',
+          );
+        }
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await demo.locator('[data-summary]').first().press('End');
+        await page.locator('[data-flow][data-phase="3"]').waitFor();
+        assert.deepEqual(await hours.allTextContents(), Array(3).fill('20:00'));
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await page.locator('#start-here [data-copy-text]').click();
+        assert.match(
+          await page.evaluate(() => navigator.clipboard.readText()),
+          /klozon-ai\/klozon-skills/,
+        );
+        for (const n of [1, 2, 3, 0]) {
+          await page.locator('[data-task]').nth(n).click();
+          const example = page.locator('[data-example]:visible');
+          assert.equal(await example.count(), 1);
+          await example.locator('[data-copy-text]').click();
+          assert.equal(
+            await page.evaluate(() => navigator.clipboard.readText()),
+            (await example.locator('.prompt-text').innerText()).trim(),
+          );
+        }
+        await page.reload();
+        await page.evaluate(() => window.scrollTo(0, 0));
+      }
+      if (route === '/templates') {
+        await page.click('[data-category=saas]');
+        assert.equal(await page.locator('[data-template]:visible').count(), 2);
+        await page.selectOption('#style-filter', 'klozon-dark');
+        assert.equal(await page.locator('[data-template]:visible').count(), 1);
+        assert.match(
+          await page.locator('[data-template]:visible').getAttribute('href'),
+          /style=klozon-dark/,
+        );
+        await page.fill('#market-query', 'nonsense-empty');
+        assert(await page.isVisible('#no-results'));
+        await page.click('#reset-market');
+        await page.locator('#market-query').blur();
+        assert.equal(
+          await page.locator('[data-template]:visible').count(),
+          await page.locator('[data-template]').count(),
+        );
+        await page.evaluate(() => window.scrollTo(0, 0));
+      }
+      if (route === '/templates/agency-services') {
+        for (const shot of ['mobile', 'inside', 'home']) {
+          await page.locator('[data-shot=' + shot + ']').click();
+          const img = page.locator('[data-panel]:visible');
+          assert.equal(await img.getAttribute('data-panel'), shot);
+          await img.evaluate((el) => el.decode());
+        }
+        await page.click('[data-copy-text]');
+        assert.match(await page.evaluate(() => navigator.clipboard.readText()), /agency-services/);
+      }
+      if (route === '/templates/create') {
+        await page.locator('[data-eco-copy]').first().click();
+        assert.match(
+          await page.evaluate(() => navigator.clipboard.readText()),
+          /klz template scaffold studio/,
+        );
+      }
+      if (route === '/agents') {
+        const setup = page.locator('[data-copy-text]');
+        assert(await setup.isVisible());
+        await setup.click();
+        assert.match(await page.evaluate(() => navigator.clipboard.readText()), /klozon-fullstack/);
         const demo = page.locator('[data-showcase]');
         const scenes = demo.locator('[id^=scene-]:visible');
         for (const n of [1, 2, 0]) {
@@ -150,7 +235,7 @@ try {
         await page.locator('.traceSteps button').nth(3).click();
         assert.match(await page.locator('.terminal:visible').innerText(), /Reviewer/);
         await page.locator('.install button').click();
-        assert.match(await page.evaluate(() => navigator.clipboard.readText()), /klozon-releases/);
+        assert.match(await page.evaluate(() => navigator.clipboard.readText()), /klozon-skills/);
         await page.click('#theme');
         assert.notEqual(await page.locator('html').getAttribute('data-theme'), theme);
         await page.click('#theme');

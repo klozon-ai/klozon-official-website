@@ -6,10 +6,13 @@ import '../../styles/business.css';
 const locale = Astro.params.lang === 'en' ? 'en' : 'zh';
 const t = (zh: string, en: string) => (locale === 'zh' ? zh : en);
 const prefix = t('', '/en');
-const title = t('AI Agent 网站运营助手 · Klozon', 'AI agents for website operations · Klozon');
+const title = t(
+  'Klozon Skills · 让 AI Agent 开发和运营产品',
+  'Klozon Skills for product development and operations',
+);
 const description = t(
-  '以咖啡店的周末体验课为例，看看 AI 如何帮你准备资料、起草活动页、检查报名入口。每一步都能提修改意见，最后由你决定是否发布。',
-  'Follow a café preparing for a weekend workshop. See how AI organizes details, drafts an invitation and checks the booking link. You decide what goes live.',
+  'Skills 指导你的 AI Agent 开发产品、连接各端、准备内容和安排任务。klz 检查权限并记录操作。下面用咖啡店一周的工作演示交接过程。',
+  'Skills guide your agent through product development, client integration, content and workflows. The klz engine checks permissions and records actions. Follow one week at a café.',
 );
 const plans = briefs(locale);
 const roles = [
@@ -187,13 +190,7 @@ const tasks = [
 
 <Shell {locale} {title} {description} path="/agents">
   <main>
-    <Hero
-      {locale}
-      weekly
-      lead={t('忙着经营生意，', 'Busy running your business?')}
-      headline={t('让 AI 帮你打理网站', 'Let AI help with your site.')}
-      intro={description}
-    />
+    <Hero {locale} intro={description} />
     <section id="prompts" class="wrap max-w-5xl py-14 sm:py-20">
       <h2 class="m-0 text-center text-3xl font-semibold tracking-tight sm:text-4xl">
         {t('从一件小事开始', 'Start with one task')}

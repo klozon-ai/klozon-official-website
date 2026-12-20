@@ -9,12 +9,12 @@ const locale = Astro.params.lang === 'en' ? 'en' : 'zh';
 const t = (zh: string, en: string) => (locale === 'zh' ? zh : en);
 const prefix = t('', '/en');
 const title = t(
-  '用 AI 建站与运营网站 · Klozon 解决方案',
-  'AI website building and operations · Klozon solutions',
+  '产品开发与运营 · Klozon 解决方案',
+  'Product development and operations · Klozon solutions',
 );
 const description = t(
-  '想搭官网、更新内容，还是跟进客户咨询？选一个场景，把需求发给接入 Klozon 的 AI 助手，先看草稿，再决定是否发布。',
-  'Build a website, update a page or review inquiries. Choose a task, adapt a brief for your AI assistant and review the result before publishing.',
+  '从开发网站、接入 App 与小程序，到更新内容、跟进咨询。选一个场景，写好给 AI Agent 的任务。',
+  'Build a website, connect an app or mini program, update content or review leads. Choose a scenario and write a brief for your AI agent.',
 );
 const question =
   (await homepage(locale).catch(() => null))?.copy.solutions ??
@@ -33,23 +33,12 @@ const review = t(
     <section class="hero">
       <div class="wrap">
         <div class="headline">
-          <span class="label">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M10 3Q11 12 19 13Q11 14 10 23Q9 14 1 13Q9 12 10 3ZM19 1V8M15.5 4.5H22.5" />
-            </svg>
-            {t('AI 网站助手', 'AI website assistant')}
-          </span>
-          <h1>
-            {t('说出你的需求，', 'Tell AI your goal. ')}
-            <wbr />
-            <em>{t('让 AI 帮你建站和运营', 'Build and run your site.')}</em>
-          </h1>
-          <p>
-            {t(
-              '从搭建官网到每周更新，接入 Klozon 的 AI 助手先给你看草稿，发布由你决定。',
-              'Connect your AI assistant to Klozon. Review a draft of your site or next update before it goes live.',
-            )}
-          </p>
+          <span class="label">{t('解决方案', 'Solutions')}</span>
+          <h1>{t('你想让产品解决什么问题？', 'What should your product do?')}</h1>
+          <p>{description}</p>
+          <a class="jump" href="#clients">
+            {t('接入 App 和小程序', 'Connect apps and mini programs')} →
+          </a>
         </div>
         <Story {locale} />
         <a class="explore" href="#choose">
@@ -127,7 +116,11 @@ const review = t(
                     {starter ? (
                       <a href={prefix + '/templates/' + starter}>{starter} ↗</a>
                     ) : (
-                      <span>{id === 'custom' ? 'Headless' : t('现有站点', 'Existing site')}</span>
+                      <span>
+                        {id === 'custom' || id === 'clients'
+                          ? 'Headless'
+                          : t('现有站点', 'Existing site')}
+                      </span>
                     )}
                     {modules.map((m) => (
                       <a href={prefix + '/modules/' + m}>{m} ↗</a>
@@ -154,8 +147,8 @@ const review = t(
           [
             t('选好 AI 助手', 'Choose your assistant'),
             t(
-              '打开能读写项目文件的 AI 助手，例如 Codex。让它先检查 Klozon 是否已安装，以及它能操作哪个网站。',
-              'Open an assistant with project access, such as Codex. Ask it to check whether Klozon is installed and which site it can work on.',
+              '打开能读写项目文件的 AI 助手，例如 Codex。让它先检查 Klozon 是否已安装，以及它能操作哪个项目。',
+              'Open an assistant with project access, such as Codex. Ask it to check whether Klozon is installed and which project it can access.',
             ),
             '/docs/agents',
             t('查看接入方法', 'Connect your assistant'),
@@ -234,13 +227,6 @@ const review = t(
   .hero {
     text-align: center;
     padding: clamp(36px, 3.4vw, 56px) 0 30px;
-    background:
-      radial-gradient(
-        ellipse 74% 62% at 50% 63%,
-        color-mix(in srgb, var(--accent) 13%, transparent),
-        transparent
-      ),
-      linear-gradient(var(--paper), var(--soft) 68%, var(--paper));
   }
   .headline {
     margin-bottom: 28px;

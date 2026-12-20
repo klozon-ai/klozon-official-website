@@ -10,10 +10,10 @@ const t = (a: string, b: string) => (locale === 'zh' ? a : b);
 const prefix = t('', '/en');
 const title =
   (await homepage(locale).catch(() => null))?.copy.product ??
-  t('从建站到日常运营', 'From launch to everyday work');
+  t('产品开发与运营引擎', 'Product development and operations');
 const description = t(
-  '上架新品、准备节日活动、核对门店信息。选一件你想做的事，看看怎样交给 AI，哪些需要你确认。',
-  'List a product, prepare a campaign or check store information. Pick a task and see what to delegate and what to review.',
+  '用 Klozon 管理数据、接口和权限。网站、App 与小程序读取同一份内容，AI Agent 通过 Skills 学会如何开发功能、准备修订和执行运营任务。',
+  'Klozon manages data, APIs and access for websites, apps and mini programs. Skills guide your AI agents through development, content revisions and daily operations.',
 );
 const cases = stories(locale);
 const groups = sections(locale);
@@ -26,13 +26,12 @@ const groups = sections(locale);
   path="/product"
 >
   <main>
-    <section class="bg-linear-to-b from-indigo-50 via-(--paper) to-(--paper) py-10 sm:py-16 dark:from-indigo-950/40">
+    <section class="py-10 sm:py-16">
       <div class="wrap max-w-6xl">
         <header class="mx-auto mb-8 max-w-5xl text-center">
           <span class="text-sm font-semibold text-(--accent)">{title}</span>
           <h1 class="my-4 text-[clamp(2rem,5vw,4rem)] font-bold leading-tight tracking-tight text-balance">
-            {t('这些事，', 'What can you ')}
-            <span class="text-(--accent)">{t('AI 可以帮你做', 'hand off to AI?')}</span>
+            {t('一套后端，连接产品的每一端', 'One backend for every client')}
           </h1>
           <p class="mx-auto my-0 max-w-2xl text-base leading-7 text-balance text-(--muted) sm:text-lg">
             {description}
@@ -63,7 +62,7 @@ const groups = sections(locale);
                 <a
                   href={prefix + '/product/' + id}
                   class:list={[
-                    'group rounded-2xl border border-solid border-(--line) p-6 transition-colors hover:border-(--accent)',
+                    'group rounded-md border border-solid border-(--line) p-6 transition-colors hover:border-(--accent)',
                     k === 0
                       ? 'bg-(--soft) sm:col-span-2 lg:row-span-2 lg:col-span-1 lg:flex lg:flex-col lg:justify-center'
                       : '',
@@ -102,9 +101,9 @@ const groups = sections(locale);
           </div>
         </section>
       ))}
-      <div class="rounded-3xl bg-(--soft) px-6 py-12 text-center">
+      <div class="rounded-md bg-(--soft) px-6 py-12 text-center">
         <h2 class="mt-0 text-2xl font-semibold">
-          {t('想从自己的生意开始？', 'Ready to try your own idea?')}
+          {t('从你的产品开始', 'Ready to try your own idea?')}
         </h2>
         <a href={prefix + '/solutions#choose'} class="action primary">
           {t('选择场景，写下需求', 'Choose a scenario and draft a brief')} →

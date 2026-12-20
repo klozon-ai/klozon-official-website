@@ -58,7 +58,7 @@ const wires = [
 <section id="capabilities" class="wrap band features" aria-labelledby="caps-title">
   <div class="eyeline">{t('核心能力', 'Core capabilities')}</div>
   <div class="heading">
-    <h2 id="caps-title">{t('网站交给 AI，哪些事由我决定？', 'What stays in your hands?')}</h2>
+    <h2 id="caps-title">{t('哪些事交给 AI，哪些由你决定？', 'What stays in your hands?')}</h2>
     <a class="jump" href={prefix + '/product'}>
       {t('全部产品能力', 'Explore all capabilities')} →
     </a>
@@ -81,8 +81,8 @@ const wires = [
                 </g>
               ))}
               <g transform="translate(58 87)">
-                <rect x="-30" y="-30" width="60" height="60" rx="16" fill="#5449e5" />
-                <g stroke="white" stroke-width="2.4" fill="none">
+                <rect x="-30" y="-30" width="60" height="60" rx="16" fill="var(--control)" />
+                <g stroke="var(--on-control)" stroke-width="2.4" fill="none">
                   <path d="M-12-7L0-14 12-7V7L0 14-12 7Z M-12-7L0 0 12-7M0 0V14" />
                 </g>
                 <text y="53" text-anchor="middle">
@@ -175,10 +175,10 @@ const wires = [
             <svg viewBox="0 0 320 174">
               <rect x="39" y="16" width="242" height="142" rx="11" class="panel" />
               <text x="57" y="41" class="code">
-                {t('商品信息','Product details')}
+                {t('商品信息', 'Product details')}
               </text>
               <path d="M39 54H281" stroke="var(--line)" />
-              {[t('商品名','Item'), t('价格','Price'), t('库存','Stock')].map((field, k) => (
+              {[t('商品名', 'Item'), t('价格', 'Price'), t('库存', 'Stock')].map((field, k) => (
                 <g transform={'translate(51 ' + (60 + 31 * k) + ')'}>
                   <rect
                     width="218"
@@ -192,7 +192,7 @@ const wires = [
                     {field}
                   </text>
                   <text class="code type" x="110" y="18">
-                    {[t('花束','Flowers'),'¥ 99','12'][k]}
+                    {[t('花束', 'Flowers'), '¥ 99', '12'][k]}
                   </text>
                   <path
                     d="M193 13l4 4 8-9"

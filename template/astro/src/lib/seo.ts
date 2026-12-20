@@ -4,6 +4,7 @@ import { products } from './products';
 export const routes = [
   '/',
   '/product',
+  '/templates/create',
   '/agents',
   '/solutions',
   '/blog',

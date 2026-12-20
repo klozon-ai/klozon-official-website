@@ -1,39 +1,153 @@
 ---
-import Shell from "../../../layouts/Shell.astro";
-import EcoCode from "../../../components/EcoCode.astro";
-import {labels,templates,templatesRef} from "../../../lib/eco";
-import "../../../styles/eco.css";
-const locale=Astro.params.lang==='en'?'en':'zh';
-const {t,detail,prefix}=labels(locale);
-const item=templates.find(row=>row.name===Astro.params.id);
-if(!item) return new Response('404',{status:404});
-const {name,title,version,styles,frameworks,integrity,pages}=item;
-const description=detail(name);
-const shots=[['home',t('首页','Home')],['inside',t('内页','Inner page')],['mobile',t('手机','Mobile')]];
+import Shell from '../../../layouts/Shell.astro';
+import PromptCopy from '../../../components/PromptCopy.astro';
+import {
+  marketTitle,
+  templatePrompt,
+  styleNames,
+  accessLabel,
+  isFreeRelease,
+} from '../../../lib/market';
+import EcoCode from '../../../components/EcoCode.astro';
+import { labels, templates, templatesRef } from '../../../lib/eco';
+import '../../../styles/eco.css';
+const locale = Astro.params.lang === 'en' ? 'en' : 'zh';
+const { t, detail, prefix } = labels(locale);
+const item = templates.find((row) => row.name === Astro.params.id);
+if (!item || (Astro.params.lang && Astro.params.lang !== 'en'))
+  return new Response('404', { status: 404 });
+const title = marketTitle(item, locale);
+const { name, version, styles, frameworks, integrity, pages } = item;
+const description = detail(name);
+const selectedStyle = styles.find((id) => id === Astro.url.searchParams.get('style'));
+const styleFlag = selectedStyle ? ' --style ' + selectedStyle : '';
+const shots = [
+  ['home', t('首页', 'Home')],
+  ['inside', t('内页', 'Inner page')],
+  ['mobile', t('手机', 'Mobile')],
+];
 ---
-<Shell {locale} path={'/templates/'+name} {title} {description}>
-<div class="wrap eco">
-<a class="eco-back" href={prefix+'/templates'}>← {t('模板','Templates')}</a>
-<header><small>Astro / {name} · v{version}</small><h1>{title}</h1><p>{description}</p></header>
-<div class="eco-split">
-<div><div class="eco-line">
-<small>{t('本地构建 · 初始内容','Local build · initial data')}</small>
-<div class="eco-buttons">{shots.map(([key,label],i)=><button aria-pressed={i===0?'true':'false'} data-shot={key}>{label}</button>)}</div>
-</div>
-<div class="eco-preview">{shots.map(([key,label],i)=><img hidden={i!==0} data-panel={key} src={'/previews/'+name+'-'+key+'.webp'} alt={title+' · '+label}/>)}</div>
-</div>
-<div><h2>{t('创建站点','Create a site')}</h2>
-<EcoCode {locale} code={'klz new demo --template '+name+' --with-examples\ncd demo\nklz doctor --format json\nklz dev'}/>
-<p>{t('命令解析最新发布清单中的版本。检查 klozon.yaml 中的来源与摘要。创建时用 --style 选择样式，交付前替换示例数据并运行 klz check。','This resolves the current catalog version. Verify the source and digest in klozon.yaml. Select a style with --style at creation, replace sample data and run klz check before delivery.')}</p>
-<dl>
-{[['Engine',frameworks.astro.engine],['SDK',frameworks.astro.sdk],[t('页面','Pages'),pages.join(' · ')],[t('样式','Styles'),styles.join(' · ')],['SHA-256',integrity.slice(7)]].map(([key,val])=><><dt>{key}</dt><dd>{val}</dd></>)}
-</dl>
-<a href={'https://github.com/klozon-ai/klozon-templates/tree/'+templatesRef+'/web/'+name}>{t('查看模板源码','Template source')} ↗</a></div>
-</div></div>
+
+<Shell {locale} path={'/templates/' + name} {title} {description}>
+  <main class="wrap eco">
+    <a class="eco-back" href={prefix + '/templates'}>
+      ← {t('模板市场', 'Marketplace')}
+    </a>
+    <header>
+      <small>
+        {t('官方模板', 'Official')} · {accessLabel(item, locale)} · Astro / {name} · v{version}
+      </small>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </header>
+    <div class="eco-split">
+      <div>
+        <div class="eco-line">
+          <small>{t('本地构建 · 初始内容', 'Local build · initial data')}</small>
+          <div class="eco-buttons">
+            {shots.map(([key, label], i) => (
+              <button aria-pressed={i === 0 ? 'true' : 'false'} data-shot={key}>
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="eco-preview">
+          {shots.map(([key, label], i) => (
+            <img
+              hidden={i !== 0}
+              data-panel={key}
+              src={'/previews/' + name + '-' + key + '.webp'}
+              alt={title + ' · ' + label}
+            />
+          ))}
+        </div>
+      </div>
+      <div>
+        {isFreeRelease(item) ? (
+          <>
+            <h2>{t('使用这个模板', 'Use this template')}</h2>
+            {selectedStyle && (
+              <p>
+                {t('安装风格', 'Install style')} · {selectedStyle}{' '}
+                {t('（预览为默认风格）', '(previews show the default style)')}
+              </p>
+            )}
+            <PromptCopy
+              {locale}
+              text={
+                templatePrompt(name, locale) +
+                (selectedStyle ? t(' 请选择风格 ', ' Use style ') + selectedStyle : '')
+              }
+              label={t('复制使用提示词', 'Copy setup prompt')}
+              collapse
+            />
+            <p>
+              <a href={(prefix || '/') + '#start-here'}>
+                {t('还没有安装 Klozon Skills？', 'Need Klozon Skills?')} ↗
+              </a>
+            </p>
+            <h3>{t('命令行安装', 'Use the CLI')}</h3>
+            <EcoCode
+              {locale}
+              code={
+                'klz new demo --template ' +
+                name +
+                styleFlag +
+                ' --with-examples\ncd demo\nklz doctor --format json\nklz dev'
+              }
+            />
+            <p>
+              {t(
+                '命令解析最新发布清单中的版本。检查 klozon.yaml 中的来源与摘要。创建时用 --style 选择样式，交付前替换示例数据并运行 klz check。',
+                'This resolves the current catalog version. Verify the source and digest in klozon.yaml. Select a style with --style at creation, replace sample data and run klz check before delivery.',
+              )}
+            </p>
+          </>
+        ) : (
+          <p>{t('这个版本目前仅供预览。', 'This release is currently available for preview only.')}</p>
+        )}
+        <dl>
+          {[
+            ['Engine', frameworks.astro.engine],
+            ['SDK', frameworks.astro.sdk],
+            [t('页面', 'Pages'), pages.join(' · ')],
+            [
+              t('样式', 'Styles'),
+              styles.map((key) => styleNames[key]?.[locale === 'zh' ? 0 : 1] ?? key).join(' · '),
+            ],
+            ['SHA-256', integrity.slice(7)],
+          ].map(([key, val]) => (
+            <>
+              <dt>{key}</dt>
+              <dd>{val}</dd>
+            </>
+          ))}
+        </dl>
+        {isFreeRelease(item) && (
+          <a
+            href={'https://github.com/klozon-ai/klozon-templates/tree/' + templatesRef + '/web/' + name}
+          >
+            {t('查看模板源码', 'Template source')} ↗
+          </a>
+        )}
+      </div>
+    </div>
+    <a class="jump" href={prefix + '/templates/create'}>
+      {t('自己制作模板', 'Build a template')} →
+    </a>
+  </main>
 </Shell>
 <script>
-document.querySelectorAll<HTMLButtonElement>('[data-shot]').forEach(button=>button.onclick=()=>{
-  document.querySelectorAll('[data-shot]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
-  document.querySelectorAll<HTMLElement>('[data-panel]').forEach(el=>el.hidden=el.dataset.panel!==button.dataset.shot)
-});
+  document.querySelectorAll<HTMLButtonElement>('[data-shot]').forEach(
+    (button) =>
+      (button.onclick = () => {
+        document
+          .querySelectorAll('[data-shot]')
+          .forEach((el) => el.setAttribute('aria-pressed', String(el === button)));
+        document
+          .querySelectorAll<HTMLElement>('[data-panel]')
+          .forEach((el) => (el.hidden = el.dataset.panel !== button.dataset.shot));
+      }),
+  );
 </script>

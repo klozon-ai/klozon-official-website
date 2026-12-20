@@ -1,0 +1,544 @@
+---
+import type { Locale } from '../lib/i18n';
+import consoleSvg from '../art/console.svg?raw';
+const { locale } = Astro.props as { locale: Locale };
+const t = (zh: string, en: string) => (locale === 'zh' ? zh : en);
+const current = '18:00',
+  extended = '20:00';
+const stages = [
+  {
+    label: t('搭建产品', 'Build'),
+    summary: t(
+      'AI 搭好花店取花页。网站、App 和小程序共用一条取花记录。',
+      'Your agent builds a pickup page. The website, app and mini program share one record.',
+    ),
+    action: t('让 AI 改稿', 'Draft change'),
+    readout: t('取花截止', 'Pickup ends') + ' · ' + current,
+    time: current,
+  },
+  {
+    label: t('起草变更', 'Draft'),
+    summary: t(
+      '周末延长两小时。AI 已准备好修订，顾客看到的时间还没变。',
+      'Two extra hours this weekend. Your agent drafts the change while customers still see the original time.',
+    ),
+    action: t('模拟批准', 'Approve'),
+    readout: t('待审核', 'In review') + ' · ' + current + ' → ' + extended,
+    time: current,
+  },
+  {
+    label: t('审核发布', 'Publish'),
+    summary: t(
+      '店主确认后，Klozon 发布修订。三个端重新读取同一条记录。',
+      'The owner approves the revision. All three clients reload the published record.',
+    ),
+    action: t('模拟巡检', 'Run check'),
+    readout: t('已发布', 'Published') + ' · ' + extended,
+    time: extended,
+  },
+  {
+    label: t('持续运营', 'Operate'),
+    summary: t(
+      '每周五，Agent 按计划核对各端取花时间，发现差异就交给店主复核。',
+      'Every Friday the agent checks each client and flags mismatched hours for the owner.',
+    ),
+    action: t('重新演示', 'Replay'),
+    readout: t('三端一致', 'All match') + ' · ' + extended,
+    time: extended,
+  },
+];
+---
+
+<section
+  class="flow iso-plate"
+  data-flow
+  data-phase="0"
+  aria-label={t('从开发到运营的交互演示', 'Interactive product lifecycle demo')}
+>
+  <div class="panel-head">
+    <span>FIG. 01 · {t('模拟演示', 'Demo')}</span>
+    <strong>{t('从产品搭建到持续运营', 'Build, publish, operate')}</strong>
+  </div>
+  <div
+    class="instrument"
+    role="img"
+    aria-label={t(
+      '发布控制台。滑块传送同一条花店取花记录，审核后网站和两个移动端同步更新时间。',
+      'A console moves the florist’s pickup record along a rail. The website and two mobile clients update after approval.',
+    )}
+    set:html={consoleSvg}
+  />
+  <div class="panel-foot">
+    <span class="hint">{t('选择下方阶段', 'Choose a stage')}</span>
+    <button
+      data-tour
+      data-play-label={t('播放演示', 'Play demo')}
+      data-pause-label={t('暂停演示', 'Pause demo')}
+      hidden
+    >
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+        <path class="pause" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" />
+        <path class="play" d="M4 1l10 7-10 7Z" />
+      </svg>
+      <span>{t('暂停演示', 'Pause demo')}</span>
+    </button>
+    <span class="value" data-readout>
+      {stages[0].readout}
+    </span>
+  </div>
+  <div class="steps" role="group" aria-label={t('选择演示阶段', 'Select a stage')}>
+    {stages.map(({ label, summary, time, action, readout }, i) => (
+      <button
+        aria-pressed={i === 0 ? 'true' : 'false'}
+        data-summary={summary}
+        data-hour={time}
+        data-cta={action}
+        data-status={readout}
+        data-source-hour={i === 1 ? extended : time}
+      >
+        {label}
+      </button>
+    ))}
+  </div>
+  <div class="result">
+    <div class="captions">
+      {stages.map((stage, i) => (
+        <span data-caption aria-hidden={i !== 0 ? 'true' : 'false'}>
+          {stage.summary}
+        </span>
+      ))}
+    </div>
+    <button class="action" data-next>
+      {stages[0].action}
+    </button>
+  </div>
+  <span class="sr" role="status"></span>
+</section>
+<script>
+  const scene = document.querySelector<HTMLElement>('[data-flow]')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const svg = scene.querySelector<SVGSVGElement>('.iso-svg')!;
+  const steps = Array.from(scene.querySelectorAll<HTMLButtonElement>('[data-summary]'));
+  const next = scene.querySelector<HTMLButtonElement>('[data-next]')!;
+  const toggle = scene.querySelector<HTMLButtonElement>('[data-tour]')!;
+  const label = toggle.querySelector('span')!;
+  const captions = scene.querySelectorAll('[data-caption]');
+  const source = svg.querySelector('[data-source]')!;
+  const dial = svg.querySelector('[data-dial]')!;
+  const verified = svg.querySelectorAll<SVGGElement>('.verified');
+  const checking = document.documentElement.lang === 'en' ? 'Checking clients…' : '正在核对三端…';
+  const readout = scene.querySelector('[data-readout]')!;
+  const status = scene.querySelector('[role=status]')!;
+  const carriage = svg.querySelectorAll('[data-shuttle]');
+  const times = svg.querySelectorAll('[data-time]');
+  const scans = svg.querySelectorAll<SVGRectElement>('.scan');
+  const dx = Number(svg.dataset.dx),
+    dy = Number(svg.dataset.dy);
+  const moving = document.documentElement.lang === 'en' ? 'Transferring…' : '传送中…';
+  let phase = 0,
+    target = 0,
+    position = 0,
+    visible = false,
+    playing = !reduced.matches;
+  let frame = 0,
+    last = 0,
+    scanTime = 0,
+    clock = 0;
+  let hovering = false;
+  const canTour = () => playing && !reduced.matches && !hovering;
+  function playback(on: boolean) {
+    playing = on;
+    toggle.hidden = reduced.matches;
+    toggle.dataset.stopped = String(!on);
+    label.textContent = on ? toggle.dataset.pauseLabel! : toggle.dataset.playLabel!;
+    clock = 0;
+    run();
+  }
+  function render(index: number) {
+    phase = index;
+    const data = steps[index].dataset;
+    scene.dataset.phase = String(index);
+    steps.forEach((step, i) => step.setAttribute('aria-pressed', String(i === index)));
+    times.forEach((node) => (node.textContent = data.hour!));
+    readout.textContent = data.status!;
+    next.textContent = data.cta!;
+    captions.forEach((el, i) => el.setAttribute('aria-hidden', String(i !== index)));
+    source.textContent = data.sourceHour!;
+    scene.dataset.draft = String(data.sourceHour !== data.hour);
+    verified.forEach((el) => (el.style.opacity = index === 3 && reduced.matches ? '1' : '0'));
+    if (!playing)
+      status.textContent = index === 3 && !reduced.matches ? checking : data.status + ' ' + data.summary;
+    // Replaying during a scan must not leave its stripe on the next screen.
+    scans.forEach((el) => (el.style.opacity = '0'));
+    scanTime = index >= 2 && !reduced.matches ? 0 : 2;
+    if (index === 3 && scanTime < 2) readout.textContent = checking;
+  }
+  function request(index: number, manual = true) {
+    if (manual) playback(false);
+    target = index;
+    clock = 0;
+    if (position === target) render(index);
+    else readout.textContent = moving;
+    run();
+  }
+  function run() {
+    if (frame || !visible || document.hidden) return;
+    last = 0;
+    frame = requestAnimationFrame(tick);
+  }
+  function tick(now: number) {
+    const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 0;
+    last = now;
+    if (canTour() && position === target) {
+      clock += dt;
+      if (clock >= 5) request((phase + 1) % steps.length, false);
+    }
+    if (position !== target) {
+      position += (target - position) * (1 - Math.exp(-dt / 0.135));
+      if (reduced.matches || Math.abs(position - target) < 0.003) position = target;
+      const u = position / (steps.length - 1);
+      const transform = 'translate(' + dx * u + ' ' + dy * u + ')';
+      carriage.forEach((el) => el.setAttribute('transform', transform));
+      dial.setAttribute('transform', 'rotate(' + (-120 + 240 * u) + ')');
+      if (position === target) render(target);
+    }
+    if (scanTime < 2) {
+      scanTime = reduced.matches ? 2 : Math.min(2, scanTime + dt);
+      scans.forEach((el, i) => {
+        const u = Math.min(1, Math.max(0, (scanTime - i * 0.32) / 1.18));
+        el.setAttribute('y', String(Number(el.dataset.stroke) * u));
+        if (phase === 3) verified[i].style.opacity = String(Math.max(0, (u - 0.75) * 4));
+        el.style.opacity = String(Math.sin(u * Math.PI) * 0.72);
+      });
+      if (phase === 3 && scanTime === 2 && target === phase) {
+        const data = steps[phase].dataset;
+        readout.textContent = data.status!;
+        if (!playing) status.textContent = data.status + ' ' + data.summary;
+      }
+    }
+    const settled = position === target && scanTime === 2;
+    if (scene.dataset.settled !== String(settled)) scene.dataset.settled = String(settled);
+    frame = visible && !document.hidden && (canTour() || !settled) ? requestAnimationFrame(tick) : 0;
+  }
+  steps.forEach((button, i) => {
+    button.onclick = () => request(i);
+    button.onkeydown = (event) => {
+      const count = steps.length;
+      const keys: Record<string, number> = {
+        ArrowLeft: (i + count - 1) % count,
+        ArrowRight: (i + 1) % count,
+        Home: 0,
+        End: count - 1,
+      };
+      if (!(event.key in keys)) return;
+      event.preventDefault();
+      const dest = keys[event.key];
+      steps[dest].focus();
+      request(dest);
+    };
+  });
+  next.onclick = () => request((phase + 1) % steps.length);
+  scene.onpointerenter = (e) => {
+    if (e.pointerType === 'mouse') hovering = true;
+  };
+  scene.onpointerleave = () => {
+    hovering = false;
+    clock = 0;
+    run();
+  };
+  toggle.onclick = () => {
+    hovering = false;
+    playback(!playing);
+  };
+  const stop = () => playback(false);
+  scene.querySelector('.steps')!.addEventListener('focusin', stop);
+  next.addEventListener('focus', stop);
+  reduced.addEventListener('change', () => playback(!reduced.matches));
+  document.addEventListener('visibilitychange', run);
+  new IntersectionObserver((entries) => {
+    visible = entries[entries.length - 1].isIntersecting;
+    if (visible) run();
+  }).observe(scene);
+  render(0);
+  playback(playing);
+</script>
+<style>
+  .flow {
+    min-width: 0;
+    padding: 19px 24px 20px;
+    border-radius: 16px;
+    background: var(--stage);
+    border: 1px solid var(--line);
+    --metal: light-dark(#fbfdff, #323d51);
+    --s0: light-dark(#9cabc0, #111928);
+    --s1: light-dark(#bacae0, #1a2536);
+    --s2: light-dark(#d8e3f1, #253248);
+    --s3: light-dark(#edf3fc, #364660);
+    --edge: light-dark(#283958, #d1e1fc);
+    --rule: light-dark(#687f9e, #93adcf);
+    --soft-rule: light-dark(#a2b1c7, #5a7394);
+    --glass: light-dark(#fff, #111c31);
+    --signal: light-dark(#1259ee, #8fbaff);
+    --face: light-dark(#11223d, #e7efff);
+    --slot: light-dark(#455875, #091526);
+    --chip: light-dark(#155bed, #85acff);
+    --chip-side: light-dark(#08378b, #375796);
+    --shadow: light-dark(#46618c, #020713);
+  }
+  .instrument {
+    margin: 0 -14px;
+    user-select: none;
+  }
+  .instrument :global(.iso-svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .instrument :global(.iso-halo) {
+    fill: var(--shadow);
+    opacity: 0.27;
+    filter: blur(9px);
+    transform: translateY(4px);
+  }
+  .instrument :global(.iso-fill) {
+    fill: var(--metal);
+  }
+  .instrument :global(.iso-top) {
+    fill: var(--metal);
+  }
+  .instrument :global([data-shade='0']) {
+    fill: var(--s0);
+  }
+  .instrument :global([data-shade='1']) {
+    fill: var(--s1);
+  }
+  .instrument :global([data-shade='2']) {
+    fill: var(--s2);
+  }
+  .instrument :global([data-shade='3']) {
+    fill: var(--s3);
+  }
+  .instrument :global(.graphite) {
+    --s0: #172440;
+    --s1: #233958;
+    --s2: #334c70;
+    --s3: #455e80;
+    --metal: #6682a7;
+  }
+  .instrument :global(.rim-metal) {
+    --metal: var(--s2);
+  }
+  .instrument :global(.iso-line),
+  .instrument :global(.rim) {
+    stroke-width: 0.76;
+    fill: none;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    stroke: var(--soft-rule);
+  }
+  .instrument :global([data-tone='mid']),
+  .instrument :global(.rim) {
+    stroke: var(--rule);
+  }
+  .instrument :global([data-tone='hi']) {
+    stroke: var(--edge);
+  }
+  .instrument :global(.slot) {
+    fill: var(--slot);
+  }
+  .instrument :global(.socket) {
+    fill: var(--face);
+  }
+  .instrument :global(.rail-mark) {
+    fill: var(--s1);
+  }
+  .instrument :global(.mark) {
+    fill: var(--on-control);
+  }
+  .instrument :global(.signal),
+  .instrument :global(.scan),
+  .instrument :global(.button-pixel) {
+    fill: var(--signal);
+  }
+  .instrument :global(.index) {
+    fill: var(--soft-rule);
+  }
+  [data-phase='0'] :global(.index-0),
+  [data-phase='1'] :global(.index-1),
+  [data-phase='2'] :global(.index-2),
+  [data-phase='3'] :global(.index-3) {
+    fill: var(--signal);
+  }
+  .instrument :global(.processor .iso-shade) {
+    fill: var(--chip-side);
+  }
+  .instrument :global(.processor .iso-top) {
+    fill: var(--chip);
+  }
+  .instrument :global(.processor .iso-edge) {
+    stroke: var(--edge);
+  }
+  .instrument :global(.screen) {
+    fill: var(--glass);
+  }
+  .instrument :global(.bar) {
+    fill: var(--tint);
+  }
+  .instrument :global(.soft-pixel) {
+    fill: var(--rule);
+  }
+  .instrument :global(.petal) {
+    fill: var(--signal);
+  }
+  .instrument :global(.letter) {
+    fill: var(--face);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .panel-head,
+  .panel-foot,
+  .result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .panel-head span,
+  .value {
+    font: 500 12px/1.4 var(--font-mono);
+    color: var(--muted);
+  }
+  .panel-head strong {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .value {
+    font-size: 13px;
+    color: var(--accent);
+    text-align: right;
+  }
+  [data-tour]:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0;
+    min-height: 40px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  [data-tour]:hover {
+    color: var(--accent);
+  }
+  [data-stopped='true'] .pause,
+  [data-stopped='false'] .play {
+    display: none;
+  }
+  .panel-foot {
+    min-height: 40px;
+  }
+  .captions {
+    display: grid;
+  }
+  .captions span {
+    grid-area: 1/1;
+    align-self: center;
+  }
+  .captions [aria-hidden='true'] {
+    visibility: hidden;
+  }
+  .hint {
+    display: none;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hint {
+      display: block;
+    }
+  }
+  .instrument :global(.clock-glass) {
+    fill: var(--slot);
+  }
+  .instrument :global(.clock-digits) {
+    font-family: var(--font-mono);
+    fill: #fff;
+  }
+  [data-draft='true'] .instrument :global(.clock-glass) {
+    fill: var(--control);
+  }
+  [data-draft='true'] .instrument :global(.clock-digits) {
+    fill: var(--on-control);
+  }
+  .instrument :global(.tick-mark) {
+    stroke: var(--glass);
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--line);
+  }
+  .steps button {
+    padding: 10px 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .steps button[aria-pressed='true'],
+  .steps button:hover {
+    color: var(--accent);
+    box-shadow: 0 2px var(--accent);
+    font-weight: 600;
+  }
+  .result {
+    margin-top: 14px;
+    min-height: 3.3em;
+    font-size: 14px;
+  }
+  .result button {
+    min-width: 8em;
+    flex-shrink: 0;
+    color: var(--accent);
+    background: var(--paper);
+    padding: 8px 13px;
+    min-height: 42px;
+    font-size: 14px;
+  }
+  .result button:hover {
+    background: var(--tint);
+  }
+  .sr {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
+  @media (max-width: 550px) {
+    .flow {
+      padding: 14px;
+    }
+    .instrument {
+      margin: 6px -12px 0;
+    }
+    .steps button,
+    .result,
+    .panel-head strong {
+      font-size: 13px;
+    }
+    .panel-head span,
+    .value,
+    [data-tour]:not([hidden]) {
+      font-size: 11px;
+    }
+    .result {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .captions {
+      width: 100%;
+    }
+    .result button {
+      width: 100%;
+    }
+  }
+</style>

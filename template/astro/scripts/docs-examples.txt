@@ -46,9 +46,9 @@ klz runs retry "$RUN" --dry-run
 klz site enable-capability --site demo --feature leadForm
 klz site init --site demo --preset base
 klz site upgrade-template --to 1.0.0
-klz template preview ./studio --no-api
-klz template style apply --dir ./studio --style ./style.yaml --out ./theme.css
-klz template style preview --dir ./studio --style ./style.yaml
+klz template preview ./studio/template --no-api
+klz template style apply --dir ./studio/template --style ./style.yaml --out ./theme.css
+klz template style preview --dir ./studio/template --style ./style.yaml
 klz token bootstrap-secret --secret-file "$PRIVATE_FILE"
 klz token create --agent inspector --sites demo --types page --ttl 1h
 klz token init --secret-file "$PRIVATE_FILE"

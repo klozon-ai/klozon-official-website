@@ -1,3 +1,4 @@
+import { isFreeRelease, marketTitle } from '../src/lib/market.ts';
 import { mergeIndex, prepareIndex, results } from '../src/lib/site-search.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -66,4 +67,14 @@ test('site search ranks commands, handles separators, matches full text and pres
   assert.equal(results(index, 'SEO audit', 'cli').length, 0);
   assert.equal(results(index, 'content', 'cli')[0].count, 2);
   assert.deepEqual(results(index, '<svg>'), []);
+});
+
+test('marketplace releases have reviewed terms and localized names', () => {
+  const { templates } = read('src/lib/eco-data.json');
+  for (const item of templates) {
+    assert(isFreeRelease(item), 'Review marketplace terms for ' + item.name + ' ' + item.version);
+    assert.notEqual(marketTitle(item, 'zh'), marketTitle(item, 'en'));
+    assert.equal(isFreeRelease({ ...item, version: 'unreviewed' }), false);
+  }
+  assert.equal(isFreeRelease({ name: 'unknown', version: '1.0.0' }), false);
 });

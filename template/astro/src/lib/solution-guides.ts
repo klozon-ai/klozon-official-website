@@ -179,6 +179,22 @@ export function guides(locale: Locale) {
       ),
     ],
     [
+      'clients',
+      t('App 与小程序接入', 'Apps and mini programs'),
+      '',
+      [],
+      'fullstack',
+      'api',
+      t(
+        '通过 HTTP API 共享内容，客户端分别实现界面。从无前端工作区起步。用 Schema 定义内容，命名视图提供聚合，声明式路由在事务中修改站点自有表。',
+        'Share content over HTTP while keeping separate interfaces. Define content with schemas, aggregate with named views and use declarative routes to update site-owned tables in a transaction.',
+      ),
+      t(
+        '提供站点迁移、路由权限和测试数据。验证越权拒绝、失败回滚与审计。原生依赖或私有服务表交给独立服务。',
+        'Provide site migrations, route grants and test fixtures. Verify denial, rollback and audit records. Delegate native dependencies and private service tables to standalone services.',
+      ),
+    ],
+    [
       'custom',
       t('自定义行业应用', 'Custom applications'),
       '',

@@ -3520,7 +3520,7 @@
       "docs": "/docs/cli/template-check",
       "verification": "operation discovery + help",
       "evidence": "klz help template check --format json",
-      "example": "klz template check --dir ./studio"
+      "example": "klz template check --dir ./studio/template"
     },
     {
       "phase": "P2",
@@ -3564,7 +3564,7 @@
       "docs": "/docs/cli/template-preview",
       "verification": "operation discovery + help",
       "evidence": "klz help template preview --format json",
-      "example": "klz template preview ./studio --no-api"
+      "example": "klz template preview ./studio/template --no-api"
     },
     {
       "phase": "P2",
@@ -3608,7 +3608,7 @@
       "docs": "/docs/cli/template-style-apply",
       "verification": "operation discovery + help",
       "evidence": "klz help template style apply --format json",
-      "example": "klz template style apply --dir ./studio --style ./style.yaml --out ./theme.css"
+      "example": "klz template style apply --dir ./studio/template --style ./style.yaml --out ./theme.css"
     },
     {
       "phase": "P2",
@@ -3630,7 +3630,7 @@
       "docs": "/docs/cli/template-style-preview",
       "verification": "operation discovery + help",
       "evidence": "klz help template style preview --format json",
-      "example": "klz template style preview --dir ./studio --style ./style.yaml"
+      "example": "klz template style preview --dir ./studio/template --style ./style.yaml"
     },
     {
       "phase": "P0",

@@ -1,6 +1,7 @@
 ---
 import '../styles/portal.css';
 import SiteSearch from '../components/SiteSearch.astro';
+import Brand from '../components/Brand.astro';
 import Footer from '../components/Footer.astro';
 import release from '../lib/release.json';
 import PrimaryNav from '../components/PrimaryNav.astro';
@@ -64,7 +65,7 @@ const schema = [
     <meta property="og:description" content={description} />
     <meta property="og:image" content={url('/klozon-share.png')} />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/mark.svg" />
+    <link rel="icon" href="/Klozon-icon.svg" />
     <link rel="help" href="/llms.txt" />
     <script
       type="application/ld+json"
@@ -89,8 +90,7 @@ const schema = [
     <header class="top">
       <div class="wrap">
         <a class="brand" href={prefix || '/'}>
-          <img src="/mark.svg" alt="" width="31" height="31" />
-          Klozon
+          <Brand />
         </a>
         <PrimaryNav {locale} {path} />
         <div class="tools">

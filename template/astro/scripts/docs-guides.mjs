@@ -4,7 +4,7 @@ let group
 const chapter=(i,slug,z,e,zh,en)=>{group=i;guides.push([slug,i,[z,e],[zh,en],[]])}
 const add=(z,e,zh,en,code)=>guides.at(-1)[4].push([[z,e],[zh,en],code])
 const sub=(slug,...args)=>chapter(group,slug,...args)
-chapter(0,'getting-started','创建第一个站点','Build your first site','用一个独立目录创建站点，检查工作区，再交给 Agent。','Create a site in an empty directory, inspect its workspace and hand it to an agent.')
+chapter(0,'getting-started','启动第一个项目','Start your first project','网站、App 和小程序可以共用 Klozon 后端。先安装 klz，再选择带前端的项目或纯 API 模式。','Websites, apps and mini programs can share a Klozon backend. Install klz, then choose a frontend or an API-only workspace.')
 add('macOS 与 Linux','macOS & Linux','准备 Git、pnpm 和 Node.js 20.19+。下载并审阅安装脚本，确认目标平台与版本后运行。纯 API 项目无需前端工具链。','Install Git, pnpm and Node.js 20.19+. Inspect the downloaded installer and target before running. Headless projects need no frontend toolchain.',`curl -fsSLo install.sh https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.sh
 cat install.sh
 KLZ_VERSION=v1.0.0 sh install.sh
@@ -15,6 +15,8 @@ $env:KLZ_VERSION="v1.0.0"
 .\\install.ps1
 Get-Command klz
 klz version --format json`)
+add('接入 AI Agent','Connect an AI agent','在支持 Skills 的客户端核对官方清单后安装。Skills 提供操作指南，klz 执行命令并检查权限。安装 Skills 不会授予项目权限。','Check the official list before installing in a compatible client. Skills guide the agent. The klz engine runs operations and enforces access. Installing skills grants no project permissions.',`npx skills add klozon-ai/klozon-skills --list
+npx skills add klozon-ai/klozon-skills --all`)
 add('初始化与预览','Create and preview','核对 operationContract 为 3。选择 base 获得最小前端。doctor 应显示 initialized 和 ready。仅在本地开发使用初始化身份。','Verify operationContract is 3. Choose base for a small frontend. Expect initialized and ready in doctor. Keep bootstrap credentials local.',`klz new demo --starter base
 cd demo
 klz doctor --format json
@@ -84,7 +86,7 @@ add('服务端读取','Server rendering','在服务端实例化客户端。为�
 chapter(7,'templates','起点与发布','Starters and releases','base 提供最小示例，blank 提供空白起点。行业模板来自摘要锁定的发布目录。','Base supplies a minimal example and blank a clean starting point. Industry templates come from a digest-pinned catalog.')
 add('选择与定制','Choose and customize','核对 framework、engine、sdk 和 capabilities。true 要求站点已启用该能力。检查样式变量预览后再修改。升级前备份自定义差异。','Check framework, engine, sdk and capabilities. A true capability must already be enabled. Inspect style variables before applying. Back up local differences before upgrades.',`klz template list --format json
 klz template scaffold studio --out ./studio
-klz template check --dir ./studio
+klz template check --dir ./studio/template
 klz template style preview --help
 klz site upgrade-template --help`)
 add('打包与分发','Package and distribute','在 template.yaml 声明各框架目录和兼容范围，清单中列出依赖模型。用模板仓库打包脚本生成归档和目录，核对 SHA-256 后在空目录安装复验。','Declare framework directories and supported ranges in template.yaml and required models in the manifest. Use the templates repository packaging scripts, check SHA-256 and repeat installation in an empty directory.')

@@ -70,12 +70,12 @@
    "slug": "getting-started",
    "group": 0,
    "title": [
-    "创建第一个站点",
-    "Build your first site"
+    "启动第一个项目",
+    "Start your first project"
    ],
    "desc": [
-    "用一个独立目录创建站点，检查工作区，再交给 Agent。",
-    "Create a site in an empty directory, inspect its workspace and hand it to an agent."
+    "网站、App 和小程序可以共用 Klozon 后端。先安装 klz，再选择带前端的项目或纯 API 模式。",
+    "Websites, apps and mini programs can share a Klozon backend. Install klz, then choose a frontend or an API-only workspace."
    ],
    "blocks": [
     [
@@ -132,6 +132,17 @@
       "Expect v1.0.0, operationContract 3 and the intended executable. Compare host and terminal paths. Stop on a checksum mismatch and verify the release tag, proxy and download origin. Preserve checksum validation. Check frontend tools and inspect the creation command."
      ],
      "git --version\nnode --version\npnpm --version\nklz help new --format json"
+    ],
+    [
+     [
+      "接入 AI Agent",
+      "Connect an AI agent"
+     ],
+     [
+      "在支持 Skills 的客户端核对官方清单后安装。Skills 提供操作指南，klz 执行命令并检查权限。安装 Skills 不会授予项目权限。",
+      "Check the official list before installing in a compatible client. Skills guide the agent. The klz engine runs operations and enforces access. Installing skills grants no project permissions."
+     ],
+     "npx skills add klozon-ai/klozon-skills --list\nnpx skills add klozon-ai/klozon-skills --all"
     ],
     [
      [
@@ -507,7 +518,7 @@
       "核对 framework、engine、sdk 和 capabilities。true 要求站点已启用该能力。检查样式变量预览后再修改。升级前备份自定义差异。",
       "Check framework, engine, sdk and capabilities. A true capability must already be enabled. Inspect style variables before applying. Back up local differences before upgrades."
      ],
-     "klz template list --format json\nklz template scaffold studio --out ./studio\nklz template check --dir ./studio\nklz template style preview --help\nklz site upgrade-template --help"
+     "klz template list --format json\nklz template scaffold studio --out ./studio\nklz template check --dir ./studio/template\nklz template style preview --help\nklz site upgrade-template --help"
     ],
     [
      [
@@ -11878,7 +11889,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz template check --dir ./studio"
+     "klz template check --dir ./studio/template"
     ],
     [
      [
@@ -12025,7 +12036,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz template preview ./studio --no-api"
+     "klz template preview ./studio/template --no-api"
     ],
     [
      [
@@ -12161,7 +12172,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz template style apply --dir ./studio --style ./style.yaml --out ./theme.css"
+     "klz template style apply --dir ./studio/template --style ./style.yaml --out ./theme.css"
     ],
     [
      [
@@ -12229,7 +12240,7 @@
       "替换站点、ID、路径和环境变量。在测试副本中复现。涉及写入的命令须经授权。",
       "Replace site, IDs, paths and environment variables. Reproduce on a test copy. Obtain authorization for writes."
      ],
-     "klz template style preview --dir ./studio --style ./style.yaml"
+     "klz template style preview --dir ./studio/template --style ./style.yaml"
     ],
     [
      [

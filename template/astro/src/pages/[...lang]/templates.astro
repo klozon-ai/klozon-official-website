@@ -1,20 +1,300 @@
 ---
-import Shell from "../../layouts/Shell.astro";
-import {labels,templates} from "../../lib/eco";
-import "../../styles/eco.css";
-const locale=Astro.params.lang==='en'?'en':'zh';
-const {t,detail,prefix}=labels(locale);
-const title=t('选择建站模板','Choose a starting point');
-const description=t('从真实预览选择起点。每份模板都包含可编辑的 Astro 前端和站点契约。','Explore live-build previews. Each template includes an editable Astro frontend and site contracts.');
+import Shell from '../../layouts/Shell.astro';
+import { labels, templates } from '../../lib/eco';
+import { marketTitle, categories, styleNames, accessLabel } from '../../lib/market';
+import '../../styles/eco.css';
+if (Astro.params.lang && Astro.params.lang !== 'en') return new Response('Not found', { status: 404 });
+const locale = Astro.params.lang === 'en' ? 'en' : 'zh';
+const { t, detail, prefix } = labels(locale);
+const title = t('模板市场', 'Template marketplace');
+const description = t(
+  '预览 Web 模板的桌面和手机布局，选好后让 AI Agent 创建本地项目。',
+  'Preview desktop and mobile layouts, choose an editable web template and hand it to your agent for a local build.',
+);
+const styles = [...new Set(templates.flatMap((item) => item.styles))];
 ---
+
 <Shell {locale} path="/templates" {title} {description}>
-<div class="wrap eco">
-<header><small>01 / Templates · {templates.length}</small><h1>{title}</h1><p>{description}</p></header>
-<div class="eco-grid">
-{templates.map((item,i)=><a href={prefix+'/templates/'+item.name}>
-<img src={'/previews/'+item.name+'-home.webp'} width="1440" height="936" loading={i<2?'eager':'lazy'} alt={item.title}/>
-<div class="eco-line"><h2>{item.title} ↗</h2><small>v{item.version}</small></div>
-<p>{detail(item.name)}</p>
-</a>)}
-</div></div>
+  <main class="wrap eco market">
+    <div class="market-head">
+      <header>
+        <span class="eyeline">Klozon / {t('官方模板', 'Official collection')}</span>
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </header>
+      <a class="action" href={prefix + '/templates/create'}>
+        {t('开发自己的模板', 'Build a template')} ↗
+      </a>
+    </div>
+    <div class="filters" role="group" aria-label={t('筛选模板', 'Filter templates')}>
+      <div class="categories">
+        <button data-category="" aria-pressed="true">
+          {t('全部', 'All')}
+        </button>
+        {categories.map((c) => (
+          <button data-category={c.id} aria-pressed="false">
+            {c[locale]}
+          </button>
+        ))}
+      </div>
+      <select aria-label={t('视觉风格', 'Visual style')} id="style-filter">
+        <option value="">{t('全部风格', 'All styles')}</option>
+        {styles.map((id) => (
+          <option value={id}>{styleNames[id]?.[locale === 'zh' ? 0 : 1] ?? id}</option>
+        ))}
+      </select>
+      <input
+        aria-label={t('搜索模板', 'Search templates')}
+        type="search"
+        id="market-query"
+        placeholder={t('搜索名称或用途', 'Search templates')}
+      />
+    </div>
+    <div class="eco-line">
+      <small role="status">
+        {t('共 ', 'Showing ')}
+        <span id="total">{templates.length}</span>
+        {t(' 个模板', ' templates')}
+      </small>
+      <button class="jump" id="reset-market" hidden>
+        {t('清除筛选', 'Clear filters')} ×
+      </button>
+    </div>
+    <p hidden id="no-results">
+      {t(
+        '没有符合条件的模板。换个关键词或清除筛选。',
+        'No templates match. Try another search or clear filters.',
+      )}
+    </p>
+    <div class="eco-grid">
+      {templates.map((item, i) => {
+        const name = marketTitle(item, locale);
+        return (
+          <a
+            data-template
+            data-use={categories
+              .filter((c) => item.industries.some((x) => c.industries.includes(x)))
+              .map((c) => c.id)
+              .join(' ')}
+            data-styles={item.styles.join(' ')}
+            data-search={[
+              item.name,
+              item.title,
+              name,
+              detail(item.name),
+              ...item.industries,
+              ...item.styles,
+            ]
+              .join(' ')
+              .toLowerCase()}
+            href={prefix + '/templates/' + item.name}
+          >
+            <img
+              src={'/previews/' + item.name + '-home.webp'}
+              width="1440"
+              height="936"
+              loading={i < 3 ? 'eager' : 'lazy'}
+              alt={name}
+            />
+            <div class="eco-line">
+              <h2>{name} ↗</h2>
+              <small>{accessLabel(item, locale)}</small>
+            </div>
+            <small>
+              Astro · v{item.version} · {item.styles.length}{' '}
+              {t('种风格', item.styles.length === 1 ? 'style' : 'styles')}
+            </small>
+            <p>{detail(item.name)}</p>
+          </a>
+        );
+      })}
+    </div>
+    <section class="eco-split">
+      <div>
+        <h2>{t('把你的设计做成模板', 'Turn your design into a template')}</h2>
+        <p>
+          {t(
+            '从脚手架开始，声明数据需求，检查兼容性，再打包分发。',
+            'Start with a scaffold, declare data requirements, check compatibility and prepare a release.',
+          )}
+        </p>
+        <a href={prefix + '/templates/create'}>{t('查看开发流程', 'Explore the author guide')} →</a>
+      </div>
+      <div>
+        <h2>{t('使用与授权', 'Use and licensing')}</h2>
+        <p>
+          {t(
+            '当前目录提供可免费获取的官方模板。使用前请核对源码和素材许可。付费模板与作者结算尚未开放。',
+            'Official templates in this catalog are free to obtain. Check the source and asset licenses before use. Paid listings and creator payouts are not available yet.',
+          )}
+        </p>
+      </div>
+    </section>
+  </main>
 </Shell>
+<script>
+  const query = document.querySelector<HTMLInputElement>('#market-query')!;
+  const style = document.querySelector<HTMLSelectElement>('#style-filter')!;
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-category]'));
+  const cards = document.querySelectorAll<HTMLAnchorElement>('[data-template]');
+  const reset = document.querySelector<HTMLButtonElement>('#reset-market')!;
+  let use = '';
+  function filter(update = true) {
+    const term = query.value.trim().toLowerCase();
+    let n = 0;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.category === use)));
+    cards.forEach((el) => {
+      const d = el.dataset;
+      el.hidden = !!(
+        (use && !d.use?.split(' ').includes(use)) ||
+        (style.value && !d.styles?.split(' ').includes(style.value)) ||
+        !d.search?.includes(term)
+      );
+      if (!el.hidden) n++;
+      const target = new URL(el.href);
+      if (style.value && !el.hidden) target.searchParams.set('style', style.value);
+      else target.searchParams.delete('style');
+      el.href = target.href;
+    });
+    document.querySelector('#total')!.textContent = String(n);
+    document.querySelector<HTMLElement>('#no-results')!.hidden = n !== 0;
+    reset.hidden = !(use || style.value || query.value);
+    if (update) {
+      const url = new URL(location.href);
+      for (const [k, v] of Object.entries({ category: use, style: style.value, q: query.value }))
+        v ? url.searchParams.set(k, v) : url.searchParams.delete(k);
+      history.replaceState(null, '', url);
+    }
+  }
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    query.value = params.get('q') ?? '';
+    style.value = params.get('style') ?? '';
+    if (!style.value) style.value = '';
+    use = buttons.find((b) => b.dataset.category === params.get('category'))?.dataset.category ?? '';
+    filter(false);
+  }
+  restore();
+  window.addEventListener('pageshow', restore);
+  query.oninput = () => filter();
+  style.onchange = () => filter();
+  buttons.forEach(
+    (b) =>
+      (b.onclick = () => {
+        use = b.dataset.category!;
+        filter();
+      }),
+  );
+  reset.onclick = () => {
+    use = '';
+    query.value = '';
+    style.value = '';
+    filter();
+    query.focus();
+  };
+</script>
+<style>
+  .market-head,
+  .filters,
+  .categories {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .market-head {
+    justify-content: space-between;
+  }
+  .market-head header {
+    padding: 0;
+    max-width: 720px;
+  }
+  .market-head p {
+    margin: 0;
+  }
+  .filters {
+    margin: 36px 0 18px;
+    border-block: 1px solid var(--line);
+    padding: 14px 0;
+  }
+  .categories {
+    margin-right: auto;
+    gap: 6px;
+  }
+  .filters button,
+  .filters select,
+  .filters input {
+    font: inherit;
+    font-size: 14px;
+    padding: 10px 12px;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    background: var(--paper);
+    border-radius: 4px;
+    max-width: 100%;
+    min-height: 44px;
+  }
+  .filters button {
+    border: 0;
+  }
+  .filters button[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .filters button:hover {
+    box-shadow: inset 0 -2px var(--accent);
+  }
+  .market .eco-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 38px 25px;
+    margin: 24px 0 54px;
+  }
+  .market .eco-grid h2 {
+    font-size: 19px;
+  }
+  .market .eco-grid p {
+    font-size: 14px;
+    margin: 8px 0 0;
+  }
+  .market .eco-grid .eco-line {
+    margin: 12px 0 4px;
+  }
+  .market .eco-grid .eco-line small {
+    color: var(--good);
+    font-weight: 600;
+  }
+  .market .eco-grid img {
+    display: block;
+    aspect-ratio: 1440/936;
+    object-fit: cover;
+    object-position: top;
+  }
+  @media (max-width: 990px) {
+    .market .eco-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 680px) {
+    .market .eco-grid {
+      grid-template-columns: 1fr;
+    }
+    .filters {
+      gap: 8px;
+    }
+    .categories {
+      width: 100%;
+    }
+    .filters input,
+    .filters select {
+      min-width: 0;
+      width: 100%;
+      font-size: 16px;
+    }
+    .market-head {
+      gap: 20px;
+    }
+    .filters button {
+      padding: 7px 9px;
+    }
+  }
+</style>

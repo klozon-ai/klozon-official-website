@@ -42,8 +42,8 @@ try {
     if (touch) await p.tap('#burger');
     for (const [id, count] of [
       ['product', 9],
-      ['solutions', 12],
-      ['docs', 9],
+      ['solutions', 13],
+      ['docs', 10],
     ]) {
       if (touch) await trigger(id).tap();
       else await trigger(id).hover();

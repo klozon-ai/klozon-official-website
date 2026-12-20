@@ -1,0 +1,127 @@
+---
+import type { Locale } from '../lib/i18n';
+interface Props {
+  locale: Locale;
+  text: string;
+  label?: string;
+  collapse?: boolean;
+}
+const { locale, text, label, collapse = false } = Astro.props;
+const zh = locale === 'zh';
+---
+
+<div data-prompt class:list={['prompt', { 'can-expand': collapse }]}>
+  <p class="prompt-text" hidden={collapse}>
+    {text}
+  </p>
+  <div class="prompt-actions">
+    <button class:list={['action', { primary: collapse }]} data-copy-text>
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.4"
+        aria-hidden="true"
+      >
+        <rect x="5.5" y="5.5" width="9" height="9" rx="1" />
+        <path d="M10 3V1.5H1.5V10H3" />
+      </svg>
+      {label ?? (zh ? '复制给 AI Agent' : 'Copy for your AI agent')}
+    </button>
+    {collapse && (
+      <button class="toggle" aria-expanded="false">
+        {zh ? '查看提示词' : 'View prompt'}
+      </button>
+    )}
+  </div>
+  <small role="status"></small>
+</div>
+<script>
+  const zh = document.documentElement.lang === 'zh-CN';
+  document.querySelectorAll<HTMLElement>('[data-prompt]').forEach((box) => {
+    const text = box.querySelector<HTMLElement>('.prompt-text')!;
+    const toggle = box.querySelector<HTMLButtonElement>('.toggle');
+    const status = box.querySelector('small')!;
+    function expand(open: boolean) {
+      text.hidden = !open;
+      if (toggle) {
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = open
+          ? zh
+            ? '收起提示词'
+            : 'Hide prompt'
+          : zh
+            ? '查看提示词'
+            : 'View prompt';
+      }
+    }
+    if (toggle) toggle.onclick = () => expand(text.hidden);
+    box.querySelector<HTMLButtonElement>('[data-copy-text]')!.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(text.textContent!.trim());
+        status.textContent = zh
+          ? '已复制，请粘贴到你的 AI Agent。'
+          : 'Copied. Paste into your AI agent.';
+      } catch {
+        expand(true);
+        window.getSelection()?.selectAllChildren(text);
+        status.textContent = zh ? '已选中，请手动复制。' : 'Selected. Copy manually.';
+      }
+    };
+  });
+</script>
+<style>
+  .prompt {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+  }
+  .prompt-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .prompt .action {
+    gap: 9px;
+  }
+  .prompt .toggle {
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .prompt .prompt-text {
+    margin: 0;
+    font-size: 16px;
+    color: var(--ink);
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+  .can-expand .prompt-text {
+    order: 2;
+    background: var(--soft);
+    padding: 18px;
+    font-size: 14px;
+  }
+  .prompt small {
+    color: var(--good);
+  }
+  .prompt small:empty {
+    display: none;
+  }
+  @media (max-width: 440px) {
+    .prompt .action,
+    .prompt .toggle {
+      font-size: 13px;
+      padding-inline: 7px;
+    }
+    .prompt-actions {
+      gap: 6px;
+    }
+  }
+</style>

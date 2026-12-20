@@ -2,6 +2,7 @@ import type { Locale } from './i18n';
 import type { Entry } from './site-search';
 import { stories } from './product-stories';
 import { products } from './products';
+import { marketTitle } from './market';
 import { labels, templates, modules } from './eco';
 import { briefs } from './solution-prompts';
 import { panels } from './navigation';
@@ -18,7 +19,7 @@ export function catalog(locale: Locale): Entry[] {
     'product',
     '/',
     'Klozon',
-    t('用 AI 搭建官网、每周上新、跟进咨询', 'Build a site, update products and draft replies with AI'),
+    t('面向 AI Agent 的产品开发与运营引擎，支持网站、App、小程序和 Klozon Skills 安装', 'Install Klozon Skills to build and run websites, apps and mini programs with AI agents'),
     '花店 Flower shop Flora Studio',
   );
   add(
@@ -74,8 +75,8 @@ export function catalog(locale: Locale): Entry[] {
   add(
     'templates',
     '/templates',
-    t('行业模板', 'Website templates'),
-    t('选择 Astro 建站起点', 'Choose an Astro starting point'),
+    t('模板市场', 'Template marketplace'),
+    t('预览和筛选 Astro 模板', 'Preview and filter Astro templates'),
   );
   add(
     'modules',
@@ -83,6 +84,7 @@ export function catalog(locale: Locale): Entry[] {
     t('可编辑模块', 'Editable modules'),
     t('安装、适配和测试站点模块', 'Install and adapt site-owned modules'),
   );
+  add('templates','/templates/create',t('开发模板','Build a template'),t('创建、验证和分发自定义模板','Scaffold, validate and distribute a template'),'klz template scaffold check template.yaml');
   const nav = panels(locale);
   const productLabels = new Map(
     nav.product.columns.flatMap((column) =>
@@ -111,11 +113,11 @@ export function catalog(locale: Locale): Entry[] {
     add(
       'templates',
       '/templates/' + item.name,
-      item.title,
+      marketTitle(item,locale),
       detail(item.name),
       [
         item.name,
-        item.description,
+        item.title, item.description,
         ...item.industries,
         ...item.styles,
         ...Object.keys(item.frameworks),

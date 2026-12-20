@@ -46,7 +46,7 @@ export function panels(locale: Locale) {
       moreLabel: t('官网如何运行', 'Inside the Klozon website'),
       columns: [
         {
-          heading: t('构建网站', 'Build'),
+          heading: t('开发产品', 'Build'),
           items: [
             item(
               'terminal',
@@ -119,11 +119,17 @@ export function panels(locale: Locale) {
     solutions: {
       overview: t('全部解决方案', 'All solutions'),
       more: '/templates',
-      moreLabel: t('选择建站模板', 'Choose a template'),
+      moreLabel: t('浏览模板市场', 'Template marketplace'),
       columns: [
         {
-          heading: t('网站类型', 'Websites'),
+          heading: t('产品与客户端', 'Products & clients'),
           items: [
+            scenario(
+              'plug',
+              'clients',
+              t('App 与小程序', 'Apps & mini programs'),
+              t('接入同一套产品数据与 API', 'Share product data and APIs'),
+            ),
             scenario(
               'building',
               'company',
@@ -234,7 +240,7 @@ export function panels(locale: Locale) {
               'book',
               '/docs/tutorials',
               t('实战教程', 'Tutorials'),
-              t('跟随案例完成从建站到交付', 'Try a guided project'),
+              t('跟随案例完成从开发到交付', 'Try a guided project'),
             ),
           ],
         },
@@ -264,6 +270,12 @@ export function panels(locale: Locale) {
         {
           heading: t('扩展与部署', 'Extend & deploy'),
           items: [
+            item(
+              'layers',
+              '/templates/create',
+              t('开发模板', 'Build a template'),
+              t('创建、校验和分发模板', 'Create, validate and distribute'),
+            ),
             item(
               'flow',
               '/docs/agents',

@@ -1,0 +1,102 @@
+---
+import Shell from '../../../layouts/Shell.astro';
+import EcoCode from '../../../components/EcoCode.astro';
+import PromptCopy from '../../../components/PromptCopy.astro';
+import { labels } from '../../../lib/eco';
+import '../../../styles/eco.css';
+if (Astro.params.lang && Astro.params.lang !== 'en') return new Response('Not found', { status: 404 });
+const locale = Astro.params.lang === 'en' ? 'en' : 'zh';
+const { prefix, t } = labels(locale);
+const title = t('开发 Klozon 模板', 'Build a Klozon template');
+const description = t(
+  '把界面、数据需求和风格一起交付。别人可以从你的模板创建独立项目，继续编辑内容和源码。',
+  'Ship layouts, data requirements and styles together. Teams can create independent projects from your template and keep editing the source.',
+);
+const prompt = t(
+  '请用 Klozon 在全新目录创建一个名为 studio 的工作室模板。先检查 klz 和目录是否可用，已有文件不要覆盖。制作双语首页、作品列表和详情页，声明所需模型和字段，提供示例内容。检查模板契约、手机布局和深浅色效果，交付本地预览与校验报告，不对外发布。',
+  'Use Klozon to scaffold a studio template in a new directory. Check klz and the destination first. Never overwrite existing files. Build a bilingual home, portfolio list and detail page. Declare required models and fields, include sample content, validate contracts and check mobile layouts and both themes. Return a local preview and validation report without publishing.',
+);
+---
+
+<Shell {locale} {title} {description} path="/templates/create">
+  <main class="wrap eco">
+    <a class="eco-back" href={prefix + '/templates'}>
+      ← {t('模板市场', 'Marketplace')}
+    </a>
+    <header>
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <a class="jump" href={prefix + '/docs/templates/author'}>
+        {t('模板开发文档', 'Template author manual')} ↗
+      </a>
+    </header>
+    <section class="eco-split">
+      <div>
+        <span class="eyeline">01 / {t('创建', 'Scaffold')}</span>
+        <h2>{t('从空目录开始', 'Start in a clean directory')}</h2>
+        <p>
+          {t(
+            '装好 klz 后，在空的父目录执行。也可以直接把示例任务交给装有 Klozon Skills 的 Agent。',
+            'Install klz and run this in an empty parent directory, or copy the prompt to an agent with Klozon Skills.',
+          )}
+        </p>
+        <EcoCode {locale} code="klz template scaffold studio --out ./studio" />
+        <a href={prefix + '/docs/getting-started'}>{t('安装 klz', 'Install klz')} ↗</a>
+      </div>
+      <PromptCopy {locale} text={prompt} />
+    </section>
+    <section class="eco-split">
+      <div>
+        <span class="eyeline">02 / {t('接入数据', 'Data')}</span>
+        <h2>{t('让模板可以复用', 'Define the contract')}</h2>
+        <p>
+          {t(
+            '在 template.yaml 声明框架目录、引擎和 SDK 兼容范围。把需要的模型与字段写入 template.manifest.json。将示例内容与展示组件分开。',
+            'Declare framework directories, engine and SDK ranges in template.yaml. List required models and fields in template.manifest.json. Keep sample data separate from components.',
+          )}
+        </p>
+        <a href={prefix + '/docs/sdk'}>{t('接入 SDK', 'Connect the SDK')} ↗</a>
+      </div>
+      <div>
+        <span class="eyeline">03 / {t('校验', 'Validate')}</span>
+        <h2>{t('验证契约与预览', 'Check the template')}</h2>
+        <EcoCode
+          {locale}
+          code={
+            'klz template check --dir ./studio/template\npnpm --dir ./studio/template/astro install\npnpm --dir ./studio/template/astro build\nklz template preview ./studio/template --no-api'
+          }
+        />
+        <p>
+          {t(
+            '以上命令适用于默认 Astro 脚手架。用真实浏览器检查首页、内页、空状态和手机布局。',
+            'These commands use the default Astro scaffold. Inspect the home, inner pages, empty states and mobile layout in a browser.',
+          )}
+        </p>
+      </div>
+    </section>
+    <section class="eco-split">
+      <div>
+        <span class="eyeline">04 / {t('交付', 'Release')}</span>
+        <h2>{t('准备发布包', 'Prepare a release')}</h2>
+        <p>
+          {t(
+            '准备说明、版本、兼容范围、授权文件和三种预览图。参考官方模板仓库打包，校验摘要后在干净目录重新安装。移除密钥与真实客户数据。',
+            'Include setup notes, version, compatibility, licenses and three preview images. Follow the official repository packaging steps, verify the digest and reinstall in a clean directory. Exclude secrets and customer data.',
+          )}
+        </p>
+        <a href="https://github.com/klozon-ai/klozon-templates">
+          {t('查看官方模板源码', 'Official template repository')} ↗
+        </a>
+      </div>
+      <div>
+        <h2>{t('模板市场与商业化', 'Marketplace availability')}</h2>
+        <p>
+          {t(
+            '现在可以自行开发和分发模板。官方市场目前展示免费模板，暂未开放自助上架、定价或作者结算。',
+            'You can build and distribute templates independently today. The official marketplace currently lists free templates. Self-service listings, pricing and payouts are not open yet.',
+          )}
+        </p>
+      </div>
+    </section>
+  </main>
+</Shell>

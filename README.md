@@ -1,6 +1,6 @@
 # Klozon · 官方网站
 
-Klozon 是为 AI Agent 设计的网站与数字业务运行引擎。本站使用 KLZ v1.0.0、Operation Contract 3、Astro SSR 和正式版 Core / Astro SDK。引擎提供数据与治理能力。可编辑模块承载业务逻辑，交易服务独立部署，模型推理与工具调用由外部宿主完成。
+Klozon 是面向 AI Agent 的产品开发与运营引擎。网站、App 和小程序通过 API 共用后端，Skills 指导外部 Agent 执行开发和运营任务。本站使用 KLZ v1.0.0、Operation Contract 3、Astro SSR 和正式版 Core / Astro SDK。引擎提供数据与治理能力。可编辑模块承载业务逻辑，交易服务独立部署，模型推理与工具调用由外部宿主完成。
 
 ## 本地运行
 
@@ -16,6 +16,10 @@ klz dev
 ```
 
 默认 API 为 http://127.0.0.1:8080 ，前端为 http://127.0.0.1:4321 。已占用时使用 klz dev 的独立端口参数。中文在 /，英文在 /en。官网从公开接口读取 site_config 和 page/home。首页内容不可用时返回 503，文档独立提供服务。全新克隆的初始化脚本只生成本地数据库、私有凭证和两条官网内容，不恢复历史数据。
+
+## 模板市场
+
+/templates 和 /en/templates 使用已校验的 Web 模板目录。/templates/create 和 /en/templates/create 提供开发者指南。模板发布后更新目录、默认预览和 src/lib/market.ts 中的版本及展示状态。未核对的版本仅供预览。页面控制不构成访问授权。付费交付需要服务端校验购买权益与受保护的分发渠道，不应在公共目录中存放受限归档。
 
 ## 维护入口
 

@@ -49,10 +49,7 @@ const brief =
             : story.title}
         </h1>
         <p class="my-6 max-w-xl text-lg leading-8 text-(--muted)">{story.benefit}</p>
-        <a
-          class="inline-block rounded-full bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-700 hover:text-white"
-          href="#brief"
-        >
+        <a class="action primary" href="#brief">
           {t('试写我的需求', 'Customize my brief')} ↓
         </a>
       </div>
@@ -110,7 +107,7 @@ const brief =
       </strong>
       <div class="my-4 flex items-center justify-between gap-4 rounded-xl bg-slate-950 p-5 text-sm text-white">
         <code class="min-w-0 wrap-anywhere">{p.command}</code>
-        <button class="shrink-0 text-indigo-200 hover:text-white" data-clip={p.command}>
+        <button class="shrink-0 text-stone-200 hover:text-white" data-clip={p.command}>
           {t('复制', 'Copy')}
         </button>
       </div>

@@ -19,15 +19,15 @@ export async function homepage(lang: Locale) {
   if (!copy?.headline || !copy.intro) throw new Error('Missing published page/home translation');
   return {
     copy,
-    title: lang === 'zh' ? data?.seoTitle : undefined,
-    description: lang === 'zh' ? data?.seoDescription : undefined,
+    title: lang === 'zh' ? data?.seoTitle : `Klozon | ${copy.lead} ${copy.headline}`,
+    description: lang === 'zh' ? data?.seoDescription : copy.intro,
   };
 }
 export const links = {
   product: ['产品', 'Product'],
   solutions: ['解决方案', 'Solutions'],
   agents: ['AI Agent', 'AI Agents'],
-  templates: ['模板', 'Templates'],
+  templates: ['模板市场', 'Marketplace'],
   modules: ['模块', 'Modules'],
   docs: ['文档', 'Docs'],
 };
