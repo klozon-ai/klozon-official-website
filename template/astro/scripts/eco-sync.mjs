@@ -27,7 +27,7 @@ const modules=load(mr+'/dist/modules.json').modules.map(m=>{
   const actions=Object.entries(m.actions).map(([id,a])=>{
     const sample=fixtures.find(f=>f.action===id)
     if(!sample) throw Error('Missing example '+m.name+'.'+id)
-    return {id,permission:a.permission,params:sample.params,expected:sample.expected,
+    return {id,permission:a.permission,params:sample.params??{},expected:sample.expected,
       inputs:Object.entries(a.input||{}).map(([key,input])=>key+(input.required?'':'?')+' · '+input.type),
       reads:a.read?.fields||[]}
   })

@@ -760,6 +760,7 @@
         {
           "id": "audit",
           "permission": "content:page:read",
+          "params": {},
           "expected": {
             "sampled": 0,
             "findings": []
