@@ -1,0 +1,59 @@
+---
+import Shell from '../../../layouts/Shell.astro';
+const i = Astro.params.lang === 'en' ? 1 : 0,
+  locale = i ? 'en' : 'zh',
+  pre = i ? '/en' : '';
+const title = i ? 'Inside the Klozon website' : 'Klozon 官网如何运行';
+const rows = [
+  [
+    '保留已接入的前端',
+    'Keep the attached frontend',
+    '诊断发现这是一个已有的 Astro SSR 站点。旧首页在请求失败时显示本地示例。现在通过 Astro 适配器读取已发布的 page/home，数据缺失时返回 503。技术文档仍可独立访问。',
+    'Diagnosis identified an attached Astro SSR site. The old home silently displayed samples when requests failed. The Astro adapter now reads published page/home and returns 503 if unavailable. Technical docs remain accessible.',
+    'klz doctor --format json',
+  ],
+  [
+    '验证可恢复性',
+    'Prove the backup',
+    '旧库包含三条已发布内容，缺少 0011 至 0018。先做 SQLite 一致性备份，恢复后试跑迁移，再升级开发库。第二次执行没有新的迁移。',
+    'The old database held three published records and lacked migrations 0011 through 0018. We tested a consistent SQLite backup on a restored copy before upgrading the local site. Repeating migration applied nothing.',
+    'klz change plan --format json',
+  ],
+  [
+    '一份内容，两种语言',
+    'One record, two languages',
+    '首页文案写入 content.zh 和 content.en。导航保留旧字段并增加双语配置。每个已发布对象单独创建修订，检查差异，再试算发布。历史版本可用原记录的修订列表核对。',
+    'Home copy lives in content.zh and content.en. Navigation retains legacy fields and adds localized labels. We created one revision per record and inspected the diff and publish dry run. History is available on each record.',
+    'klz content revision list --type page --slug home --format json',
+  ],
+  [
+    '用发行版验证技术文档',
+    'Test against releases',
+    '命令发现提供参数与工具映射，SDK 类型提供应用接口，模板清单提供八个可下载模板。构建文档与真实预览后，检查双语链接、类型与目录漂移。',
+    'Command discovery supplies flags and tool mappings. SDK declarations define the application interface. Eight templates come from the release catalog. After building the manuals and previews, we check bilingual links, types and drift.',
+    'cd template/astro\nnode scripts/docs.mjs --check\nnode scripts/eco-sync.mjs --check',
+  ],
+  [
+    '按角色验收',
+    'Check each role',
+    '在隔离工作区验证任务领取、独立验收、审批和恢复。官网本地升级使用了开发库的初始化身份。访问统计和搜索表现尚未接入，外部通知和正式调度未开启。',
+    'Task claims, independent acceptance, approval and recovery were exercised in isolation. The local website upgrade used its development bootstrap identity. Traffic and search data are disconnected. External notifications and production schedules are off.',
+    'klz doctor --intent handoff --format json',
+  ],
+];
+---
+
+<Shell {locale} {title} path="/showcase/klozon" description={rows[0][2 + i]}>
+  <main class="wrap story">
+    <span class="eyeline">Field notes / 01 · Astro · SQLite</span>
+    <h1>{title}</h1>
+    {rows.map((r) => (
+      <section>
+        <h2>{r[i]}</h2>
+        <p>{r[i + 2]}</p>
+        <pre><code>{r[4]}</code></pre>
+      </section>
+    ))}
+    <a href={pre + '/docs/tutorials/website'}>{i ? 'Reproduce the audit' : '复现官网验收'} →</a>
+  </main>
+</Shell>

@@ -1,0 +1,193 @@
+---
+import '../styles/portal.css';
+import { menu } from '../lib/klozon';
+import { absoluteUrl } from '../lib/seo';
+interface Props {
+  locale: 'zh' | 'en';
+  title: string;
+  description: string;
+  path: string;
+}
+const { locale, title, description, path } = Astro.props;
+const zh = locale === 'zh',
+  prefix = zh ? '' : '/en',
+  nav = await menu(locale, Astro.isPrerendered);
+const url = (p: string) => absoluteUrl(p, Astro.site);
+const enPath = path === '/' ? '/en' : '/en' + path;
+const canonical = url(zh ? path : enPath);
+const isHome = path === '/';
+const schema = [
+  {
+    '@type': isHome
+      ? 'SoftwareApplication'
+      : path.startsWith('/docs/') || path.startsWith('/blog/')
+        ? 'TechArticle'
+        : 'WebPage',
+    name: isHome ? 'Klozon' : title,
+    headline: title,
+    description,
+    url: canonical,
+    inLanguage: locale,
+    ...(isHome
+      ? {
+          applicationCategory: 'DeveloperApplication',
+          operatingSystem: 'macOS, Linux, Windows',
+          softwareVersion: '1.0.0',
+        }
+      : {}),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [['Klozon', prefix || '/'], ...(isHome ? [] : [[title, zh ? path : enPath]])].map(
+      ([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url(item) }),
+    ),
+  },
+];
+---
+
+<!doctype html>
+<html lang={zh ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title.includes('Klozon')?title:title+' · Klozon'}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="zh-CN" href={url(path)} />
+    <link rel="alternate" hreflang="en" href={url(enPath)} />
+    <link rel="alternate" hreflang="x-default" href={url(path)} />
+    <meta property="og:type" content={path.startsWith('/docs/') ? 'article' : 'website'} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={url('/klozon-share.png')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="help" href="/llms.txt" />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }).replace(
+        /</g,
+        '\\u003c',
+      )}
+    />
+    <script is:inline>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem('theme') ||
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch {}
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#start">
+      {zh ? '跳至内容' : 'Skip to content'}
+    </a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href={prefix || '/'}>
+          <img src="/mark.svg" alt="" width="31" height="31" />
+          Klozon
+        </a>
+        <nav id="primary" aria-label={zh ? '主导航' : 'Main'}>
+          {nav.map(([id, name]) => (
+            <a aria-current={path.split('/')[1] === id ? 'page' : undefined} href={prefix + '/' + id}>
+              {name}
+            </a>
+          ))}
+        </nav>
+        <div class="tools">
+          <a class="find" aria-label={zh ? '搜索文档' : 'Search docs'} href={prefix + '/docs#search'}>
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" />
+            </svg>
+          </a>
+          <a id="language" href={zh ? enPath : path} lang={zh ? 'en' : 'zh'}>
+            {zh ? 'EN' : '中文'}
+          </a>
+          <button id="theme" aria-label={zh ? '切换主题' : 'Switch theme'}>
+            ◐
+          </button>
+          <a class="git" href="https://github.com/klozon-ai/klozon">
+            GitHub ↗
+          </a>
+          <button
+            id="burger"
+            aria-label={zh ? '展开导航' : 'Open menu'}
+            aria-controls="primary"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+    <div id="start" tabindex="-1"></div>
+    <slot />
+    <footer class="bottom">
+      <div class="wrap">
+        <strong>
+          Klozon <small>v1.0.0</small>
+        </strong>
+        {[
+          ['services', '独立服务', 'Services'],
+          ['blog', '工程实践', 'Blog'],
+          ['changelog', '更新日志', 'Changelog'],
+          ['showcase/klozon', '本站案例', 'How we built this'],
+          ['docs/security', '安全治理', 'Security'],
+        ].map(([id, cn, en]) => (
+          <a href={prefix + '/' + id}>{zh ? cn : en}</a>
+        ))}
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      document.querySelector('#theme')?.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try {
+          localStorage.setItem('theme', root.dataset.theme);
+        } catch {}
+      });
+      const burger = document.querySelector('#burger')!;
+      function toggle(open: boolean) {
+        burger.setAttribute('aria-expanded', String(open));
+        document.querySelector('.top')?.classList.toggle('open', open);
+      }
+      burger.addEventListener('click', () => toggle(burger.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') toggle(false);
+      });
+      document.querySelector('#language')?.addEventListener('click', (e) => {
+        const el = e.currentTarget as HTMLAnchorElement;
+        el.hash = location.hash;
+        el.search = location.search;
+      });
+      document.querySelectorAll<HTMLButtonElement>('[data-clip]').forEach((b) =>
+        b.addEventListener('click', async () => {
+          const t = b.textContent;
+          try {
+            await navigator.clipboard.writeText(b.dataset.clip!);
+            b.textContent = '✓';
+          } catch {
+            b.textContent = 'Ctrl/Cmd+C';
+            const s = getSelection();
+            s?.selectAllChildren(b.previousElementSibling!);
+          }
+          setTimeout(() => {
+            b.textContent = t;
+          }, 1700);
+        }),
+      );
+    </script>
+  </body>
+</html>

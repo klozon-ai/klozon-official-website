@@ -2,7 +2,7 @@
  * Tiny, dependency-free syntax highlighter for the site's code blocks.
  *
  * It runs at build time (Astro frontmatter) and returns escaped HTML made of
- * the `.tok-*` spans defined in styles/global.css + tokens.css. Every fragment
+ * the `.tok-*` spans defined in styles/guide.css. Every fragment
  * is HTML-escaped, so the result is safe to inject with `set:html` — and the
  * copy buttons keep working because `<pre>.textContent` still yields the
  * original plaintext.
@@ -54,9 +54,7 @@ export function highlight(code: string): string {
   let html = "";
   let cursor = 0;
   TOKEN_RE.lastIndex = 0;
-  let match: RegExpExecArray | null;
-
-  while ((match = TOKEN_RE.exec(code)) !== null) {
+  for (const match of code.matchAll(TOKEN_RE)) {
     if (match.index > cursor) html += escapeHtml(code.slice(cursor, match.index));
 
     const groups = match.groups ?? {};

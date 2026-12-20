@@ -1,13 +1,30 @@
 {
-  "name": "@klozon-ai/blank-astro",
-  "version": "0.1.0",
+  "name": "@klozon-ai/official-website",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "typecheck": "astro check"
+    "typecheck": "astro check",
+    "lint": "biome lint src/lib scripts --diagnostic-level=error",
+    "test": "node --test scripts/test.mjs",
+    "docs:cli": "node scripts/docs.mjs",
+    "docs:sdk": "node scripts/docs.mjs",
+    "docs:generate": "node scripts/docs.mjs && node scripts/eco-sync.mjs && node scripts/releases.mjs && cd ../.. && node scripts/matrix.mjs",
+    "sync:templates": "node scripts/eco-sync.mjs",
+    "sync:modules": "node scripts/eco-sync.mjs",
+    "sync:releases": "node scripts/releases.mjs",
+    "check:examples": "node scripts/docs-test.mjs && node scripts/eco-test.mjs",
+    "check:ecosystem": "node scripts/eco-sync.mjs --check",
+    "check:links": "node scripts/links.mjs",
+    "check:i18n": "node --test scripts/test.mjs",
+    "check:coverage": "cd ../.. && node scripts/matrix.mjs --check",
+    "check:deprecated": "node scripts/docs.mjs --check",
+    "check:drift": "node scripts/docs.mjs --check && node scripts/releases.mjs --check && pnpm run check:ecosystem && pnpm run check:coverage",
+    "check:site": "node scripts/check-site.mjs",
+    "check:release": "pnpm lint && pnpm test && pnpm run check:drift && pnpm run check:examples && (cd ../.. && klz check --profile release --format json) && pnpm run check:site"
   },
   "dependencies": {
     "@astrojs/node": "^9.5.5",
@@ -29,7 +46,10 @@
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "shiki": "^3.23.0",
+    "cheerio": "^1.2.0",
+    "lighthouse": "^13.9.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
     "typescript": "5.9.3"
   }
 }

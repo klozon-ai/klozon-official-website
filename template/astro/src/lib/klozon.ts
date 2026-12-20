@@ -1,51 +1,46 @@
-import mockData from "../mock-data.json";
-import type { Locale } from "./i18n";
-
-export type LocalizedText = string | Record<Locale, string>;
-
-export interface SiteData {
-  siteConfig: typeof mockData.siteConfig;
-  homePage: typeof mockData.homePage;
-  aboutPage: typeof mockData.aboutPage;
-  source: "api" | "mock";
+import { createAstroKlozonClient } from '@klozon-ai/astro';
+import type { Locale } from './i18n';
+const client = () =>
+  createAstroKlozonClient({
+    baseUrl: process.env.KLOZON_BASE_URL || 'http://127.0.0.1:8080',
+    site: process.env.KLOZON_SITE || 'klozon-website-project',
+    timeoutMs: 2500,
+  });
+interface Copy {
+  lead: string;
+  headline: string;
+  intro: string;
+  product: string;
+  solutions: string;
 }
-
-/**
- * Resolve either a plain string from CMS payloads or a bilingual object from mock-data.json.
- */
-export function pickLocalized(value: LocalizedText, locale: Locale): string {
-  if (typeof value === "string") {
-    return value;
-  }
-  return value[locale] ?? value.zh;
+export async function homepage(lang: Locale) {
+  const { data } = await client().get('page', 'home');
+  const copy = data?.content?.[lang] as Copy | undefined;
+  if (!copy?.headline || !copy.intro) throw new Error('Missing published page/home translation');
+  return {
+    copy,
+    title: lang === 'zh' ? data?.seoTitle : undefined,
+    description: lang === 'zh' ? data?.seoDescription : undefined,
+  };
 }
-
-/**
- * Load site data from KLOZON_BASE_URL when a backend is active,
- * otherwise fall back to local mock-data.json for pure static preview.
- */
-export async function loadSiteData(): Promise<SiteData> {
-  const baseUrl = process.env.KLOZON_BASE_URL || import.meta.env.PUBLIC_KLOZON_BASE_URL;
-  if (!baseUrl) {
-    return { ...mockData, source: "mock" };
-  }
-  try {
-    const res = await fetch(`${baseUrl.replace(/\/$/, "")}/api/v1/contents?type=site_config&limit=1`);
-    if (!res.ok) {
-      return { ...mockData, source: "mock" };
+export const links = {
+  product: ['产品', 'Product'],
+  solutions: ['解决方案', 'Solutions'],
+  agents: ['AI Agent', 'AI Agents'],
+  templates: ['模板', 'Templates'],
+  modules: ['模块', 'Modules'],
+  docs: ['文档', 'Docs'],
+};
+export async function menu(lang: Locale, staticPage: boolean) {
+  let navigation: Record<string, unknown> | undefined;
+  if (!staticPage)
+    try {
+      navigation = (await client().singleton('site_config')).data?.navigation;
+    } catch {
+      console.warn('site_config unavailable, using built-in routes');
     }
-    const json = await res.json();
-    const item = json?.data?.[0]?.payload;
-    if (!item) {
-      return { ...mockData, source: "mock" };
-    }
-    return {
-      siteConfig: { ...mockData.siteConfig, ...item },
-      homePage: mockData.homePage,
-      aboutPage: mockData.aboutPage,
-      source: "api",
-    };
-  } catch {
-    return { ...mockData, source: "mock" };
-  }
+  return Object.entries(links).map(([id, labels]) => {
+    const label = (navigation?.[id] as Partial<Record<Locale, string>>)?.[lang];
+    return [id, typeof label === 'string' && label.trim() ? label : labels[Number(lang === 'en')]];
+  });
 }

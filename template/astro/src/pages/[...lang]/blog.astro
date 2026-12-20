@@ -1,0 +1,45 @@
+---
+import Shell from '../../layouts/Shell.astro';
+const i = Astro.params.lang === 'en' ? 1 : 0,
+  locale = i ? 'en' : 'zh',
+  pre = i ? '/en' : '';
+const title = i ? 'Engineering field notes' : '工程实践';
+const rows = [
+  [
+    '/showcase/klozon',
+    '如何升级一个已有的 Klozon 站点',
+    'Upgrading an existing Klozon site',
+    '从恢复数据库到验证首页真实数据',
+    'From restoring a database to verifying home content',
+  ],
+  [
+    '/docs/tutorials/adapt',
+    '当站点字段变化时',
+    'When site fields change',
+    '定位受影响的模块并重新验证',
+    'Identify affected modules and rerun tests',
+  ],
+  [
+    '/docs/tutorials/team',
+    '让两位 Agent 安全协作',
+    'Coordinating two agents',
+    '拆分任务、验收与故障诊断',
+    'Delegate tasks, verify work and diagnose failures',
+  ],
+];
+---
+
+<Shell {locale} {title} path="/blog" description={rows[0][3 + i]}>
+  <main class="wrap story">
+    <span class="eyeline">Engineering</span>
+    <h1>{title}</h1>
+    {rows.map((r) => (
+      <article>
+        <h2>
+          <a href={pre + r[0]}>{r[i + 1]} ↗</a>
+        </h2>
+        <p>{r[3 + i]}</p>
+      </article>
+    ))}
+  </main>
+</Shell>

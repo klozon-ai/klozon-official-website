@@ -1,576 +1,360 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import {
-  getLocaleStaticPaths,
-  getMessages,
-  localizedPath,
-  resolveLocale,
-} from "../../lib/i18n";
-import { loadSiteData, pickLocalized } from "../../lib/klozon";
-import { highlight } from "../../lib/highlight";
-
-export function getStaticPaths() {
-  return getLocaleStaticPaths();
+import Shell from '../../layouts/Shell.astro';
+import { version, commit, operationContract } from '../../lib/release.json';
+import Trace from '../../components/Trace.astro';
+import { homepage } from '../../lib/klozon';
+if (Astro.params.lang && Astro.params.lang !== 'en') return new Response('Not found', { status: 404 });
+const i = Astro.params.lang === 'en' ? 1 : 0,
+  locale = i ? 'en' : 'zh',
+  pre = i ? '/en' : '';
+const t = (zh: string, en: string) => (i ? en : zh);
+const data = await homepage(locale).catch(() => null);
+if (!data) {
+  Astro.response.status = 503;
+  Astro.response.headers.set('Retry-After', '60');
 }
-
-const locale = resolveLocale(Astro.params.lang);
-const t = getMessages(locale);
-const data = await loadSiteData();
-const siteName = data.siteConfig.siteName;
-const description = pickLocalized(data.siteConfig.description, locale);
-const isZh = locale === "zh";
-const alternateLocale = locale === "zh" ? "en" : "zh";
-
-const copyLabel = isZh ? "复制" : "Copy";
-
-const steps = isZh
-  ? [
-      { n: "01", title: "安装引擎", code: "curl install.sh | sh" },
-      { n: "02", title: "复制 Skills", code: "npx skills add klozon-ai/klozon-skills --all" },
-      { n: "03", title: "接入 MCP", code: "klz mcp serve（由 Agent 托管）" },
-    ]
-  : [
-      { n: "01", title: "Install the engine", code: "curl install.sh | sh" },
-      { n: "02", title: "Copy the Skills", code: "npx skills add klozon-ai/klozon-skills --all" },
-      { n: "03", title: "Connect MCP", code: "klz mcp serve (hosted by your agent)" },
-    ];
-
-const tabs = isZh
-  ? [
-      {
-        id: "tab-cli",
-        label: "① 安装 CLI",
-        target: "code-cli",
-        file: "terminal",
-      },
-      {
-        id: "tab-skill",
-        label: "② 复制 Skills",
-        target: "code-skill",
-        file: "terminal",
-      },
-      {
-        id: "tab-mcp",
-        label: "③ 配置 MCP",
-        target: "code-mcp",
-        file: "claude_desktop_config.json",
-      },
-      {
-        id: "tab-agent",
-        label: "④ 告诉 Agent",
-        target: "code-agent",
-        file: "prompt.md",
-      },
-    ]
-  : [
-      {
-        id: "tab-cli",
-        label: "① Install CLI",
-        target: "code-cli",
-        file: "terminal",
-      },
-      {
-        id: "tab-skill",
-        label: "② Copy Skills",
-        target: "code-skill",
-        file: "terminal",
-      },
-      {
-        id: "tab-mcp",
-        label: "③ Configure MCP",
-        target: "code-mcp",
-        file: "claude_desktop_config.json",
-      },
-      {
-        id: "tab-agent",
-        label: "④ Ask your Agent",
-        target: "code-agent",
-        file: "prompt.md",
-      },
-    ];
-
-const features = isZh
-  ? [
-      {
-        title: "多 Agent 协同治理",
-        desc: "动态 RBAC、JIT 作用域令牌、Drafter/Publisher 两阶段写入与审计日志，让多个专业 Agent 在同一站点上安全协作。",
-        tags: ["rbac", "agents", "audit_logs"],
-        visual: "bars",
-      },
-      {
-        title: "无头内容底座",
-        desc: "内容轨与业务轨统一存储，Schema 驱动校验；无前端也能作为 API 服务，被任意客户端消费。",
-        tags: ["content", "schema", "payload"],
-        visual: "table",
-      },
-      {
-        title: "跨框架极速建站",
-        desc: "同一套 @klozon-ai/core 契约，Astro、Next.js、Nuxt、SvelteKit 调用体验完全一致。",
-        tags: ["astro", "next", "nuxt", "svelte"],
-        visual: "chips",
-      },
-      {
-        title: "声明式业务路由",
-        desc: "用 routes/*.yaml + sql/*.sql 声明接口，固定命中 /api/v1/ext/{id}；SQL 守卫与 EXPLAIN 预检保证安全。",
-        tags: ["routes", "sql", "ext"],
-        visual: "code",
-      },
-      {
-        title: "防 N+1 查询协议",
-        desc: "借鉴 GraphQL 的轻量 GET 协议：字段裁剪、批量 include 恒定 1+M 次 SQL、白名单过滤，天然适配 CDN 缓存。",
-        tags: ["fields", "include", "filter"],
-        visual: "bars",
-      },
-      {
-        title: "MCP 原生支持",
-        desc: "klz mcp serve 通过 stdio 暴露内容能力，无 Shell 权限的宿主也能在 RBAC 与审计下安全读写。",
-        tags: ["stdio", "tools", "confirm_token"],
-        visual: "chips",
-      },
-      {
-        title: "SEO 与 GEO 就绪",
-        desc: "内置 JSON-LD、动态 Sitemap 与 llms.txt 生成器，同时服务搜索引擎与生成式引擎。",
-        tags: ["json-ld", "sitemap", "llms.txt"],
-        visual: "code",
-      },
-      {
-        title: "幂等增量升级",
-        desc: "模板与站点配置版本锁定，能力升级只增补缺失项，不覆盖你的定制数据。",
-        tags: ["upgrade-template", "preset", "manifest"],
-        visual: "table",
-      },
-      {
-        title: "单二进制引擎",
-        desc: "Go + Cobra 打造的 klz 一个二进制涵盖站点、内容、Schema、路由、服务与发布全流程。",
-        tags: ["go", "cobra", "cli"],
-        visual: "chips",
-      },
-    ]
-  : [
-      {
-        title: "Multi-agent governance",
-        desc: "Dynamic RBAC, JIT scoped tokens, two-phase Drafter/Publisher writes and audit logs let specialist agents collaborate safely on one site.",
-        tags: ["rbac", "agents", "audit_logs"],
-        visual: "bars",
-      },
-      {
-        title: "Headless content foundation",
-        desc: "Content and business tracks share one store, validated by schemas. Run it API-only with no frontend and serve any client.",
-        tags: ["content", "schema", "payload"],
-        visual: "table",
-      },
-      {
-        title: "Cross-framework in minutes",
-        desc: "One @klozon-ai/core contract, identical call experience in Astro, Next.js, Nuxt and SvelteKit.",
-        tags: ["astro", "next", "nuxt", "svelte"],
-        visual: "chips",
-      },
-      {
-        title: "Declarative business routes",
-        desc: "Declare endpoints with routes/*.yaml + sql/*.sql, always at /api/v1/ext/{id}. SQL guards and EXPLAIN preflight keep them safe.",
-        tags: ["routes", "sql", "ext"],
-        visual: "code",
-      },
-      {
-        title: "N+1-free query protocol",
-        desc: "A lightweight GET protocol inspired by GraphQL: field projection, batched include at a constant 1+M SQL calls, allowlisted filters, CDN-friendly.",
-        tags: ["fields", "include", "filter"],
-        visual: "bars",
-      },
-      {
-        title: "Native MCP support",
-        desc: "klz mcp serve exposes content capabilities over stdio, so hosts without shell access can read and write under RBAC and audit.",
-        tags: ["stdio", "tools", "confirm_token"],
-        visual: "chips",
-      },
-      {
-        title: "SEO & GEO ready",
-        desc: "Built-in JSON-LD, dynamic sitemap and llms.txt generators serve both search engines and generative engines.",
-        tags: ["json-ld", "sitemap", "llms.txt"],
-        visual: "code",
-      },
-      {
-        title: "Idempotent upgrades",
-        desc: "Version-locked templates and config; capability upgrades only add what is missing and never overwrite your custom data.",
-        tags: ["upgrade-template", "preset", "manifest"],
-        visual: "table",
-      },
-      {
-        title: "Single binary engine",
-        desc: "One Go + Cobra binary, klz, covers sites, content, schemas, routes, serving and release end to end.",
-        tags: ["go", "cobra", "cli"],
-        visual: "chips",
-      },
-    ];
-
-const pillars = isZh
-  ? [
-      {
-        tag: "klz",
-        title: "治理属引擎",
-        desc: "Agent 注册、动态角色、Scoped Token 与审计都由 klz 在服务端统一裁决，任何客户端都无法绕过。",
-        code: "klz agent register --role publisher --emit-token",
-        checks: ["角色与最小权限令牌", "Drafter/Publisher 两阶段写入", "全量操作审计"],
-        cta: "阅读使用文档",
-        href: localizedPath(locale, "docs"),
-      },
-      {
-        tag: "klz serve",
-        title: "契约属服务",
-        desc: "声明式查询与业务 HTTP 服务处理字段投影、防 N+1、命名视图与能力熔断，业务路由无需重编译。",
-        code: "POST /api/v1/ext/createRefund",
-        checks: ["单表 stats 与跨表 views", "SQL 守卫 + EXPLAIN 预检", "能力驱动的路由注册"],
-        cta: "浏览模板市场",
-        href: localizedPath(locale, "templates"),
-      },
-      {
-        tag: "@klozon-ai/core",
-        title: "呈现属应用",
-        desc: "框架无关的 TypeScript SDK 把媒体解析、JSON-LD、Sitemap 与 llms.txt 带给四种前端框架。",
-        code: "createKlozonClient<ContentMap>({ baseUrl })",
-        checks: ["四框架调用体验一致", "强类型字段投影", "SEO / GEO 开箱即用"],
-        cta: "查看 Agent Skills",
-        href: localizedPath(locale, "skills"),
-      },
-    ]
-  : [
-      {
-        tag: "klz",
-        title: "Governance in the engine",
-        desc: "Agent registration, dynamic roles, scoped tokens and audit are all decided server-side by klz — no client can bypass them.",
-        code: "klz agent register --role publisher --emit-token",
-        checks: ["Roles and least-privilege tokens", "Two-phase Drafter/Publisher writes", "Full operation audit"],
-        cta: "Read the docs",
-        href: localizedPath(locale, "docs"),
-      },
-      {
-        tag: "klz serve",
-        title: "Contracts in the service",
-        desc: "Declarative query and business HTTP services handle projection, N+1-free loading, named views and capability gates — no recompilation for routes.",
-        code: "POST /api/v1/ext/createRefund",
-        checks: ["Single-table stats & cross-table views", "SQL guards + EXPLAIN preflight", "Capability-driven route registration"],
-        cta: "Browse templates",
-        href: localizedPath(locale, "templates"),
-      },
-      {
-        tag: "@klozon-ai/core",
-        title: "Presentation in the app",
-        desc: "A framework-agnostic TypeScript SDK brings media resolution, JSON-LD, sitemap and llms.txt to four frontend frameworks.",
-        code: "createKlozonClient<ContentMap>({ baseUrl })",
-        checks: ["Consistent across four frameworks", "Strongly typed projection", "SEO / GEO out of the box"],
-        cta: "View Agent Skills",
-        href: localizedPath(locale, "skills"),
-      },
-    ];
-
-const checkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
+const title = data?.title ?? 'Klozon · The website engine for AI agents',
+  description = data?.description ?? data?.copy.intro ?? 'Klozon';
+const install =
+  'curl -fsSL https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.sh | sh';
+const rows = [
+  [
+    '01',
+    '建站与接入',
+    'Build or connect',
+    '选择模板、创建纯 Headless 项目，或让已有前端接入独立的站点数据库。',
+    'Choose a template, create a headless site or connect an existing frontend to a site database.',
+    'klz new acme --headless',
+    '/docs/getting-started',
+  ],
+  [
+    '02',
+    '理解契约',
+    'Read the contract',
+    '先发现 Schema、字段约束与可执行操作，再让 Agent 拟定变更。',
+    'Let agents inspect schema fields, constraints and available operations before proposing work.',
+    'klz schema show --type page --format json',
+    '/product/schema',
+  ],
+  [
+    '03',
+    '预检与交付',
+    'Review delivery',
+    '检查受影响的模板、模块与工作流，隔离构建并审核交付摘要。',
+    'Inspect affected templates, modules and workflows, build in isolation and review the digest.',
+    'klz change plan --format json',
+    '/product/changes',
+  ],
+  [
+    '04',
+    '持续运营',
+    'Run continuously',
+    '用独立身份轮询任务，查看租约、审批和异常记录。',
+    'Run workers with dedicated identities. Check leases, approvals and recovery actions.',
+    'klz status --format json',
+    '/agents',
+  ],
+];
 ---
 
-<BaseLayout
-  title={`${siteName} · ${t.nav.home}`}
-  description={description}
-  siteName={siteName}
-  locale={locale}
-  currentPage="home"
->
+<Shell {locale} {title} {description} path="/">
   <main>
-    <!-- HERO -->
-    <section class="hero grid-bg">
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <span class="hero-badge"><span class="dot"></span>{
-            isZh ? "为 AI Agent 而生 · 无头 · 框架无关" : "Built for AI agents · Headless · Framework-agnostic"
-          }</span>
-          <h1 class="display">
-            {
-              isZh
-                ? <>让 AI Agent <span class="accent-text">协同建站</span>，一套底座就够了。</>
-                : <>Let AI agents <span class="accent-text">build together</span> on one foundation.</>
-            }
-          </h1>
-          <p class="hero-lead">
-            {
-              isZh
-                ? "Klozon 是为 AI Agent 打造的无头多 Agent 协同治理与跨框架极速建站底座。复制 Skills、接入 MCP，用一句话让 Agent 初始化站点、设计 Schema、写入内容并发布。"
-                : "Klozon is a headless foundation for multi-agent governance and cross-framework site building. Copy the Skills, connect MCP, and let your agent initialize the site, design schemas, write content and ship it — in one sentence."
-            }
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href={localizedPath(locale, "docs")}>
-              {isZh ? "快速开始" : "Get started"}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="btn btn-ghost" href={localizedPath(locale, "templates")}>
-              {isZh ? "浏览模板市场" : "Browse templates"}
-            </a>
-          </div>
-          <div class="install-pill">
-            <span class="prompt">$</span>
-            <code set:html={highlight("npx skills add klozon-ai/klozon-skills --all")}></code>
-            <button class="copy-btn" type="button" data-copy="hero-install" aria-label={copyLabel}>{copyLabel}</button>
-          </div>
-          <span id="hero-install" hidden>npx skills add klozon-ai/klozon-skills --all</span>
-          <div class="hero-meta">
-            <span>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.5v-2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0 0 12 .5z"/></svg>
-              MIT License
-            </span>
-            <span>{isZh ? "macOS · Windows · Linux" : "macOS · Windows · Linux"}</span>
-            <span>Go · TypeScript · MCP</span>
-          </div>
-        </div>
-
-        <div class="code-window" aria-label={isZh ? "上手步骤" : "Getting started"}>
-          <div class="window-bar">
-            <span class="traffic"><i></i><i></i><i></i></span>
-            <span class="window-title" id="cw-title">{tabs[0].file}</span>
-          </div>
-          <div class="window-tabs" role="tablist">
-            {
-              tabs.map((tab, i) => (
-                <button
-                  class="window-tab"
-                  id={tab.id}
-                  role="tab"
-                  type="button"
-                  aria-selected={i === 0 ? "true" : "false"}
-                  aria-controls={tab.target}
-                  data-tab={tab.target}
-                  data-title={tab.file}
-                >
-                  {tab.label}
-                </button>
-              )
-            )}
-          </div>
-          <div class="copy-wrap">
-            <button class="copy-btn" type="button" data-copy="cw-code" aria-label={copyLabel}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>
-              {copyLabel}
-            </button>
-          </div>
-          <div class="code-panels">
-            <pre class="code-panel" id="code-cli" data-active="true"><code set:html={highlight(`# macOS / Linux
-curl -fsSL https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.sh | sh
-
-# verify
-klz version
-# Version: v0.1.18`)}></code></pre>
-
-            <pre class="code-panel" id="code-skill"><code set:html={highlight(`# list all available Skills
-npx skills add klozon-ai/klozon-skills --list
-
-# install every role Skill
-npx skills add klozon-ai/klozon-skills --all
-
-# or a single role
-npx skills add klozon-ai/klozon-skills --skill klozon-growth`)}></code></pre>
-
-            <pre class="code-panel" id="code-mcp"><code set:html={highlight(`{
-  "mcpServers": {
-    "klozon": {
-      "command": "/path/to/klz",
-      "args": ["mcp", "serve",
-              "--db", "/path/to/site/klozon.db",
-              "--schema-dir", "/path/to/site/schemas"],
-      "env": { "KLZ_TOKEN": "klz_your_scoped_token" }
-    }
-  }
-}`)}></code></pre>
-
-            <pre class="code-panel" id="code-agent"><code set:html={highlight(isZh
-              ? `> 使用 klozon Skill 在当前目录初始化一个
-   corporate-showcase 站点，完成管理员
-   引导与 Agent 配置，然后告诉我如何
-   启动本地预览。`
-              : `> Use the klozon Skill to initialize a
-   corporate-showcase site in the current
-   directory, complete admin bootstrap and
-   agent setup, then show me how to preview.`)}></code></pre>
-
-            <span id="cw-code" hidden></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- NUMBERED STEPS BAND -->
-    <section class="band">
-      <div class="container">
-        <div class="band-inner" style="gap:32px;flex-wrap:wrap">
-          {
-            steps.map((step) => (
-              <div style="display:flex;align-items:center;gap:12px;min-width:240px;flex:1">
-                <span class="eyebrow" style="color:var(--color-accent)">{step.n}</span>
-                <div>
-                  <div class="band-title">{step.title}</div>
-                  <div class="band-sub mono tok-inline" set:html={highlight(step.code)}></div>
-                </div>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <!-- CAPABILITIES -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">{isZh ? "核心能力" : "Capabilities"}</div>
-          <h2 class="section-title">
-            {
-              isZh
-                ? <>为信息密集、Agent 驱动的软件而造。</>
-                : <>Built for information-dense, agent-driven software.</>
-            }
-          </h2>
-          <p class="section-lead">
-            {
-              isZh
-                ? "治理、存储、查询与呈现被拆成清晰的一层一层，既能作为无头 API 独立运行，也能在几分钟内渲染出完整站点。"
-                : "Governance, storage, query and presentation are cleanly separated — run it as a standalone headless API, or render a complete site in minutes."
-            }
-          </p>
-        </div>
-
-        <div class="feature-grid">
-          {
-            features.map((feature) => (
-              <article class="feature-card">
-                <div class="feature-head">
-                  <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-                  <span>{feature.title}</span>
-                </div>
-                <p class="feature-desc">{feature.desc}</p>
-                <div class="tag-row">
-                  {feature.tags.map((tag) => <span class="tag">{tag}</span>)}
-                </div>
-                <div class="feature-visual">
-                  {feature.visual === "bars" && (
-                    <div class="mini" style="align-items:flex-end;gap:4px">
-                      {[40,64,52,88,70,96,60,80,48,72,90,56].map((h) => <span class="mini-bar" style={`height:${h}%`}></span>)}
-                    </div>
-                  )}
-                  {feature.visual === "table" && (
-                    <div class="mini"><div class="mini-stack"><span class="mini-line blue" style="width:90%"></span><span class="mini-line" style="width:70%"></span><span class="mini-line" style="width:80%"></span></div></div>
-                  )}
-                  {feature.visual === "chips" && (
-                    <div class="mini" style="flex-wrap:wrap;align-content:center">
-                      {feature.tags.map((tag) => <span class="mini-chip">{tag}</span>)}
-                    </div>
-                  )}
-                  {feature.visual === "code" && (
-                    <div class="mini"><div class="mini-code"><b>klz</b> content apply --dir ./drafts · <b>klz</b> route check · <b>klz</b> serve</div></div>
-                  )}
-                </div>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <!-- PILLARS -->
-    <section class="section section--subtle">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">{isZh ? "三层架构 · 一套生态" : "Three layers · one ecosystem"}</div>
-          <h2 class="section-title">
-            {
-              isZh
-                ? <>选择由谁掌控治理与呈现。</>
-                : <>Choose who owns governance and presentation.</>
-            }
-          </h2>
-          <p class="section-lead">
-            {
-              isZh
-                ? "把治理交给 klz，把契约交给服务，把呈现交给应用——每层都可独立替换，互不绑架。"
-                : "Give governance to klz, contracts to the service, and presentation to the app — each layer is replaceable and none holds the others hostage."
-            }
-          </p>
-        </div>
-
-        <div class="pillar-grid">
-          {
-            pillars.map((pillar) => (
-              <article class="pillar-card">
-                <div class="pillar-head">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="width:16px;height:16px" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5zM3 13l9 5 9-5"/></svg>
-                  <span class="mono">{pillar.tag}</span>
-                </div>
-                <h3 class="pillar-title">{pillar.title}</h3>
-                <p class="pillar-desc">{pillar.desc}</p>
-                <pre class="pillar-code"><code set:html={highlight(pillar.code)}></code></pre>
-                <ul class="check-list">
-                  {pillar.checks.map((check) => <li><span set:html={checkSvg}></span>{check}</li>)}
-                </ul>
-                <a class="pillar-cta" href={pillar.href}>
-                  {pillar.cta}<span aria-hidden="true">→</span>
-                </a>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-
-    <!-- PRINCIPLE -->
-    <section class="principle grid-bg">
-      <div class="container principle-inner">
-        <div>
-          <div class="eyebrow">{isZh ? "设计原则" : "Principle"}</div>
-          <h2 class="principle-title">
-            {
-              isZh
-                ? <>治理属于引擎，呈现属于应用。</>
-                : <>Governance belongs to the engine. Presentation belongs to the app.</>
-            }
-          </h2>
-        </div>
-        <div class="principle-copy">
-          <p>
-            {
-              isZh
-                ? "klz 处理繁琐的权限、校验与审计机制，你的产品只决定它们长什么样、给谁看。Agent 与人类在同一套契约上协作，而不是各自维护一份真相。"
-                : "klz handles the hard mechanics — permissions, validation, audit. Your product decides how they look and who sees them. Agents and humans collaborate on one contract instead of maintaining separate truths."
-            }
-          </p>
-          <a class="btn btn-primary" href={localizedPath(locale, "docs")}>
-            {isZh ? "阅读使用文档" : "Read the docs"}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    {data ? (
+      <section class="hero wrap">
+        <div class="pitch">
+          <a class="release" href={pre + '/changelog'}>
+            <b>v1.0.0</b> Operation Contract 3 <span>→</span>
           </a>
+          <h1>
+            {data.copy.lead}
+            <br />
+            <em>{data.copy.headline}</em>
+          </h1>
+          <p>{data.copy.intro}</p>
+          <div class="cta">
+            <a class="action primary" href={pre + '/docs/getting-started'}>
+              {t('快速开始', 'Get started')} →
+            </a>
+            <a class="action" href={pre + '/agents'}>
+              {t('探索 Agent 协作', 'Explore agents')}
+            </a>
+          </div>
+          <div class="install">
+            <code>{install}</code>
+            <button data-clip={install}>{t('复制', 'Copy')}</button>
+          </div>
+          <small>
+            macOS / Linux ·{' '}
+            <a href={pre + '/docs/getting-started'}>{t('其他安装方式', 'More options')} ↗</a>
+          </small>
+        </div>
+        <Trace {i} />
+      </section>
+    ) : (
+      <section class="wrap intro">
+        <h1>{t('首页内容暂时无法读取', 'Home content unavailable')}</h1>
+        <p>{t('请检查站点 API 和已发布的 home 页面。', 'Check the API and published home record.')}</p>
+        <a class="action primary" href={pre + '/docs'}>
+          {t('访问文档', 'Read docs')} →
+        </a>
+      </section>
+    )}
+    <div class="rails">
+      <div class="wrap">
+        <a href={pre + '/docs/sdk'}>TypeScript SDK ↗</a>
+        {['Astro', 'Next.js', 'Nuxt', 'SvelteKit'].map((s, n) => (
+          <a href={pre + '/docs/sdk/' + ['astro', 'next', 'nuxt', 'svelte'][n]}>{s}</a>
+        ))}
+        <a href={pre + '/docs/sdk/storefront'}>Storefront</a>
+      </div>
+    </div>
+    <section class="wrap band steps">
+      <div class="eyeline">01 / Lifecycle</div>
+      <h2>{t('网站交付之后，谁来维护？', 'Who runs the site after launch?')}</h2>
+      {rows.map((r) => (
+        <a class="step" href={pre + r[6]}>
+          <small>{r[0]}</small>
+          <strong>{r[1 + i]}</strong>
+          <span>{r[3 + i]}</span>
+          <code>{r[5]}</code>
+          <b>↗</b>
+        </a>
+      ))}
+    </section>
+    <section class="band">
+      <div class="wrap halves">
+        <div>
+          <div class="eyeline">02 / Runtime</div>
+          <h2>{t('让每个角色只做授权的事', 'Give each role a clear boundary')}</h2>
+          <p>
+            {t(
+              'Agent 宿主负责推理和选择工具。KLZ 校验身份、站点范围与契约，记录执行结果。内容以修订预览，工程变更可按摘要审批和回退。',
+              'The host reasons and chooses tools. KLZ checks identity, scope and contracts, then records results. Preview content revisions and approve engineering changes by digest.',
+            )}
+          </p>
+          <a class="jump" href={pre + '/docs/security'}>
+            {t('查看权限边界', 'Explore access controls')} →
+          </a>
+        </div>
+        <div class="console">
+          <small>{t('本地正式版执行结果 · 节选', 'Local release output · excerpt')}</small>
+          <pre>$ klz version --format json
+{JSON.stringify({version,commit,operationContract},null,2)}</pre>
+          <a href={pre + '/docs/cli/version'}>{t('命令参考', 'CLI reference')} ↗</a>
+        </div>
+      </div>
+    </section>
+    <section class="band">
+      <div class="wrap halves">
+        <div>
+          <div class="eyeline">03 / Ecosystem</div>
+          <h2>{t('业务留在你的网站里', 'Your site owns its business logic')}</h2>
+          <p>
+            {t(
+              '从企业官网或文档站开始。安装可编辑的 SEO 检查模块，按自己的字段调整。交易和支付通过独立服务接入。',
+              'Start with a company site or documentation. Adapt the editable SEO module to your fields and connect commerce through separate services.',
+            )}
+          </p>
+          <a class="jump" href={pre + '/solutions'}>
+            {t('选择应用方案', 'Explore solutions')} →
+          </a>
+        </div>
+        <div>
+          {[
+            ['templates', '模板与脚手架', 'Templates & Starter'],
+            ['modules', '站点模块', 'Editable modules'],
+            ['services', '独立服务', 'Independent services'],
+            ['docs/deployment', '自托管与部署', 'Self-hosting'],
+            ['showcase/klozon', '本站如何运行', 'How this site works'],
+          ].map((r) => (
+            <a class="directory" href={pre + '/' + r[0]}>
+              {r[1 + i]}
+              <span>→</span>
+            </a>
+          ))}
         </div>
       </div>
     </section>
   </main>
-</BaseLayout>
-
-<script is:inline define:vars={{ activeLabel: isZh ? "已复制" : "Copied" }}>
-  (function () {
-    const tabs = document.querySelectorAll(".window-tab");
-    const panels = document.querySelectorAll(".code-panel");
-    const title = document.getElementById("cw-title");
-    const codeStore = document.getElementById("cw-code");
-    const activeCopy = document.querySelector('[data-copy="cw-code"]');
-
-    function syncStore() {
-      const active = document.querySelector('.code-panel[data-active="true"]');
-      if (active && codeStore) codeStore.textContent = active.innerText;
+</Shell>
+<style>
+  .hero,
+  .halves {
+    display: grid;
+    grid-template-columns: 1.07fr 1fr;
+    align-items: center;
+    gap: 6%;
+  }
+  .hero {
+    padding-block: clamp(54px, 6vw, 100px);
+  }
+  .pitch {
+    min-width: 0;
+  }
+  .release {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font: 12px var(--font-mono);
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    padding: 5px 12px 5px 6px;
+    color: var(--muted);
+  }
+  .release b {
+    border-radius: 20px;
+    background: var(--soft);
+    color: var(--accent);
+    padding: 4px 8px;
+  }
+  h1 {
+    font-size: clamp(38px, 4.4vw, 61px);
+    letter-spacing: -0.055em;
+    line-height: 1.2;
+    margin: 30px 0 20px;
+    font-weight: 710;
+    text-wrap: balance;
+  }
+  em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  :global(html[lang='en']) .hero h1 {
+    font-size: clamp(44px, 5vw, 72px);
+    line-height: 1.04;
+  }
+  .pitch p {
+    font-size: clamp(16px, 1.4vw, 19px);
+    color: var(--muted);
+    max-width: 545px;
+    line-height: 1.8;
+    text-wrap: balance;
+  }
+  .install {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 510px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin: 30px 0 6px;
+    font: 12px/1.55 var(--font-mono);
+  }
+  .install code {
+    overflow-wrap: anywhere;
+  }
+  .install button {
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+  .pitch small {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .rails {
+    border-block: 1px solid var(--line);
+    background: var(--soft);
+  }
+  .rails > .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: 26px;
+    font-size: 19px;
+    font-weight: 650;
+    color: var(--muted);
+    flex-wrap: wrap;
+    letter-spacing: -0.03em;
+  }
+  .rails a:first-child {
+    font: 13px var(--font-mono);
+    color: var(--accent);
+  }
+  .steps {
+    border: none;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 38px 18% 1fr 35% 20px;
+    gap: 16px;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding: 26px 0;
+  }
+  .step small,
+  .step b {
+    color: var(--accent);
+  }
+  .step strong {
+    font-size: 21px;
+  }
+  .step span {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .step code {
+    background: var(--soft);
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .console {
+    background: #171823;
+    color: #fff;
+    border-radius: 12px;
+    padding: 26px;
+    font: 14px/1.6 var(--font-mono);
+  }
+  .console small {
+    color: #a8adb9;
+  }
+  .console a {
+    color: #bdb8ff;
+  }
+  .directory {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+  }
+  @media (max-width: 900px) {
+    .hero,
+    .halves {
+      grid-template-columns: 1fr;
+      gap: 36px;
     }
-    syncStore();
-
-    tabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        tabs.forEach((t) => t.setAttribute("aria-selected", "false"));
-        panels.forEach((p) => p.setAttribute("data-active", "false"));
-        tab.setAttribute("aria-selected", "true");
-        const panel = document.getElementById(tab.getAttribute("data-tab"));
-        if (panel) panel.setAttribute("data-active", "true");
-        if (title) title.textContent = tab.getAttribute("data-title");
-        syncStore();
-      });
-    });
-  })();
-</script>
+    .hero {
+      max-width: 620px;
+    }
+    .hero h1 {
+      font-size: clamp(35px, 8.4vw, 58px);
+    }
+    .step {
+      grid-template-columns: 28px 1fr 22px;
+      gap: 8px;
+    }
+    .step span,
+    .step code {
+      grid-column: 2;
+    }
+    .step b {
+      grid-area: 1/3;
+    }
+    .rails > .wrap {
+      font-size: 16px;
+      justify-content: center;
+    }
+    .console {
+      font-size: 12px;
+      padding: 20px;
+    }
+    .pitch p {
+      font-size: 16px;
+    }
+  }
+</style>

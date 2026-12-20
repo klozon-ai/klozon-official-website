@@ -1,0 +1,62 @@
+---
+import Shell from '../../layouts/Shell.astro'
+import EcoCode from '../../components/EcoCode.astro'
+import '../../styles/eco.css'
+const locale=Astro.params.lang==='en'?'en':'zh'
+const t=(zh:string,en:string)=>locale==='zh'?zh:en
+const prefix=t('','/en')
+const title=t('让 Agent 接手网站','Give agents a website to run')
+const description=t('从一句目标开始，沿着站点契约拆分任务。每个执行者只拿到需要的输入，审核人能看到可验证的结果。','Start with a goal and split the work along site contracts. Each assignee gets scoped inputs and reviewers get results they can verify.')
+const roles=[
+ ['klozon',t('识别目标','Route the goal'),t('检查操作契约版本，从当前任务选择专项 Skill。','Check the operation contract and route the task to a specialist.')],
+ ['klozon-fullstack',t('建设与适配','Build and adapt'),t('创建或接入站点，设计 Schema，检查模块兼容性和构建结果。','Create or attach a site, model its data, check module compatibility and verify the build.')],
+ ['klozon-growth',t('内容与效果','Content and outcomes'),t('分析授权的样本，准备内容修订，用相同口径复测变化。','Analyze authorized samples, prepare revisions and repeat measurements on the same basis.')],
+ ['klozon-orchestrator',t('协调与验收','Coordinate and review'),t('规划分工，检查任务租约与审批状态，并核对交付证据。','Plan assignments, inspect leases and approvals, and check delivery evidence.')]
+]
+const tasks=[
+ ['build',1,t('创建企业官网','Create a company site'),t('在空目录为咨询公司创建一个本地官网。先核对正式模板，再展示服务、团队与案例入口。使用示例数据，交付本地地址、检查结果及需要我补充的资料。','Create a local consulting site in an empty folder. Verify the official template and show services, team and cases. Use sample content and return the local URL, checks and a list of missing materials.'),'klz new studio --template agency-services --with-examples\ncd studio\nklz doctor --format json\nklz check --format json',t('需要目录写权限和依赖安装环境。保护初始化凭证，检查构建并在 klz dev 中逐页核对。','Requires directory write access and dependency installation. Protect bootstrap credentials, verify the build and inspect each page with klz dev.'),'tutorials/company'],
+ ['attach',1,t('接入现有前端','Attach a frontend'),t('检查当前前端能否接入 Klozon。保留现有路由与历史，先在副本演练。已初始化则只诊断，缺少模板契约时列出需要补齐的文件。','Check whether this frontend can attach to Klozon. Preserve routes and history and rehearse on a copy. Diagnose an initialized workspace without setting it up again. List missing template files.'),'klz doctor --format json\nklz site attach --help',t('仅在未初始化的兼容 Starter 副本中执行 klz site attach。需要本地写权限。核对生成文件、原路由和 doctor 结果。','Only run klz site attach on a compatible, uninitialized Starter copy with write access. Compare generated files, routes and doctor results.'),'tutorials/attach'],
+ ['health',3,t('检查运行状况','Check runtime health'),t('使用当前运行身份诊断本站。列出阻断项、积压任务、过期租约和下一步验证方式，不改动调度或权限。','Diagnose this site as the current runner. List blockers, backlog, expired leases and follow-up checks. Leave schedules and grants unchanged.'),'klz doctor --intent operate --format json\nklz status --format json',t('使用原执行凭证及 workflow:run。核对 ready、issues、unclaimedTasks 和 expiredTasks，分清运行数与分支数。','Use the original runner credential with workflow:run. Check ready, issues, unclaimedTasks and expiredTasks. Separate run counts from branch counts.'),'workflows/incidents'],
+ ['plan',3,t('规划持续运营','Plan recurring work'),t('读取本站工作流和运行报告。为未来四周安排文档巡检与内容复核，列出执行人、预算、审核人和停止条件。只交付计划，不启用调度。','Review site workflows and run reports. Plan four weeks of documentation checks and content reviews. Include assignees, budgets, reviewers and stop conditions. Keep schedules disabled.'),'klz workflow list --format json\nklz runs report --format json',t('分别需要 workflow:read、workflow:observe。计划中的每项任务都要有可检查的产物，缺失数据标记为未接入。','Requires workflow:read and workflow:observe respectively. Give each task a verifiable output and flag missing data sources.'),'workflows'],
+ ['improve',2,t('按数据修订内容','Improve a page with evidence'),t('根据已授权的效果数据和首页元数据，给出一次可复测的标题修改。缺少数据时只列采集需求。准备修订预览，不发布。','Use authorized outcome data and homepage metadata to propose one measurable title change. If data is missing, list collection needs only. Prepare a revision preview without publishing.'),'klz runs metrics --format json\nklz run seo-audit.audit --format json\nklz content revision create --type page --slug home --file patch.json --dry-run --format json',t('观察员需 workflow:observe。撰稿人需 page 读写权限、已安装的 seo-audit、匹配字段、已发布 home 和已审核补丁。试算通过后再创建修订，预览并确认公开页未变。','An observer needs workflow:observe. The writer needs page read/write, installed seo-audit, matching fields, published home and a reviewed patch. After dry-run, create and preview the revision and verify the public page stayed unchanged.'),'content'],
+ ['adapt',1,t('评估 Schema 影响','Assess a schema change'),t('对比 changes/revise 中的提案与当前契约。列出受影响的模块字段、脚本、权限和工作流，提出最小适配方案，禁止直接覆盖本地修改。','Compare changes/revise with the active contract. List affected module fields, scripts, grants and workflows. Propose minimal adaptations and preserve local edits.'),'klz change plan --format json\nklz module list --format json\nklz change plan revise --gate --format json',t('需要 schema:read 和候选目录。修复后重跑门禁和受影响模块测试，记录剩余阻断项。','Requires schema:read and a candidate directory. Repeat the gate and affected module tests after adaptation. Record remaining blockers.'),'tutorials/adapt'],
+ ['team',3,t('分派任务并验收','Delegate and review'),t('用 team 示例工作流预检两个并行任务和一个汇总任务。检查身份隔离、预算与每个输出的类型。先给我派发预览，通过后分别记录派发与验收证据。','Use the team workflow to preflight two parallel tasks and one summary. Check identity separation, budget and output types. Show dispatch preview first. Record separate dispatch and acceptance evidence after approval.'),'klz workflow check team --format json\nklz workflow run team --key trial-1 -p text=sample --dry-run --format json',t('准备 team.yaml。协调员需 workflow:read、workflow:run。确认摘要后入队并启动 worker。审核人需 workflow:approve，执行者需 workflow:task。检查 dispatch 和 acceptance 两次审核及汇总结果。','Install team.yaml. The coordinator needs workflow:read and workflow:run. Confirm the digest to enqueue and start a worker. Use workflow:approve for review and workflow:task for assignees. Verify dispatch, acceptance and the merged result.'),'tutorials/team'],
+ ['idle',3,t('诊断无人接单','Diagnose an idle queue'),t('检查指定运行长期无人认领的原因。区分等待派发审批、宿主未轮询、令牌失效和租约过期。给出证据，不要代领。','Investigate why this run remains unclaimed. Distinguish pending dispatch approval, absent host polling, invalid credentials and expired leases. Report evidence without claiming tasks.'),'klz status --format json\nklz runs show "$RUN_ID" --format json',t('原执行者用 workflow:run 核对 progress 和 expires。被指派者用 workflow:task 在独立会话检查 klz runs tasks --available，读取会记录轮询。','The original runner uses workflow:run to inspect progress and expires. In a separate session the assignee uses workflow:task and klz runs tasks --available. This records a poll.'),'workflows/incidents'],
+ ['recover',3,t('恢复中断任务','Recover interrupted work'),t('核对中断运行的回执和幂等键。区分失败重试和失效凭证接管，检查外部操作是否已完成。仅给出恢复试算和风险，禁止盲目重发。','Check receipts and idempotency keys for this interrupted run. Distinguish a retry from credential recovery and check external effects. Return a dry run and risks only. Do not resend.'),'klz runs list --orphaned --format json\nklz runs recover "$RUN_ID" --dry-run --format json',t('仅同名 Agent 用新凭证接管失效凭证的检查点，需 workflow:recover、workflow:run 和完整类型范围。普通失败由原执行者试算 runs retry。核对审批、预算和历史再恢复。','Only the same agent with a new credential may take over an inactive checkpoint. Require workflow:recover, workflow:run and full type scope. For ordinary failure the original runner previews runs retry. Recheck approvals, budgets and history.'),'workflows/incidents']
+] as const
+---
+<Shell {locale} {title} {description} path="/agents">
+<div class="wrap eco agents">
+<header><small>AI Agents / Operation Contract 3</small><h1>{title}</h1><p>{description}</p>
+<a href="#prompts">{t('选择一个任务','Choose a task')} ↓</a></header>
+<ol class="rail">{[t('提出目标','Goal'),t('理解契约','Inspect'),t('建站与建模','Model'),t('适配模块','Adapt'),t('计划与分工','Delegate'),t('审批与执行','Approve'),t('观测与改进','Measure')].map((label,i)=><li><small>0{i+1}</small>{label}</li>)}</ol>
+<section class="eco-split">
+<div><small>01 / Skills</small><h2>{t('四个 Skill 如何配合','How the four Skills fit together')}</h2>
+<p>{t('模型理解用户目标并作出建议。外部宿主选择模型、启动进程、保管凭证并通过 CLI 或 MCP 调用工具。KLZ 校验权限与契约，记录执行、审批和审计。','The model interprets goals and proposes actions. The external host chooses models, starts processes, holds credentials and calls tools through CLI or MCP. KLZ enforces contracts and permissions and records execution, approvals and audits.')}</p>
+<p>{t('Skill 提供操作知识。每个执行身份仍需单独授权。','Skills supply operating knowledge. Authorize each execution identity separately.')}</p>
+<a href={prefix+'/docs/agents'}>{t('配置 Skills 和 MCP','Configure Skills and MCP')} →</a>
+</div>
+<div>{roles.map(([id,name,def])=><div class="role"><a href={'https://github.com/klozon-ai/klozon-skills/tree/main/skills/'+id}>{id} ↗</a><p><strong>{name}</strong> · {def}</p></div>)}</div></section>
+<section id="prompts"><small>02 / Prompt library</small><h2>{t('复制目标，核对执行路径','Copy the goal and inspect the execution path')}</h2>
+<p>{t('以下为可复制的示例提示词和命令参考。按任务核对前提后分步执行。使用运行 ID 时先设置 RUN_ID。页面不会执行命令。','Example prompts and command references. Check prerequisites before each step. Set RUN_ID for run-specific examples. This page does not execute commands.')}</p>
+{tasks.map(([id,role,label,prompt,code,check,doc],i)=><details id={id} open={i===0}>
+<summary><small>0{i+1}</small><strong>{label}</strong><span>{roles[role][0]}</span></summary>
+<div class="task"><div><small>{t('交给 Agent','Send to an agent')}</small><EcoCode {locale} code={prompt}/><a href={prefix+'/docs/'+doc}>{t('阅读操作指南','Read the guide')} →</a></div>
+<div><small>{t('命令参考','Command reference')}</small><EcoCode {locale} {code}/><p>{check}</p></div></div>
+</details>)}</section>
+</div>
+</Shell>
+<style>
+.agents a{color:var(--accent)}.rail{display:grid;grid-template-columns:repeat(7,1fr);border-block:1px solid var(--line);list-style:none;padding:0;margin:0 0 3rem}
+.rail li{padding:1.3rem .65rem;font-size:.95rem}.rail li:not(:last-child){border-right:1px solid var(--line)}
+.rail small{display:block;color:var(--accent);margin-bottom:1rem}
+.role{border-bottom:1px solid var(--line);padding-block:.75rem}.role a{font-family:monospace}.role p{margin:.45rem 0;font-size:.94rem}
+#prompts,details{scroll-margin-top:6rem}.agents details{margin:0;border-top:1px solid var(--line)}
+.agents summary{display:flex;gap:1.3rem;align-items:center;padding:1.55rem .4rem;list-style:none;color:var(--ink)}
+summary::-webkit-details-marker{display:none}summary span{margin-left:auto;font: .84rem monospace;color:var(--muted)}
+summary:after{content:'+';color:var(--accent);font:1.35rem monospace}details[open] summary:after{content:'−'}
+.task{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;padding:0 .4rem 1.8rem}
+.task :global(.eco-code pre){font-size:.96rem;line-height:1.7}
+.task>div:first-child :global(code){font-family:inherit}
+@media(max-width:820px){.rail{grid-template-columns:repeat(2,1fr)}.rail li:nth-child(2n){border:0}.rail small{margin-bottom:.3rem}.task{grid-template-columns:minmax(0,1fr)}summary span{display:none}.agents summary:after{margin-left:auto}}
+</style>

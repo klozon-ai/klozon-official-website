@@ -1,0 +1,65 @@
+---
+import Shell from '../layouts/Shell.astro';
+import { products } from '../lib/products';
+const p = products.find((x) => x.id === Astro.params.id);
+if (!p) return new Response('Not found', { status: 404 });
+const i = Astro.props.en ? 1 : 0,
+  locale = i ? 'en' : 'zh',
+  pre = i ? '/en' : '';
+---
+
+<Shell title={p.name[i]} description={p.description[i]} {locale} path={'/product/' + p.id}>
+  <main class="wrap story">
+    <a href={pre + '/product'}>← {i ? 'Product' : '产品能力'}</a>
+    <h1>{p.name[i]}</h1>
+    <p class="lead">{p.description[i]}</p>
+    <ol>
+      {p.flow.split(' → ').map((node) => (
+        <li>{node}</li>
+      ))}
+    </ol>
+    <h2>{i ? 'Try it in a local workspace' : '在本地工作区验证'}</h2>
+    <small>
+      {i ? 'Requires' : '使用前提'} · {p.permission}
+    </small>
+    <pre><code>{p.command}</code><button data-clip={p.command}>{i?'Copy':'复制'}</button></pre>
+    <p>{p.note[i]}</p>
+    <div class="cta">
+      <a class="action primary" href={pre + '/docs/' + p.doc}>
+        {i ? 'Implementation guide' : '阅读实现指南'} →
+      </a>
+      <a class="action" href={pre + '/docs/tutorials'}>
+        {i ? 'Tutorials' : '实战教程'}
+      </a>
+    </div>
+  </main>
+</Shell>
+<style>
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    padding: 20px 0;
+    list-style: none;
+  }
+  li {
+    font: 14px var(--font-mono);
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  li + li:before {
+    content: '→ ';
+    color: var(--accent);
+  }
+  pre {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  button {
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+</style>

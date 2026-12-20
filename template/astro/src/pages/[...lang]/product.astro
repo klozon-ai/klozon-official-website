@@ -1,0 +1,66 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import { products } from '../../lib/products';
+import { homepage } from '../../lib/klozon';
+const i = Astro.params.lang === 'en' ? 1 : 0,
+  locale = i ? 'en' : 'zh',
+  pre = i ? '/en' : '';
+const home = await homepage(locale).catch(() => null);
+const title = home?.copy.product ?? (i ? 'Product' : '产品能力');
+const description = i
+  ? 'Explore the tools behind Klozon, from data contracts to supervised workflows.'
+  : '从数据契约到受控工作流，了解 Klozon 的工作原理与使用边界。';
+---
+
+<Shell {title} {locale} {description} path="/product">
+  <main class="wrap">
+    <header class="intro">
+      <span class="eyeline">Product / v1.0.0</span>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </header>
+    {products.map((p, n) => (
+      <a class="row" href={pre + '/product/' + p.id}>
+        <small class="eyeline">{String(n + 1).padStart(2, '0')}</small>
+        <strong>{p.name[i]}</strong>
+        <span>{p.description[i]}</span>
+        <b>↗</b>
+      </a>
+    ))}
+  </main>
+</Shell>
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: 40px 30% 1fr 20px;
+    align-items: center;
+    gap: 18px;
+    border-top: 1px solid var(--line);
+    padding: 28px 0;
+  }
+  .row strong {
+    font-size: 22px;
+    letter-spacing: -0.03em;
+  }
+  .row span {
+    color: var(--muted);
+  }
+  .row:hover {
+    background: var(--soft);
+  }
+  main {
+    padding-bottom: 72px;
+  }
+  @media (max-width: 700px) {
+    .row {
+      grid-template-columns: 24px 1fr 20px;
+      gap: 8px;
+    }
+    .row span {
+      grid-area: 2/2;
+    }
+    .row strong {
+      font-size: 19px;
+    }
+  }
+</style>

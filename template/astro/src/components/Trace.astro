@@ -1,0 +1,240 @@
+---
+const { i } = Astro.props as { i: number };
+const steps = [
+  [
+    '01',
+    '目标',
+    'Goal',
+    'Orchestrator',
+    '更新官网首页，保留线上版本。',
+    'Update the home page without changing the live version.',
+    'klz doctor --format json',
+    'workspace: initialized',
+  ],
+  [
+    '02',
+    '起草',
+    'Draft',
+    'Writer',
+    '先核对变更字段，再创建修订。',
+    'Inspect the diff before creating a revision.',
+    'klz content revision create --type page --slug home --file scripts/editorial/home.json --dry-run --format json',
+    'action: create · 5 fields',
+  ],
+  [
+    '03',
+    '预览',
+    'Preview',
+    'Developer',
+    '在独立端口检查候选页面。',
+    'Inspect the candidate on a separate port.',
+    'klz content revision preview --type page --slug home --id <id>',
+    'isolated preview',
+  ],
+  [
+    '04',
+    '审批',
+    'Review',
+    'Reviewer',
+    '比较基线和差异，由审核人决定。',
+    'Compare the baseline and diff for human review.',
+    'klz content revision show --type page --slug home --id <id> --format json',
+    'publishable: true',
+  ],
+  [
+    '05',
+    '发布',
+    'Publish',
+    'Publisher',
+    '试算通过后，由发布者确认修订。',
+    'The publisher confirms the revision after a dry run.',
+    'klz content revision publish --type page --slug home --id <id> --dry-run --format json',
+    'dryRun: true',
+  ],
+  [
+    '06',
+    '验收',
+    'Verify',
+    'Reader',
+    '通过公开接口检查双语正文。',
+    'Read both translations through the public API.',
+    'GET /api/v1/contents/page/home?site=klozon-website-project',
+    'content: { zh, en }',
+  ],
+];
+---
+
+<div class="trace">
+  <div class="bar">
+    <span>
+      <b>⌘</b> klozon / home
+    </span>
+    <span class="sample">{i ? 'Example workflow' : '示例流程'}</span>
+  </div>
+  <svg class="blueprint" viewBox="0 0 508 244" aria-hidden="true">
+    <defs>
+      <pattern id="dot" width="16" height="16" patternUnits="userSpaceOnUse">
+        <circle cx="8" cy="8" r=".9" fill="currentColor" opacity=".2" />
+      </pattern>
+    </defs>
+    <rect width="508" height="244" fill="url(#dot)" />
+    <g fill="none" stroke="currentColor" opacity=".42" stroke-dasharray="4 4">
+      <path d="M66 53h70l106 55M442 53h-55l-85 43M66 189h70l91-40M442 189h-66l-88-36" />
+    </g>
+    {[2, 1, 0].map((n) => (
+      <g transform={'translate(0 ' + n * 39 + ')'} class={'plate p' + n}>
+        <path
+          d="M124 76v11l130 64 130-64V76"
+          fill={n === 0 ? '#4136c9' : 'var(--line)'}
+          stroke="var(--accent)"
+        />
+        <path
+          d="M124 76l130-64 130 64-130 64Z"
+          stroke="var(--accent)"
+          fill={n === 0 ? '#574ce9' : 'var(--paper)'}
+        />
+        {n === 0 ? (
+          <g fill="white" transform="matrix(1 .49 -1 .49 253 42)">
+            <path d="M7 6h12v57H7zm17 24L45 6h15L35 34l25 29H44L24 39z" />
+          </g>
+        ) : (
+          <path d="M124 76l130 64 130-64" fill="none" stroke="var(--accent)" />
+        )}
+      </g>
+    ))}
+    {[
+      ['Agent', 35, 48],
+      ['MCP', 437, 48],
+      ['Engine', 32, 184],
+      ['SDK', 438, 184],
+    ].map(([s, x, y]) => (
+      <text x={x} y={y} fill="currentColor" font-size="12" font-family="monospace">
+        {s}
+      </text>
+    ))}
+  </svg>
+  <div class="traceSteps">
+    {steps.map((step, n) => (
+      <button aria-pressed={n === 0 ? 'true' : 'false'} data-pos={n}>
+        {step[1 + i]}
+      </button>
+    ))}
+  </div>
+  {steps.map((s, n) => (
+    <div class="terminal" hidden={n !== 0}>
+      <div>
+        <strong>
+          {s[0]} · {s[3]}
+        </strong>
+        <span>{s[4 + i]}</span>
+      </div>
+      <code>{s[6]}</code>
+      <small>↳ {s[7]}</small>
+    </div>
+  ))}
+</div>
+<script>
+  const controls = document.querySelectorAll<HTMLButtonElement>('.traceSteps button');
+  controls.forEach(
+    (b, n) =>
+      (b.onclick = () => {
+        controls.forEach((el, k) => el.setAttribute('aria-pressed', String(k === n)));
+        document
+          .querySelectorAll<HTMLElement>('.trace .terminal')
+          .forEach((el, k) => (el.hidden = k !== n));
+        document.querySelectorAll('.plate').forEach((el, k) => el.classList.toggle('lift', k === n % 3));
+      }),
+  );
+</script>
+<style>
+  .trace {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 56px #26295712;
+    background: var(--paper);
+    min-width: 0;
+  }
+  .bar,
+  .traceSteps {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 19px;
+    font: 13px var(--font-mono);
+  }
+  .bar b {
+    color: var(--accent);
+  }
+  .sample {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .blueprint {
+    display: block;
+    width: 100%;
+    background: var(--soft);
+    color: var(--muted);
+  }
+  .plate {
+    transition: translate 0.32s;
+  }
+  .lift {
+    translate: 0 -9px;
+  }
+  .traceSteps button {
+    flex: 1;
+    font-size: 13px;
+    padding: 12px 2px;
+    color: var(--muted);
+    border-block: 1px solid var(--line);
+    border-bottom: 2px solid transparent;
+  }
+  .traceSteps [aria-pressed='true'] {
+    color: var(--accent);
+    background: var(--soft);
+    border-bottom-color: currentColor;
+    font-weight: 650;
+  }
+  .terminal {
+    background: #171823;
+    color: #e9eaf5;
+    padding: 18px 20px;
+    font: 12px/1.6 var(--font-mono);
+    min-height: 154px;
+  }
+  .terminal div {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: #c9cada;
+    font: 13px/1.4 system-ui;
+  }
+  .terminal strong {
+    color: #b3adff;
+  }
+  .terminal code {
+    display: block;
+    margin: 12px 0 5px;
+    overflow-wrap: anywhere;
+  }
+  .terminal code:before {
+    content: '› ';
+    color: #aba3ff;
+  }
+  .terminal small {
+    font-size: 12px;
+    color: #81e2bc;
+  }
+  @media (max-width: 520px) {
+    .traceSteps button {
+      font-size: 11px;
+    }
+    .terminal {
+      min-height: 188px;
+    }
+  }
+</style>
