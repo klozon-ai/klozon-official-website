@@ -1,0 +1,784 @@
+{
+  "templates": [
+    {
+      "name": "agency-services",
+      "title": "Agency & Advisory Services",
+      "description": "Official Klozon B2B Consulting, Agency & Legal Services template with services, case studies, team directory, testimonials, lead intake and SEO",
+      "version": "1.0.6",
+      "industries": [
+        "agency"
+      ],
+      "styles": [
+        "editorial-light",
+        "corporate-blue",
+        "minimal-light"
+      ],
+      "capabilities": {
+        "auth": false,
+        "commerce": false,
+        "leadForm": true,
+        "aiSupport": true
+      },
+      "frameworks": {
+        "astro": {
+          "version": "1.0.6",
+          "directory": "astro",
+          "engine": ">=1.0.0 <2.0.0",
+          "sdk": "1.0.0"
+        }
+      },
+      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/agency-services-1.0.6.tgz",
+      "integrity": "sha256-bMgDEOOSASkSDZVs4XhY0/Ub56URq3GG3gWZZXNvs18=",
+      "pages": [
+        "cases",
+        "index",
+        "services",
+        "team"
+      ]
+    },
+    {
+      "name": "corporate-standard",
+      "title": "Corporate Standard",
+      "description": "Official Klozon Corporate Standard template with capability-driven inquiry conversion, dynamic content pages, pagination and SEO",
+      "version": "1.1.5",
+      "industries": [
+        "corporate"
+      ],
+      "styles": [
+        "editorial-light",
+        "minimal-light",
+        "corporate-blue"
+      ],
+      "capabilities": {
+        "auth": false,
+        "commerce": false,
+        "leadForm": true,
+        "aiSupport": true
+      },
+      "frameworks": {
+        "astro": {
+          "version": "1.1.5",
+          "directory": "astro",
+          "engine": ">=1.0.0 <2.0.0",
+          "sdk": "1.0.0"
+        }
+      },
+      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/corporate-standard-1.1.5.tgz",
+      "integrity": "sha256-khZI4bBwQwLZvCKqrOTGUOIsPdLG3DZuPQ/ZYr+B7Ao=",
+      "pages": [
+        "index",
+        "news",
+        "products"
+      ]
+    },
+    {
+      "name": "docs-blog",
+      "title": "Docs & Blog",
+      "description": "Official Klozon Documentation, Knowledge Base & Blog template with structured doc trees, articles, authors, tags and AI-ready SEO",
+      "version": "1.0.6",
+      "industries": [
+        "docs"
+      ],
+      "styles": [
+        "editorial-light",
+        "minimal-light",
+        "corporate-blue"
+      ],
+      "capabilities": {
+        "auth": false,
+        "commerce": false,
+        "leadForm": true,
+        "aiSupport": true
+      },
+      "frameworks": {
+        "astro": {
+          "version": "1.0.6",
+          "directory": "astro",
+          "engine": ">=1.0.0 <2.0.0",
+          "sdk": "1.0.0"
+        }
+      },
+      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/docs-blog-1.0.6.tgz",
+      "integrity": "sha256-Ur6u25BBW2Ol531qDvY25fO34M6H5eTNMP2p9QAqrt8=",
+      "pages": [
+        "blog",
+        "docs",
+        "index"
+      ]
+    },
+    {
+      "name": "ecommerce-store",
+      "title": "E-Commerce Store",
+      "description": "Official Klozon E-Commerce Storefront template with product catalog, categories, collections, shopping cart, order intake, FAQ and SEO",
+      "version": "1.0.7",
+      "industries": [
+        "ecommerce"
+      ],
+      "styles": [
+        "editorial-light",
+        "minimal-light",
+        "corporate-blue",
+        "tech-dark"
+      ],
+      "capabilities": {
+        "auth": false,
+        "commerce": true,
+        "wechatPay": false,
+        "leadForm": true,
+        "aiSupport": true
+      },
+      "frameworks": {
+        "astro": {
+          "version": "1.0.7",
+          "directory": "astro",
+          "engine": ">=1.0.0 <2.0.0",
+          "sdk": "1.0.0"
+        }
+      },
+      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/ecommerce-store-1.0.7.tgz",
+      "integrity": "sha256-d959b2TzILAfpq4sqT5quedObN2CvYzPEhdDU5OB7wk=",
+      "pages": [
+        "cart",
+        "collections",
+        "index",
+        "products"
+      ]
+    },
+    {
+      "name": "knowledge-commerce",
+      "title": "Knowledge Commerce",
+      "description": "Official Klozon Knowledge Commerce template with paid course catalog, chapter syllabus, membership tiers, instructor profiles, free preview articles, testimonials, FAQ, lead intake, and SEO",
+      "version": "1.0.6",
+      "industries": [
+        "knowledge"
+      ],
+      "styles": [
+        "editorial-light",
+        "minimal-light",
+        "corporate-blue",
+        "tech-dark"
+      ],
+      "capabilities": {
+        "auth": false,
+        "commerce": true,
+        "leadForm": true,
+        "aiSupport": true
+      },
+      "frameworks": {
+        "astro": {
+          "version": "1.0.6",
+          "directory": "astro",
+          "engine": ">=1.0.0 <2.0.0",
+          "sdk": "1.0.0"
+        }
+      },
+      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/knowledge-commerce-1.0.6.tgz",
+      "integrity": "sha256-K9w8cKpQ6iiV/CC7gHQO1HDkmTeWnj+3FtKUOhZ0zJ4=",
+      "pages": [
+        "articles",
+        "courses",
+        "index",
+        "membership"
+      ]
+    },
+    {
+      "name": "saas-landing",
+      "title": "SaaS Landing",
+      "description": "Official Klozon SaaS & AI Product Launch template with features, pricing tiers, changelog, FAQ, waitlist lead intake and SEO",
+      "version": "1.0.6",
+      "industries": [
+        "saas"
+      ],
+      "styles": [
+        "tech-dark",
+        "editorial-light",
+        "minimal-light"
+      ],
+      "capabilities": {
+        "auth": false,
+        "commerce": false,
+        "leadForm": true,
+        "aiSupport": true
+      },
+      "frameworks": {
+        "astro": {
+          "version": "1.0.6",
+          "directory": "astro",
+          "engine": ">=1.0.0 <2.0.0",
+          "sdk": "1.0.0"
+        }
+      },
+      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/saas-landing-1.0.6.tgz",
+      "integrity": "sha256-z6YwmLIl3GqMzBQHli5ur0H02BjSOQdAFLTwo40bJa8=",
+      "pages": [
+        "changelog",
+        "features",
+        "index",
+        "pricing"
+      ]
+    },
+    {
+      "name": "saas-landing-01",
+      "title": "Klozon Dev",
+      "description": "Official Klozon SaaS & AI Product Launch template with features, pricing tiers, changelog, FAQ, waitlist lead intake and SEO",
+      "version": "1.0.6",
+      "industries": [
+        "saas"
+      ],
+      "styles": [
+        "klozon-dark"
+      ],
+      "capabilities": {
+        "auth": false,
+        "commerce": false,
+        "leadForm": true,
+        "aiSupport": true
+      },
+      "frameworks": {
+        "astro": {
+          "version": "1.0.6",
+          "directory": "astro",
+          "engine": ">=1.0.0 <2.0.0",
+          "sdk": "1.0.0"
+        }
+      },
+      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/saas-landing-01-1.0.6.tgz",
+      "integrity": "sha256-3bgmhi87CJgVmQOYGD29tYDmySsTeArR3rEvEYthp9Y=",
+      "pages": [
+        "changelog",
+        "features",
+        "index",
+        "pricing"
+      ]
+    },
+    {
+      "name": "topic-showcase",
+      "title": "Topic Showcase",
+      "description": "Official Klozon Topic & Feature Showcase template with full-bleed hero banner, sticky chapter navigation, editorial stories, visual highlights, FAQ, lead intake and SEO",
+      "version": "1.0.6",
+      "industries": [
+        "topic"
+      ],
+      "styles": [
+        "editorial-light",
+        "tech-dark",
+        "minimal-light"
+      ],
+      "capabilities": {
+        "auth": false,
+        "commerce": false,
+        "leadForm": true,
+        "aiSupport": true
+      },
+      "frameworks": {
+        "astro": {
+          "version": "1.0.6",
+          "directory": "astro",
+          "engine": ">=1.0.0 <2.0.0",
+          "sdk": "1.0.0"
+        }
+      },
+      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/topic-showcase-1.0.6.tgz",
+      "integrity": "sha256-Z+1/YgnDgx2WGL9WSsLf60QcaMzqU65hddePqLEaifw=",
+      "pages": [
+        "highlights",
+        "index",
+        "stories"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "name": "analytics",
+      "version": "1.0.0",
+      "engine": ">=0.1.0",
+      "integrity": "sha256:e49d9fdbfcd0aaa009f5cd8fe95b02a2bd9fc0f1e0ecc85e5fe6c20262ac16f5",
+      "actions": [
+        {
+          "id": "report",
+          "permission": "analytics:report",
+          "params": {
+            "sessions": [
+              {
+                "id": "s1",
+                "visitor": "v1",
+                "channel": "search",
+                "views": 1,
+                "converted": false
+              },
+              {
+                "id": "s2",
+                "visitor": "v1",
+                "channel": "direct",
+                "views": 3,
+                "converted": true
+              }
+            ]
+          },
+          "expected": {
+            "sessions": 2,
+            "visitors": 1,
+            "views": 4,
+            "converted": 1,
+            "bounced": 1,
+            "conversion": 0.5,
+            "bounce": 0.5,
+            "channels": [
+              {
+                "channel": "search",
+                "sessions": 1,
+                "converted": 0,
+                "rate": 0
+              },
+              {
+                "channel": "direct",
+                "sessions": 1,
+                "converted": 1,
+                "rate": 1
+              }
+            ]
+          },
+          "inputs": [
+            "sessions · array"
+          ],
+          "reads": []
+        }
+      ]
+    },
+    {
+      "name": "cmo",
+      "version": "1.0.0",
+      "engine": ">=0.1.0",
+      "integrity": "sha256:414bf91351eb0f51d0a151986145fead1b3092b9fcfb6131ee0197fa8c84de01",
+      "actions": [
+        {
+          "id": "plan",
+          "permission": "cmo:plan",
+          "params": {
+            "campaigns": [
+              {
+                "id": "a",
+                "sessions": 100,
+                "orders": 4,
+                "spend": 100,
+                "revenue": 300,
+                "cap": 80
+              },
+              {
+                "id": "b",
+                "sessions": 100,
+                "orders": 4,
+                "spend": 100,
+                "revenue": 150,
+                "cap": 80
+              },
+              {
+                "id": "c",
+                "sessions": 100,
+                "orders": 4,
+                "spend": 100,
+                "revenue": 50,
+                "cap": 80
+              }
+            ],
+            "budget": 100,
+            "currency": "USD",
+            "minimumSessions": 20
+          },
+          "expected": {
+            "currency": "USD",
+            "remaining": 0,
+            "plan": [
+              {
+                "id": "a",
+                "cap": 80,
+                "allocation": 80,
+                "roas": 3,
+                "conversion": 0.04,
+                "decision": "test"
+              },
+              {
+                "id": "b",
+                "cap": 80,
+                "allocation": 20,
+                "roas": 1.5,
+                "conversion": 0.04,
+                "decision": "test"
+              },
+              {
+                "id": "c",
+                "cap": 80,
+                "allocation": 0,
+                "roas": 0.5,
+                "conversion": 0.04,
+                "decision": "review"
+              }
+            ]
+          },
+          "inputs": [
+            "budget · integer",
+            "campaigns · array",
+            "currency · string",
+            "minimumSessions · integer"
+          ],
+          "reads": []
+        }
+      ]
+    },
+    {
+      "name": "crm",
+      "version": "1.0.0",
+      "engine": ">=0.1.0",
+      "integrity": "sha256:70575c1b912422e7fe11d144cb0042c95a52236e79a22003d2033bb36f0a80f6",
+      "actions": [
+        {
+          "id": "queue",
+          "permission": "crm:queue",
+          "params": {
+            "records": [
+              {
+                "id": "r1",
+                "owner": "team",
+                "stage": "new",
+                "version": 0,
+                "updatedDay": 1,
+                "nextDay": 2,
+                "consent": true
+              },
+              {
+                "id": "r2",
+                "owner": "team",
+                "stage": "new",
+                "version": 0,
+                "updatedDay": 1,
+                "nextDay": 2,
+                "consent": false
+              },
+              {
+                "id": "r3",
+                "owner": "team",
+                "stage": "won",
+                "version": 0,
+                "updatedDay": 1,
+                "nextDay": 2,
+                "consent": true
+              }
+            ],
+            "day": 5
+          },
+          "expected": {
+            "counts": {
+              "new": 2,
+              "qualified": 0,
+              "proposal": 0,
+              "won": 1,
+              "lost": 0
+            },
+            "due": [
+              {
+                "id": "r1",
+                "owner": "team",
+                "stage": "new",
+                "overdueDays": 3
+              }
+            ]
+          },
+          "inputs": [
+            "day · integer",
+            "records · array"
+          ],
+          "reads": []
+        },
+        {
+          "id": "update",
+          "permission": "crm:update",
+          "params": {
+            "record": {
+              "id": "r1",
+              "owner": "team",
+              "stage": "new",
+              "version": 0,
+              "updatedDay": 1,
+              "nextDay": 2,
+              "consent": true
+            },
+            "stage": "qualified",
+            "owner": "rep",
+            "day": 2,
+            "nextDay": 4,
+            "consent": true
+          },
+          "expected": {
+            "id": "r1",
+            "owner": "rep",
+            "stage": "qualified",
+            "version": 1,
+            "updatedDay": 2,
+            "nextDay": 4,
+            "consent": true
+          },
+          "inputs": [
+            "consent · boolean",
+            "day · integer",
+            "nextDay · integer",
+            "owner · string",
+            "record · object",
+            "stage · string"
+          ],
+          "reads": []
+        }
+      ]
+    },
+    {
+      "name": "funnel-review",
+      "version": "1.0.0",
+      "engine": ">=0.1.0",
+      "integrity": "sha256:19a1e176541e6a58cca98d61f02546eeedc5e8aac6243aa39b0c1b3bcae7803f",
+      "actions": [
+        {
+          "id": "analyze",
+          "permission": "funnel:analyze",
+          "params": {
+            "stages": [
+              {
+                "name": "a",
+                "count": 0
+              },
+              {
+                "name": "b",
+                "count": 0
+              }
+            ]
+          },
+          "expected": {
+            "measurable": false,
+            "steps": [
+              {
+                "from": "a",
+                "to": "b",
+                "lost": 0
+              }
+            ]
+          },
+          "inputs": [
+            "stages · array"
+          ],
+          "reads": []
+        }
+      ]
+    },
+    {
+      "name": "lead-triage",
+      "version": "1.0.0",
+      "engine": ">=0.1.0",
+      "integrity": "sha256:07565310b070332240e334e03b156568f63aeb3ec132e6818b295c0440a4dcbb",
+      "actions": [
+        {
+          "id": "assess",
+          "permission": "triage:assess",
+          "params": {
+            "consent": true,
+            "requestedDemo": true,
+            "requestedQuote": false,
+            "hasTimeline": true
+          },
+          "expected": {
+            "priority": "high",
+            "signals": [
+              "demo",
+              "timeline"
+            ]
+          },
+          "inputs": [
+            "consent · boolean",
+            "hasTimeline · boolean",
+            "requestedDemo · boolean",
+            "requestedQuote · boolean"
+          ],
+          "reads": []
+        }
+      ]
+    },
+    {
+      "name": "outreach",
+      "version": "1.0.0",
+      "engine": ">=0.1.0",
+      "integrity": "sha256:f102efb0e98b1fc6e4c2c6a19e87e13e5181b9642a1dc9baeb0ed56bacb8354a",
+      "actions": [
+        {
+          "id": "prepare",
+          "permission": "outreach:prepare",
+          "params": {
+            "campaign": "spring",
+            "message": "Join the demo",
+            "segment": "trial",
+            "day": 20,
+            "cooldown": 7,
+            "limit": 2,
+            "candidates": [
+              {
+                "id": "p1",
+                "segment": "trial",
+                "optIn": true,
+                "suppressed": false
+              },
+              {
+                "id": "p2",
+                "segment": "trial",
+                "optIn": false,
+                "suppressed": false
+              },
+              {
+                "id": "p3",
+                "segment": "trial",
+                "optIn": true,
+                "suppressed": true
+              },
+              {
+                "id": "p4",
+                "segment": "trial",
+                "optIn": true,
+                "suppressed": false,
+                "lastDay": 18
+              },
+              {
+                "id": "p5",
+                "segment": "trial",
+                "optIn": true,
+                "suppressed": false,
+                "lastDay": 13
+              }
+            ]
+          },
+          "expected": {
+            "campaign": "spring",
+            "message": "Join the demo",
+            "selected": [
+              "p1",
+              "p5"
+            ],
+            "excluded": 3
+          },
+          "inputs": [
+            "campaign · string",
+            "candidates · array",
+            "cooldown · integer",
+            "day · integer",
+            "limit · integer",
+            "message · string",
+            "requireRecipients? · boolean",
+            "segment · string"
+          ],
+          "reads": []
+        }
+      ]
+    },
+    {
+      "name": "page-review",
+      "version": "1.0.0",
+      "engine": ">=0.1.0",
+      "integrity": "sha256:0cbefe6347c1dfb078570b6d0b143b0c0640e3280a4b4aa5f569ca64c2192c0d",
+      "actions": [
+        {
+          "id": "audit",
+          "permission": "content:page:read",
+          "params": {
+            "maxTitle": 6
+          },
+          "expected": {
+            "sampled": 2,
+            "findings": [
+              {
+                "slug": "home",
+                "reason": "missing-summary"
+              },
+              {
+                "slug": "contact",
+                "reason": "long-title"
+              }
+            ]
+          },
+          "inputs": [
+            "maxTitle? · integer"
+          ],
+          "reads": [
+            "slug",
+            "title",
+            "summary"
+          ]
+        },
+        {
+          "id": "propose",
+          "permission": "content:page:write",
+          "params": {
+            "slug": "example",
+            "title": " Example ",
+            "summary": " Demo "
+          },
+          "expected": {
+            "slug": "example",
+            "title": "Example",
+            "summary": "Demo"
+          },
+          "inputs": [
+            "slug · string",
+            "summary · string",
+            "title · string"
+          ],
+          "reads": []
+        }
+      ]
+    },
+    {
+      "name": "revenue",
+      "version": "1.0.0",
+      "engine": ">=0.1.0",
+      "integrity": "sha256:bdd0e0b9af74334255b9d54e5c5d8a771a687fc86fe9cf2f896bbc138ec018ae",
+      "actions": [
+        {
+          "id": "report",
+          "permission": "revenue:report",
+          "params": {
+            "transactions": []
+          },
+          "expected": {
+            "currencies": []
+          },
+          "inputs": [
+            "transactions · array"
+          ],
+          "reads": []
+        }
+      ]
+    },
+    {
+      "name": "seo-audit",
+      "version": "1.0.0",
+      "engine": ">=0.1.0",
+      "integrity": "sha256:7500629d967612964d94f9723b80b4ed8433ea2327ff2894ee22464675da447a",
+      "actions": [
+        {
+          "id": "audit",
+          "permission": "content:page:read",
+          "expected": {
+            "sampled": 0,
+            "findings": []
+          },
+          "inputs": [
+            "maxDescription? · integer",
+            "maxTitle? · integer"
+          ],
+          "reads": [
+            "slug",
+            "title",
+            "summary",
+            "seoTitle",
+            "seoDescription"
+          ]
+        }
+      ]
+    }
+  ],
+  "templatesRef": "b5ec2c9f65dfda26709396b65381bea90f376eb3",
+  "modulesRef": "ab51ce1a8d6366a4a54e3af12eeb6b03063e57ba"
+}

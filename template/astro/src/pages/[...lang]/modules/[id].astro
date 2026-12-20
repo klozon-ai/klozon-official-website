@@ -1,0 +1,42 @@
+---
+import Shell from "../../../layouts/Shell.astro";
+import EcoCode from "../../../components/EcoCode.astro";
+import {labels,modules,modulesRef} from "../../../lib/eco";
+import "../../../styles/eco.css";
+const locale=Astro.params.lang==='en'?'en':'zh';
+const {t,detail,prefix}=labels(locale);
+const item=modules.find(row=>row.name===Astro.params.id);
+if(!item) return new Response('404',{status:404});
+const {name,actions,version,engine,integrity}=item;
+const description=detail(name);
+const install='export KLZ_MODULE_REGISTRY=../klozon-modules/dist\nklz module search '+name+' --format json\nklz add '+name+' --dry-run --format json';
+const validate=['add','module inspect','module check','module test'].map(op=>'klz '+op+' '+name+' --format json').join('\n');
+---
+<Shell {locale} path={'/modules/'+name} title={name} {description}>
+<div class="wrap eco">
+<a class="eco-back" href={prefix+'/modules'}>← {t('模块','Modules')}</a>
+<header><small>Engine {engine} / v{version}</small><h1>{name}</h1><p>{description}</p></header>
+<div class="eco-split">
+<div>
+<h2>{t('预检与安装','Review and install')}</h2>
+<p>{t('在开发工作区根目录执行，假设已在相邻目录检出可信的 klozon-modules。检查 issues 和目标目录是否被占用。','Run in the development workspace next to a trusted checkout of klozon-modules. Check issues and whether the destination is occupied.')}</p>
+<EcoCode {locale} code={install}/>
+<p>{t('核对源码与归档摘要后，用 module:write 安装，使用 schema:read 检查和运行隔离测试。动作权限单独授予。','Review the source and archive digest. Install with module:write, then inspect and test with schema:read. Grant action permissions separately.')}</p>
+<EcoCode {locale} code={validate}/>
+<dl><dt>{t('归档摘要','Archive digest')}</dt><dd>{integrity}</dd></dl>
+<a href={'https://github.com/klozon-ai/klozon-modules/tree/'+modulesRef+'/'+name}>{t('源码与测试','Source and tests')} ↗</a>
+</div>
+<div><h2>{t('运行动作','Run an action')}</h2>
+<p>{t('以下为仓库测试样例。读取类动作会按当前授权查询实际站点，结果可能与测试不同。','These examples use test fixtures. Read actions query the authorized site, so actual results can differ.')}</p>
+{actions.map(action=>{
+const params=Object.entries(action.params||{}).map(([k,v])=>" -p '"+k+"="+(typeof v==='string'?v:JSON.stringify(v))+"'").join('');
+return <section><h3>{name}.{action.id}</h3>
+<dl><dt>{t('权限','Permission')}</dt><dd>{action.permission}</dd>
+{action.reads.length>0&&<><dt>{t('读取','Read')}</dt><dd>{action.reads.join(', ')}</dd></>}
+<dt>{t('输入 · ? 可选','Inputs · ? optional')}</dt><dd>{action.inputs.join(', ')}</dd></dl>
+<EcoCode {locale} code={'klz run '+name+'.'+action.id+params+(action.id==='propose'?' --dry-run':'')+' --format json'}/>
+<details><summary>{t('测试预期结果','Expected fixture result')}</summary>
+<pre>{JSON.stringify(action.expected,null,2)}</pre></details>
+</section>})}</div>
+</div></div>
+</Shell>

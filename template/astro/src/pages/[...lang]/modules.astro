@@ -1,0 +1,25 @@
+---
+import Shell from "../../layouts/Shell.astro";
+import EcoCode from "../../components/EcoCode.astro";
+import {labels,modules} from "../../lib/eco";
+import "../../styles/eco.css";
+const locale=Astro.params.lang==='en'?'en':'zh';
+const {t,detail,prefix}=labels(locale);
+const title=t('可编辑的业务模块','Editable business modules');
+const description=t('安装后，源码归站点维护。让 Agent 阅读契约、修改动作和测试，再按权限运行。','Maintain the installed source in your site. An agent can read the contract, adapt the actions and tests, then run with scoped permissions.');
+---
+<Shell {locale} path="/modules" {title} {description}>
+<div class="wrap eco">
+<header><small>02 / Modules · {modules.length}</small><h1>{title}</h1><p>{description}</p></header>
+{modules.map(item=><a class="eco-row" href={prefix+'/modules/'+item.name}>
+<h2>{item.name}</h2><p>{detail(item.name)}</p><small>{item.actions.some(a=>a.reads.length)?t('站点内容','Site content'):t('外部输入','JSON input')} ↗</small></a>)}
+<div class="eco-split">
+<section><h2>{t('开发与分发','Build and distribute')}</h2>
+<p>{t('在开发工作区创建模块。修改 modules/demo/module.yaml、脚本和测试，打包后将归档和目录交给接收者，通过独立可信渠道核对目录摘要。','Create a module in a development workspace. Edit modules/demo/module.yaml, scripts and tests. Share the archive and catalog. Verify the catalog digest through a separate trusted channel.')}</p>
+<EcoCode {locale} code={'klz module init demo\nklz module check demo\nklz module test demo\nmkdir distribution\nklz module pack demo --test --out distribution/demo.tgz\nklz module index distribution'}/></section>
+<section><h2>{t('处理契约变化','Handle contract changes')}</h2>
+<p>{t('先运行 klz change plan。让 Agent 对照读取字段、输入约束和权限更新站点副本。若同名模块已有本地修改，先比较差异并合并测试。不要覆盖现有目录。','Start with klz change plan. Compare read fields, inputs and grants, then adapt the site copy. If a module has local edits, diff and merge the tests before merging source. Preserve the existing directory.')}</p>
+<p>{t('需要私有事务表、原生依赖或支付回调？','Need private transactional tables, native dependencies or payment callbacks?')}</p>
+<a href={prefix+'/services'}>{t('了解独立服务','Explore services')} →</a></section>
+</div></div>
+</Shell>

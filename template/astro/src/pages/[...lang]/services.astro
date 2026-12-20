@@ -1,0 +1,31 @@
+---
+import Shell from "../../layouts/Shell.astro";
+import EcoCode from "../../components/EcoCode.astro";
+import {labels,modulesRef} from "../../lib/eco";
+import "../../styles/eco.css";
+const locale=Astro.params.lang==='en'?'en':'zh';
+const {t,prefix}=labels(locale);
+const title=t('独立服务','Independent services');
+const description=t('当业务需要私有事务表、原生依赖或外部签名时，单独构建、部署并授权服务。','Deploy a separately authorized service for private transactional tables, native dependencies or signed callbacks.');
+const source='https://github.com/klozon-ai/klozon-modules/tree/'+modulesRef+'/services/';
+---
+<Shell {locale} path="/services" {title} {description}>
+<div class="wrap eco">
+<header><small>03 / Services · Protocol 1</small><h1>{title}</h1><p>{description}</p></header>
+<p>{t('将 klozon 与 klozon-modules 放在相邻目录。在 klozon-modules 根目录分别运行以下构建命令。服务需要可信数据库访问。仅开启能力开关不会安装服务。','Check out klozon beside klozon-modules. Run each build from the klozon-modules root. Services require trusted database access. Capability flags alone cannot install them.')}</p>
+<div class="eco-split">
+<section><h2>klz-shop</h2><small>{t('独立交易服务 · 需配置','Commerce · setup required')}</small>
+<p>{t('处理会员会话、购物车、订单、库存、支付与退款。使用新站点和 svc_shop_ 私有表。旧交易数据须独立转换并对账。','Handles member sessions, carts, orders, inventory, payments and refunds. Use a fresh site and private svc_shop_ tables. Convert and reconcile legacy transactions separately.')}</p>
+<EcoCode {locale} code={'cd services/commerce\ngo test ./...\ngo build -o ./klz-shop ./cmd/klz-shop'}/>
+<p>{t('内容继续使用 @klozon-ai/core。将 SHOP_API_URL 指向交易服务，使用 @klozon-ai/storefront 接入。支付和回调需要独立授权与密钥。','Use @klozon-ai/core for content. Point SHOP_API_URL to the commerce service and integrate @klozon-ai/storefront. Payments and callbacks require independent authorization and keys.')}</p>
+<a href={source+'commerce'}>{t('交易接入指南','Commerce guide')} ↗</a></section>
+<section><h2>klz-receipt</h2><small>{t('协议示例 · 本地回环','Protocol example · loopback')}</small>
+<p>{t('POST /receive 要求 Bearer 凭证和 Idempotency-Key。相同键和字节返回原回执，正文变化返回冲突。回执只证明接收，不保证送达。','POST /receive requires Bearer credentials and an Idempotency-Key. Reuse the same bytes and key to replay a receipt. Changed payloads conflict. Receipt confirms acceptance only.')}</p>
+<EcoCode {locale} code={'cd services/receipt\ngo test ./...\ngo build -o ./klz-receipt .'} />
+<p>{t('由 db:migrate 身份迁移，运行时使用 receipt:serve 和至少 32 字节的 RECEIPT_SECRET。默认本地端口为 8182。','Migrate with db:migrate. Run with receipt:serve and a RECEIPT_SECRET of at least 32 bytes. The default local port is 8182.')}</p>
+<a href={source+'receipt'}>{t('回执服务源码','Receipt source')} ↗</a></section>
+</div>
+<h2>{t('接入验收','Before handoff')}</h2>
+<p>{t('按站点部署，独立保存运行凭证。检查健康状态、错误站点拒绝、越权拒绝、合法写入及审计。服务不可用时，前端应停用对应操作。','Isolate runtime credentials by site. Test health, wrong-site rejection, denied access, an authorized write and its audit entry. Disable affected controls when the service is unavailable.')}</p>
+<a href={prefix+'/modules'}>← {t('可编辑模块','Editable modules')}</a>
+</div></Shell>

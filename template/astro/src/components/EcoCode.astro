@@ -1,0 +1,19 @@
+---
+interface Props { code:string; locale:'zh'|'en' }
+const {code,locale}=Astro.props;
+---
+<div class="eco-code"><pre tabindex="0"><code>{code}</code></pre><button type="button" data-eco-copy data-done={locale==='zh'?'已复制':'Copied'}>{locale==='zh'?'复制':'Copy'}</button></div>
+<script>
+document.querySelectorAll<HTMLButtonElement>('[data-eco-copy]').forEach(button=>{
+  button.addEventListener('click',async()=>{
+    const code=button.parentElement!.querySelector('code')!;
+    try{
+      await navigator.clipboard.writeText(code.textContent||'');
+      const old=button.textContent;
+      button.disabled=true;
+      button.textContent=button.dataset.done!;
+      setTimeout(()=>{button.textContent=old;button.disabled=false},1600)
+    }catch{ window.getSelection()?.selectAllChildren(code) }
+  })
+});
+</script>

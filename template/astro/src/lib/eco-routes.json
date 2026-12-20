@@ -1,0 +1,22 @@
+[
+  "/templates",
+  "/modules",
+  "/services",
+  "/templates/agency-services",
+  "/templates/corporate-standard",
+  "/templates/docs-blog",
+  "/templates/ecommerce-store",
+  "/templates/knowledge-commerce",
+  "/templates/saas-landing",
+  "/templates/saas-landing-01",
+  "/templates/topic-showcase",
+  "/modules/analytics",
+  "/modules/cmo",
+  "/modules/crm",
+  "/modules/funnel-review",
+  "/modules/lead-triage",
+  "/modules/outreach",
+  "/modules/page-review",
+  "/modules/revenue",
+  "/modules/seo-audit"
+]
