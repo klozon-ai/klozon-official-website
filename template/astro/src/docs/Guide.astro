@@ -1,0 +1,105 @@
+---
+import Shell from '../layouts/Shell.astro'
+import {pages,path,sections,type Lang} from './library'
+import {highlight} from '../lib/highlight'
+import './guide.css'
+interface Props{slug:string;locale:Lang}
+const {slug,locale}=Astro.props
+const i=locale==='zh'?0:1
+const tr=(z:string,e:string)=>i?e:z
+const href=(s:string)=>path(s,locale)
+const page=pages.find(p=>p.slug===slug)
+const group=page?.group??-1
+const entries=sections.map((title,id)=>({title:title[i],id,items:pages.filter(p=>p.group===id)}))
+const title=page?.title[i]??tr('开发者文档','Developer documentation')
+const description=page?.desc[i]??tr('创建第一个站点，定义内容与接口，交给有明确权限的 Agent 持续维护。','Launch a site, define its contracts and delegate ongoing maintenance to scoped agents.')
+const children=page?entries[group].items.filter(p=>p.slug.startsWith(slug+'/')):entries.map(s=>s.items[0])
+const pos=page?pages.indexOf(page):-1
+const related=slug.startsWith('cli/')?pages.filter(p=>p!==page&&p.slug.startsWith('cli/')&&p.title[i].split(' ')[1]===page?.title[i].split(' ')[1]).slice(0,4):[]
+const source='https://github.com/klozon-ai/klozon-official-website/blob/main/template/astro/scripts/'+(slug.startsWith('cli/')||slug.startsWith('sdk/')?'docs.mjs':'docs-guides.mjs')
+---
+<Shell title={title} description={description} locale={locale} path={'/docs'+(slug?'/'+slug:'')}>
+<div class="manual">
+  <aside class="manual-side">
+    <a class="manual-brand" href={href('')}>{tr('开发者文档','Documentation')} <small>v1.0.0</small></a>
+    <div class="manual-find" data-src={href('search.json')}>
+      <input id="search" type="search" placeholder={tr('全文搜索  /','Search docs  /')} aria-label={tr('搜索文档','Search docs')} />
+      <div class="manual-results" aria-live="polite" hidden></div>
+    </div>
+    <details class="manual-index" open>
+      <summary>{tr('文档目录','Browse documentation')}</summary>
+      <nav aria-label={tr('文档目录','Browse documentation')}>
+      {entries.map(({title,id,items})=><details open={id===group||(!page&&id===0)}>
+        <summary>{title}</summary>
+        {items.map(p=><a href={href(p.slug)} aria-current={p===page?'page':undefined}>{p.title[i]}</a>)}
+      </details>)}
+      </nav>
+    </details>
+  </aside>
+  <article>
+    <div class="manual-top"><a href={href('')}>Docs</a> / {entries[group]?.title??tr('总览','Overview')}</div>
+    <h1>{title}</h1>
+    <p class="manual-lead">{description}</p>
+    {page&&<div class="manual-tools"><a href={href(slug)+'.md'}>Markdown ↗</a><a href={source}>{tr('查看源码','Source')} ↗</a></div>}
+    {page?.group===6&&<nav class="manual-switch">{entries[6].items.slice(1).map(p=><a href={href(p.slug)} aria-current={p===page?'page':undefined}>{p.slug.split('/')[1]}</a>)}</nav>}
+    {page?.blocks.map(([label,text,code],n)=><section id={'part-'+(n+1)}>
+      <h2><a href={'#part-'+(n+1)}>{label[i]}</a></h2>
+      <p>{text[i]}</p>
+      {code&&<div class="manual-code">
+        <div><span>{slug.startsWith('sdk/')&&n>0?'TypeScript':'Klozon'}</span><button type="button">{tr('复制','Copy')}</button></div>
+        <pre tabindex="0"><code set:html={highlight(code)}/></pre>
+      </div>}
+    </section>)}
+    {children.length>0&&<div class="manual-list">{children.map(p=><a href={href(p.slug)}><strong>{p.title[i]}</strong><span>{p.desc[i]}</span><b>→</b></a>)}</div>}
+    {related.length>0&&<nav class="manual-switch">{related.map(p=><a href={href(p.slug)}>{p.title[i]}</a>)}</nav>}
+    {page&&<div class="manual-next">
+      {pos>0&&<a href={href(pages[pos-1].slug)}>← {pages[pos-1].title[i]}</a>}
+      {pos + 1 < pages.length&&<a href={href(pages[pos+1].slug)}>{pages[pos+1].title[i]} →</a>}
+    </div>}
+  </article>
+  <aside class="manual-toc">
+    <strong>{page?tr('本页内容','On this page'):tr('开始使用','Get started')}</strong>
+    {page?page.blocks.map(([label],n)=><a href={'#part-'+(n+1)}>{label[i]}</a>):entries.slice(0,5).map(s=><a href={href(s.items[0].slug)}>{s.title}</a>)}
+    <a href="/llms.txt">llms.txt ↗</a>
+  </aside>
+</div>
+</Shell>
+<script>
+import type {search} from './library'
+const aliases:Record<string,string>={what:'architecture',install:'getting-started',init:'getting-started',skills:'agents',mcp:'agents',commands:'cli',sdk:'sdk',content:'content'}
+const target=aliases[location.hash.slice(1)]
+if(target&&/^\/(en\/)?docs\/?$/.test(location.pathname))location.replace(location.pathname.replace(/\/$/,'')+'/'+target)
+const root=document.querySelector<HTMLElement>('.manual-find')!
+const input=root.querySelector('input')!
+if(location.hash==='#search') input.focus()
+const results=root.querySelector<HTMLElement>('.manual-results')!
+const zh=document.documentElement.lang.startsWith('zh')
+if(matchMedia('(max-width: 850px)').matches)document.querySelector<HTMLDetailsElement>('.manual-index')!.open=false
+let index:Promise<ReturnType<typeof search>>|undefined
+input.addEventListener('input',async()=>{
+ const q=input.value.trim().toLowerCase()
+ results.hidden=!q
+ if(!q)return
+ try{
+ const entries:ReturnType<typeof search>=await(index??=fetch(root.dataset.src!).then(r=>r.json()))
+ if(q!==input.value.trim().toLowerCase())return
+ const matches=entries.filter(p=>q.split(/\s+/).every(t=>p.body.includes(t))).sort((a,b)=>Number(b.title.toLowerCase().includes(q))-Number(a.title.toLowerCase().includes(q)))
+ results.replaceChildren(...matches.slice(0,30).map(p=>{
+   const link=document.createElement('a')
+   link.href=root.dataset.src!.replace('search.json',p.slug)
+   link.textContent=p.title+' · '+p.desc
+   return link
+ }))
+ if(!matches.length)results.textContent=zh?'未找到文档':'No matching documentation'
+ }catch{index=undefined;results.textContent=zh?'搜索索引加载失败，请重试':'Search failed. Please retry.'}
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!['INPUT','TEXTAREA'].includes((e.target as HTMLElement).tagName)){e.preventDefault();input.focus()}
+ if(e.key==='Escape'){input.value='';results.hidden=true;input.blur()}
+})
+document.querySelectorAll<HTMLButtonElement>('.manual-code button').forEach(btn=>btn.onclick=async()=>{
+ try{await navigator.clipboard.writeText(btn.closest('.manual-code')!.querySelector('code')!.textContent!);btn.textContent=zh?'已复制':'Copied'}
+ catch{btn.textContent=zh?'请手动复制':'Copy manually'}
+ setTimeout(()=>btn.textContent=zh?'复制':'Copy',1600)
+})
+</script>

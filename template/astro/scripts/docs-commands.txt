@@ -1,0 +1,150 @@
+add|安装模块或暂存组合包
+agent activate|恢复智能体
+agent grant|为智能体增权
+agent list|列出智能体
+agent register|注册智能体
+agent revoke-perm|显式拒绝指定权限
+agent suspend|挂起智能体并冻结令牌
+agent sync|同步身份清单
+agent uninstall|卸载身份并保留审计
+ai reindex|重建已发布内容的向量
+approval approve|批准指定提案摘要
+approval list|列出待审提案
+approval reject|拒绝提案
+artifact get|校验并读取交付物
+artifact list|列出可见交付物
+artifact purge|清理过期内容
+artifact put|保存私有版本化产物
+build|构建前端
+change apply|应用已批准变更
+change approve|独立审批变更或回退
+change check|隔离构建候选版本
+change list|列出变更凭据
+change plan|分析契约影响
+change reject|拒绝变更
+change rollback|恢复已批准的旧契约快照
+change verify|校验冻结版本与工作区
+check|检查契约或验证发布
+config export|导出默认配置
+config show|显示生效配置
+connector check|离线校验连接器绑定
+content apply|按类型和标识合并内容
+content batch|原子导入记录数组
+content create|创建记录
+content export|导出按类型分组的内容
+content get|按标识获取记录
+content list|列出内容
+content revision create|保存修订草稿
+content revision list|列出修订
+content revision preview|本机隔离预览修订
+content revision publish|发布已审核修订并保留旧版
+content revision restore|从历史版本创建新草稿
+content revision show|对比修订与线上记录
+content set-status|转换生命周期状态
+content update|局部更新内容
+content validate|校验内容与模型
+data export|导出站点数据包
+data import|导入站点数据包
+db migrate|执行数据库迁移
+deploy archive|归档已备份的终态运行
+deploy backup|备份站点
+deploy bootstrap|初始化目标环境
+deploy bundle|构建部署包
+deploy export|导出部署配置
+deploy init|初始化部署配置
+deploy plan|预览部署或恢复范围
+deploy restore|恢复数据包
+deploy templates|导出部署模板
+dev|启动开发进程
+doctor|诊断工作区与身份
+events ack|确认告警
+events alerts|查询去重告警
+events dispatch|投递待发送事件
+events list|列出事件
+events replay|重试死信
+fleet doctor|逐站诊断
+fleet enable|按站启用调度
+fleet list|列出声明站点
+fleet metrics|分站查看指标
+fleet pause|分站暂停调度
+fleet report|对比各站运行
+fleet run|分站入队
+fleet schedules|查看调度
+fleet status|查看站点运行状态
+fleet work|分站处理任务
+fleet workflows|查看各站工作流
+help|发现操作
+mcp serve|启动MCP服务
+media batch|批量处理媒体
+media delete|删除媒体
+media list|列出媒体
+media upload|上传媒体
+module check|校验模块
+module index|生成模块目录
+module init|新建模块
+module inspect|检查模块元数据
+module list|列出模块
+module migrate|执行模块迁移
+module pack|打包模块
+module search|检索模块
+module test|运行模块测试
+new|创建工作区
+preview|预览站点
+role create|创建角色
+role delete|删除角色
+role grant|授予角色权限
+role list|列出角色
+role revoke|撤回角色权限
+route check|校验路由
+route export|导出路由类型
+route list|列出路由
+route run|执行声明式路由
+run|执行模块动作
+runs budget|查看运行预算
+runs cancel|取消运行
+runs claim|认领任务
+runs complete|提交任务结果
+runs fail|报告任务失败
+runs heartbeat|续约任务
+runs history|查看运行历史
+runs list|列出运行
+runs metrics|查看效果数据
+runs pause|暂停运行
+runs record|记录观测值
+runs recover|恢复失联运行
+runs report|生成运行报告
+runs resume|继续运行
+runs retry|重试运行
+runs show|查看运行详情
+runs tasks|查看任务收件箱
+runs work|处理队列
+schedule enable|启用调度
+schedule list|列出调度
+schedule pause|暂停调度
+schema export|导出类型
+schema import|从SQL导入模型
+schema show|查看模型
+serve|启动HTTP服务
+site attach|接入已有前端
+site describe|查看站点概况
+site enable-capability|开启站点能力
+site init|初始化数据库配方
+site upgrade-template|升级站点模板
+stats|聚合统计
+status|查看积压与凭证状态
+template check|校验模板契约
+template list|列出正式模板
+template preview|预览模板
+template scaffold|生成独立前端
+template style apply|应用样式变量
+template style preview|预览样式变量
+token bootstrap-secret|注册一次性初始化密钥
+token create|创建限定令牌
+token init|初始化管理员
+token revoke|吊销令牌
+upgrade|更新命令行工具
+version|查看版本和功能
+view run|执行命名视图
+workflow check|校验工作流及身份
+workflow list|列出工作流与指纹
+workflow run|创建运行

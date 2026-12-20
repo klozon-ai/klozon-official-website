@@ -1,0 +1,7 @@
+---
+import Guide from '../../../docs/Guide.astro'
+import {paths} from '../../../docs/library'
+export const prerender=true
+export function getStaticPaths() { return paths() }
+---
+<Guide locale="en" slug={Astro.params.slug??""} />

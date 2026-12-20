@@ -1,0 +1,57 @@
+klz agent activate --name inspector
+klz agent grant --name inspector --perm workflow:read
+klz agent list --format json
+klz agent revoke-perm --name inspector --perm workflow:read
+klz agent suspend --name inspector --reason maintenance
+klz agent sync --file ./agents.yaml --dry-run
+klz agent uninstall --name "$RETIRED_AGENT" --purge-tokens
+klz ai reindex --type page
+klz approval reject "$PROPOSAL" --dry-run
+klz artifact purge --dry-run
+klz change list --format json
+klz change reject "$ID" --dry-run
+klz config export --out ./defaults.yaml
+klz content batch --type page --file pages.json --dry-run
+klz content export --dir ./export --type page --status published
+klz content set-status --type page --slug hello --to published --dry-run
+klz content update --type page --slug hello --file patch.json --dry-run
+klz deploy bootstrap --dir ./bundle --env test
+klz deploy export --mode pm2 --out ./deploy-test
+klz deploy init --mode pm2
+klz deploy templates --mode pm2 --out ./presets-local
+klz events dispatch --once --batch-size 1
+klz fleet enable sample --group primary --dry-run
+klz fleet metrics --group primary --metric quantity
+klz fleet pause sample --group primary --dry-run
+klz fleet report --group primary --workflow sample
+klz fleet schedules --group primary
+klz fleet status --group primary
+klz fleet work --group primary --limit 1
+klz fleet workflows --group primary
+klz mcp serve --dir /srv/site --tools schema_show,content_list
+klz media batch --file ./assets.json
+klz media delete --id "$MEDIA" --dry-run
+klz media upload --file ./cover.jpg
+klz module list --format json
+klz module migrate "$MODULE" --dry-run
+klz role create --name observer --perms schema:read,content:page:read
+klz role delete --name "$UNUSED_ROLE"
+klz role grant --name observer --perm workflow:read
+klz role list --format json
+klz role revoke --name observer --perm workflow:read
+klz route run echo --param message=hello
+klz runs cancel "$RUN"
+klz runs fail "$TASK" --claim "$CLAIM" --dry-run
+klz runs retry "$RUN" --dry-run
+klz site enable-capability --site demo --feature leadForm
+klz site init --site demo --preset base
+klz site upgrade-template --to 1.0.0
+klz template preview ./studio --no-api
+klz template style apply --dir ./studio --style ./style.yaml --out ./theme.css
+klz template style preview --dir ./studio --style ./style.yaml
+klz token bootstrap-secret --secret-file "$PRIVATE_FILE"
+klz token create --agent inspector --sites demo --types page --ttl 1h
+klz token init --secret-file "$PRIVATE_FILE"
+klz token revoke --id "$TOKEN_ID"
+klz upgrade --check
+klz workflow list --format json
