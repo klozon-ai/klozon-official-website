@@ -74,3 +74,10 @@ pnpm check:links
 - 需要停机时由 workflow:control 身份对 runs pause 先试算再确认，核对积压与副作用后对 runs resume 重复。暂停不会中断所有在途操作。
 - 维护窗口暂停写入、worker、调度与消费者，分别执行 deploy backup、deploy backup --operations 到私密新目录。站点数据、媒体、密钥和运行态分开保护。先恢复业务数据，在运行表为空且无消费者的同名隔离站点上 deploy plan --operations --in，然后 deploy restore --operations --in 加当前摘要确认。核对暂停状态、隔离记录和旧身份解绑，不能直接恢复外发。
 - python3 scripts/ops-bootstrap.py --handoff 用当前 runner 诊断。需要有效持续轮询与每条工作流在当前摘要、当前凭证下真实完成的步骤。离线、凭证轮换、摘要变化或缺交付证据应如实报告，禁止用旧记录代替。
+
+## 例行清单
+
+- 每日由 web-research 核对发行版、check:drift 及已构建站点的内部链接，记录失败 URL、commit、摘要和预期负责人。daily 是派单契约，执行检查需要独立宿主。
+- 每周由 editorial 运行站点样本检查。web-research 核对模板与 SDK，web-growth 标明数据来源和未接入项，web-writer 在外部宿主运行 pnpm --dir template/astro run ops:draft 生成私有版本差异与教程底稿。输出在 .logs/editorial，内容摘要相同会复用文件，不会自动发布。
+- 版本变更时比对 docs:generate 前后差异，重新执行 check:release。每月复查链接、长期任务、预算和备份恢复。没有接入真实访问与搜索数据时只提交技术诊断，不推断流量与营收。
+- 每次变更保留审批人、摘要、执行结果与回退编号。禁止同时使用审核与执行凭证处理同一个真实任务。脚本中的多身份回放只用于独立测试站点。
