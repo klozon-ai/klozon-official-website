@@ -1,4 +1,5 @@
 ---
+import {version} from '../lib/release.json'
 import Shell from '../layouts/Shell.astro'
 import {pages,path,sections,type Lang} from './library'
 import {highlight} from '../lib/highlight'
@@ -21,7 +22,7 @@ const source='https://github.com/klozon-ai/klozon-official-website/blob/main/tem
 <Shell title={title} description={description} locale={locale} path={'/docs'+(slug?'/'+slug:'')}>
 <div class="manual">
   <aside class="manual-side">
-    <a class="manual-brand" href={href('')}>{tr('开发者文档','Documentation')} <small>v1.0.0</small></a>
+    <a class="manual-brand" href={href('')}>{tr('开发者文档','Documentation')} <small>{version}</small></a>
     <div class="manual-find" data-src={href('search.json')}>
       <input id="search" type="search" placeholder={tr('全文搜索  /','Search docs  /')} aria-label={tr('搜索文档','Search docs')} />
       <div class="manual-results" aria-live="polite" hidden></div>

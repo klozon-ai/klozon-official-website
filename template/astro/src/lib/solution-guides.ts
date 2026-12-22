@@ -74,8 +74,8 @@ export function guides(locale: Locale) {
       'fullstack',
       'tutorials/service',
       t(
-        '用模板陈列商品，内容走 core，购物和订单走 storefront 与独立 klz-shop。按币种复核已结算流水。',
-        'Use core for the catalog. Route shopping and orders through storefront and the separate klz-shop service. Reconcile settled transactions per currency.',
+        '用模板陈列商品，内容走 core，购物和订单通过受信代理接入 commerce。按币种复核已结算流水。',
+        'Use core for the catalog. Route shopping and orders through a trusted commerce module proxy. Reconcile settled transactions per currency.',
       ),
       t(
         '需要独立部署、凭证、支付配置与结算数据源。在隔离环境验证库存、回调幂等和退款，不进行真实扣款。',

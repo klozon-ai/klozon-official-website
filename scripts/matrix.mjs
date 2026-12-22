@@ -1,6 +1,7 @@
-// Run at the website root. Checks v1.0.0 evidence without invoking business operations.
+// Run at the website root. Checks release evidence without invoking business operations.
 import {execFileSync} from 'node:child_process'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+import {cli as cliPin,sdk as sdkPin,chat as chatPin,operationCount} from '../template/astro/scripts/versions.mjs'
 import assert from 'node:assert/strict'
 const read=f=>readFileSync(f,'utf8')
 const app='template/astro/'
@@ -8,9 +9,11 @@ const {pages}=JSON.parse(read(app+'src/docs/catalog.json'))
 const eco=JSON.parse(read(app+'src/lib/eco-data.json'))
 const get=cmd=>JSON.parse(execFileSync(process.env.KLZ_BIN||'klz',[cmd,'--format','json'],{encoding:'utf8',cwd:app})).data
 const {version,commit,operationContract,features}=get('version')
-assert.equal(version,'v1.0.0')
+assert.equal(version,cliPin)
+
 assert.equal(operationContract,3)
 const operations=get('help').operations
+assert.equal(operations.length,operationCount)
 const docs=new Map(pages.map(p=>['/docs/'+p.slug,p]))
 const metadata=`工作区与模型|用同一套契约约束前端和自动化输入|schema show|schema|site-workspaces|F|初始化工作区与可读模型
 修订与预览|修改上线内容时保持公开版本稳定|content revision preview|content|content-revisions|G|已发布记录和修订 ID
@@ -36,7 +39,7 @@ Agent 工具|把工具发现与调用限制在授权范围|mcp serve|agents|MCP|
 目标复盘|比较可比观测窗口并记录下一轮建议|runs report|workflows/metrics|operations-control|G|outcome-review 示例、同单位同来源实测数据
 资源与告警|限制用量并控制故障影响|events alerts|workflows/incidents|operations-control|O|运行限额和站点告警授权
 运行连续性|隔离恢复工作流并归档终态记录|deploy backup|workflows|continuity|O|运行快照与隔离目标
-服务协议|核对独立服务版本与站点绑定|doctor|tutorials/service|continuity|F|已固定服务清单、独立进程和可信源站
+回执模块|验证回执与幂等记录|module test|tutorials/service|continuity|F|已固定回执模块与隔离样例
 首次交付|按当前凭证检查交付证据和失效项|doctor|agents|continuity|O|当前身份真实运行和交付证据`.split('\n').map(s=>s.split('|'))
 const skills={R:'klozon',F:'klozon-fullstack',O:'klozon-orchestrator',G:'klozon-growth'}
 const sdk={0:'createKlozonClient',8:'createWorkflowObserver',9:'createWorkflowFleet (read-only)',19:'createArtifactReader',24:'verifySiteService'}
@@ -49,7 +52,7 @@ const phaseRows=metadata.map(([name,value,path,doc,source,skill,requires],i)=>{
 function family(path){
  const rules=[
  [1,/^content revision/],[2,/^(new|doctor|dev|preview|build|deploy|site attach|template|upgrade|data )/],
- [23,/^deploy archive/],[6,/^module (index|init|pack|search)/],[3,/^(module |run$|add$)/],[4,/^(workflow |schedule |runs |approval |connector )/],
+ [23,/^deploy archive/],[2,/^deploy$/],[3,/^knowledge /],[12,/^runs host$/],[6,/^module (index|init|pack|search)/],[3,/^(module |run$|add$)/],[4,/^(workflow |schedule |runs |approval |connector )/],
  [7,/^mcp /],[8,/^runs (history|metrics|record|report)/],[9,/^fleet /],[10,/^check$/],[12,/^runs (claim|complete|fail|heartbeat|tasks)/],
  [13,/^(status|runs recover)/],[15,/^change plan/],[16,/^change (?!plan)/],[17,/^(help|version)$/],[19,/^artifact /],[22,/^(runs (budget|pause|resume)|events (ack|alerts))/]]
  return rules.reduce((i,[n,re])=>re.test(path)?n:i,0)
@@ -66,15 +69,15 @@ const cliRows=operations.map(o=>{
  return {phase:'P'+i,name,value:page.desc[0],summary:o.summary,repository:'klozon',cli:o.usage,permission:o.permission,risk:o.risk,dryRun:o.dryRun,confirm:o.confirm,mcp:o.tool||null,sdk:null,skill:skills[skill],requires,implemented:true,website:/^(agent |role |token )/.test(o.path)?"/product/security":/^(route |view |serve)/.test(o.path)?"/product/api":/^(content|stats|media)/.test(o.path)?"/product/content":o.path.startsWith("template ")?"/templates":phaseRows[i].website,docs:doc,verification:'operation discovery + help',evidence:'klz help '+o.path+' --format json',example:sample}
 })
 assert.equal(cliRows.length,pages.filter(p=>p.slug.startsWith('cli/')).length)
-const actions=eco.modules.flatMap(m=>m.actions.map(a=>({phase:'P5',name:m.name+'.'+a.id,value:({analytics:'汇总授权会话',cmo:'审核预算与渠道建议',crm:'整理商机和跟进队列','funnel-review':'比较转化和流失','lead-triage':'按匿名信号确定复核顺序',outreach:'按同意与退订状态准备候选',revenue:'按币种核算净额','page-review':'审阅已发布页面或生成草稿','seo-audit':'核对已发布页面元数据'})[m.name],repository:'klozon-modules',version:m.version,integrity:m.integrity,cli:'klz run '+m.name+'.'+a.id,mcp:'module_run',sdk:null,skill:skills.G,requires:'已安装站点模块，按契约提供授权输入或样本，不自动发送或发布',permission:a.permission,implemented:true,website:'/modules/'+m.name,docs:'/docs/modules',verification:'published manifest and test fixtures',evidence:'template/astro/scripts/eco-test.mjs',example:'klz module test '+m.name})))
+const actions=eco.modules.flatMap(m=>m.actions.map(a=>({phase:'P5',name:m.name+'.'+a.id,value:({'ai-support':'管理客服会话与留资',commerce:'管理购物车、订单与库存',identity:'管理会员身份与会话',receipt:'登记已验证的回执摘要',analytics:'汇总授权会话',cmo:'审核预算与渠道建议',crm:'整理商机和跟进队列','funnel-review':'比较转化和流失','lead-triage':'按匿名信号确定复核顺序',outreach:'按同意与退订状态准备候选',revenue:'按币种核算净额','page-review':'审阅已发布页面或生成草稿','seo-audit':'核对已发布页面元数据'})[m.name],repository:'klozon-modules',version:m.version,integrity:m.integrity,cli:a.selection?'klz module inspect '+m.name:'klz run '+m.name+'.'+a.id,mcp:'module_run',sdk:null,skill:skills.G,requires:a.selection?'核对迁移、显式选择、能力与授权，再复核写入':'已安装站点模块，按契约提供授权输入或样本，不自动发送或发布',permission:a.permission,implemented:true,website:'/modules/'+m.name,docs:'/docs/modules',verification:'published manifest and test fixtures',evidence:'template/astro/scripts/eco-test.mjs',example:'klz module test '+m.name})))
 const templates=eco.templates.map(t=>({phase:'P2',name:t.name,value:t.description,repository:'klozon-templates',version:t.version,integrity:t.integrity,cli:'klz new',mcp:null,sdk:'@klozon-ai/astro',skill:skills.F,requires:'Node.js, pnpm, trusted catalog and empty directory',permission:'workspace write access',implemented:true,website:'/templates/'+t.name,docs:'/docs/templates',verification:'published manifest',evidence:'klozon-templates/templates.json',example:'klz new demo --template '+t.name}))
-const packages=pages.filter(p=>p.slug.startsWith('sdk/')).map(p=>({phase:p.slug==='sdk/storefront'?'P11':'P0',name:p.title[0],value:p.desc[0],repository:'klozon-sdk',version:'1.0.0',cli:null,mcp:null,sdk:p.title[0],skill:skills.F,requires:p.slug==='sdk/storefront'?'independent klz-shop origin':'configured API origin',permission:p.slug==='sdk/storefront'?'member session':'public read or operation-specific authorization',implemented:true,website:'/docs/sdk',docs:'/docs/'+p.slug,verification:'declaration snapshot + TypeScript sample',evidence:'template/astro/scripts/docs-test.mjs',example:p.blocks[1][2]}))
+const packages=pages.filter(p=>p.slug.startsWith('sdk/')).map(p=>({phase:p.slug==='sdk/storefront'?'P11':'P0',name:p.title[0],value:p.desc[0],repository:'klozon-sdk',version:p.slug==='sdk/ai-chat'?chatPin:sdkPin,cli:null,mcp:null,sdk:p.title[0],skill:skills.F,requires:p.slug==='sdk/storefront'?'independent klz-shop origin':'configured API origin',permission:p.slug==='sdk/storefront'?'member session':'public read or operation-specific authorization',implemented:true,website:'/docs/sdk',docs:'/docs/'+p.slug,verification:'declaration snapshot + TypeScript sample',evidence:'template/astro/scripts/docs-test.mjs',example:p.blocks[1][2]}))
 const matrix={version,commit,operationContract,features,notes:['Phase associations are documentation groupings. P0–P2 and P4 numbering is inferred from chronology, not release metadata.','Permission is the CLI baseline. Runtime target, role denials, credentials, dependencies, external configuration and scope still apply. Null means no documented mapping.','Implemented describes shipped code, not completion of every scenario. Examples include writes. Review the named guides before execution.'],phaseRows,cliRows,actions,templates,packages}
 for(const row of [...phaseRows,...cliRows,...actions,...templates,...packages]){
  assert(docs.has(row.docs),row.docs)
  for(const k of ['name','value','repository','permission','skill','requires','docs','website','evidence','example'])assert(row[k],row.name+' '+k)
 }
-const md=['# Klozon v1.0.0 产品能力与证据','',...matrix.notes,'','[完整机器清单](./matrix.json) 覆盖 '+cliRows.length+' 个操作、'+actions.length+' 个模块动作、'+templates.length+' 个模板及 '+packages.length+' 个 SDK 包。','', '| 阶段 | 能力 | 用户价值 | 示例入口 | 文档 | 证据 |','|---|---|---|---|---|---|',...phaseRows.map(r=>'|'+[r.phase,r.name,r.value,'`'+r.cli+'`',r.docs,r.evidence].join('|')+'|'),''].join('\n')
+const md=['# Klozon '+version+' 产品能力与证据','',...matrix.notes,'','[完整机器清单](./matrix.json) 覆盖 '+cliRows.length+' 个操作、'+actions.length+' 个模块动作、'+templates.length+' 个模板及 '+packages.length+' 个 SDK 包。','', '| 阶段 | 能力 | 用户价值 | 示例入口 | 文档 | 证据 |','|---|---|---|---|---|---|',...phaseRows.map(r=>'|'+[r.phase,r.name,r.value,'`'+r.cli+'`',r.docs,r.evidence].join('|')+'|'),''].join('\n')
 mkdirSync('docs/audit',{recursive:true})
 for(const [file,data] of [['matrix.json',JSON.stringify(matrix,null,2)+'\n'],['matrix.md',md]]){
  const p='docs/audit/'+file

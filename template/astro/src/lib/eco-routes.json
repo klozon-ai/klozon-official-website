@@ -10,13 +10,17 @@
   "/templates/saas-landing",
   "/templates/saas-landing-01",
   "/templates/topic-showcase",
+  "/modules/ai-support",
   "/modules/analytics",
   "/modules/cmo",
+  "/modules/commerce",
   "/modules/crm",
   "/modules/funnel-review",
+  "/modules/identity",
   "/modules/lead-triage",
   "/modules/outreach",
   "/modules/page-review",
+  "/modules/receipt",
   "/modules/revenue",
   "/modules/seo-audit"
 ]

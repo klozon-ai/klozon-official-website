@@ -41,7 +41,7 @@ try{
  klz('route','check')
  assert.equal(klz('route','run','echo','--param','message=hello').data.message,'hello')
  assert.equal(klz('view','run','latest','--site','lab').rows[0].slug,'home')
- klz('module','init','local-tools')
+ klz('module','init','local-tools','--template','script')
  assert.equal(klz('run','local-tools.echo','-p','value=hello').output,'hello')
  klz('module','test','local-tools')
  console.log('Headless, model, content, view, route and module verified in disposable SQLite site.')

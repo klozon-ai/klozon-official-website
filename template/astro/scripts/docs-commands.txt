@@ -148,3 +148,10 @@ view run|执行命名视图
 workflow check|校验工作流及身份
 workflow list|列出工作流与指纹
 workflow run|创建运行
+site disable-capability|停用站点能力
+knowledge import|预览或导入知识文档
+knowledge sync|同步已声明的知识来源
+knowledge status|检查知识来源和向量索引进度
+deploy|预检或确认 Cloudflare 部署
+deploy env sync|预览或同步部署环境变量
+runs host|运行委派任务的适配器宿主

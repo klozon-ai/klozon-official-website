@@ -1,51 +1,53 @@
-"""Local protocol-1 example. No remote delivery, external calls or stored secrets."""
+"""Test the official receipt module on disposable SQLite data. No remote delivery."""
+import hashlib
+import json
+import os
 from pathlib import Path
-import tempfile, json, os, secrets, shutil, socket, subprocess, time
-from urllib.request import Request, urlopen
-from urllib.error import HTTPError
+import subprocess
+import tempfile
 
-source = Path(__file__).resolve().parents[2]/'klozon-modules/services/receipt'
-env = {k:os.environ[k] for k in ('PATH','HOME','TMPDIR') if k in os.environ}
-def run(*args):
-    p=subprocess.run(['klz',*args,'--format','json'],cwd=site,capture_output=True,text=True,env=env,timeout=15)
-    response=json.loads(p.stdout or p.stderr)
-    if p.returncode or not response['ok']: raise RuntimeError(response['error'])
-    return response['data']
+root = Path(os.environ.get('KLOZON_REPOS', Path(__file__).resolve().parents[2]))
+with tempfile.TemporaryDirectory() as work:
+    site = Path(work)
+    env = dict(PATH=os.environ['PATH'], HOME=work, KLZ_MODULE_REGISTRY=str(root / 'klozon-modules/dist'))
 
-with tempfile.TemporaryDirectory() as tmp:
-    site=Path(tmp)/'lab'
-    site.mkdir()
-    binary=Path(tmp)/'receipt'
-    subprocess.run(['go','build','-o',binary,'.'],cwd=source,check=True)
-    run('new','lab','--dir',str(site),'--git=false','--headless')
-    (site/'services').mkdir()
-    shutil.copy(source/'receipt.json',site/'services')
-    admin=next(line.split('=',1)[1] for line in (site/'.env').read_text().splitlines() if line.startswith('KLZ_TOKEN='))
-    subprocess.run([binary,'--dir',site,'migrate'],check=True,env=dict(env,KLZ_TOKEN=admin))
-    token=run('agent','register','--name','receipt-local','--role','reader','--sites','lab','--types','page','--emit-token','--ttl','1h')['token']['token']
-    run('agent','grant','--name','receipt-local','--perm','receipt:serve')
-    with socket.socket() as sock:
-        sock.bind(('127.0.0.1',0))
-        port=sock.getsockname()[1]
-    url=f'http://127.0.0.1:{port}'
-    env['KLZ_SERVICE_RECEIPT_URL']=url
-    secret=secrets.token_hex(32)
-    proc=subprocess.Popen([binary,'--dir',site,'--port',str(port),'serve'],env=dict(env,KLZ_TOKEN=token,KLZ_AGENT='receipt-local',RECEIPT_SECRET=secret))
-    try:
-        for _ in range(50):
-            try:
-                with socket.create_connection(('127.0.0.1',port),timeout=1): break
-            except OSError: time.sleep(.1)
-        assert run('doctor','--intent','services')['ready']
-        def post(body):
-            req=Request(url+'/receive',data=body,headers={'Authorization':'Bearer '+secret,'Idempotency-Key':'single','Content-Type':'application/json'})
-            with urlopen(req,timeout=3) as resp: return resp.read()
-        first=post(b'{"lab":1}')
-        assert first and first==post(b'{"lab":1}')
-        try: post(b'{"lab":2}')
-        except HTTPError as err: assert err.code==409
-        else: raise AssertionError('Expected conflict')
-        print('Local service readiness, replay and conflict passed')
-    finally:
-        proc.terminate()
-        proc.wait(timeout=10)
+    def run(*args, reject=False):
+        p = subprocess.run([os.environ.get('KLZ_BIN', 'klz'), *args, '--format', 'json'],
+                           cwd=site, env=env, capture_output=True, text=True, timeout=30)
+        result = json.loads(p.stdout or p.stderr)
+        if reject:
+            assert p.returncode and not result['ok']
+            return result['error']
+        if p.returncode or not result['ok']:
+            raise RuntimeError(args[:2], result.get('error'))
+        return result['data']
+
+    run('new', 'lab', '--headless', '--git=false')
+    site = site / 'lab'
+    run('add', 'receipt', '--dry-run')
+    run('add', 'receipt')
+    run('module', 'test', 'receipt')
+    routes = run('module', 'inspect', 'receipt')['installation']['routes']
+    plan = run('module', 'migrate', 'receipt', '--dry-run')
+    run('module', 'migrate', 'receipt', '--confirm', plan['digest'])
+    (site / 'routes').mkdir(exist_ok=True)
+    (site / 'routes/modules.yaml').write_text(json.dumps({
+        'schemaVersion': 1, 'engine': '>=1.1.2',
+        'moduleActions': [routes[k]['selection'] for k in ('record', 'get')]
+    }))
+    run('route', 'check')
+
+    def record(body):
+        return ['run', 'receipt.record', '--idempotency-key', 'lab-1', '-p', 'receiptId=demo',
+                '-p', 'source=lab', '-p', 'receivedAt=1', '-p', 'byteSize='+str(len(body)),
+                '-p', 'payloadSha256='+hashlib.sha256(body).hexdigest()]
+
+    args = record(b'fixture')
+    preview = run(*args, '--dry-run')
+    committed = run(*args, '--confirm', preview['confirm'])
+    assert committed['payload_sha256'] == hashlib.sha256(b'fixture').hexdigest()
+    assert run(*args, '--confirm', preview['confirm']) == committed
+    err = run(*record(b'changed'), '--confirm', preview['confirm'], reject=True)
+    assert 'CONFLICT' in json.dumps(err), err
+    assert run('run', 'receipt.get', '-p', 'receiptId=demo') == committed
+    print('Receipt preview, confirmation, replay, conflict and readback verified')

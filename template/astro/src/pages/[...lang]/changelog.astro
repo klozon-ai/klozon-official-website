@@ -7,18 +7,32 @@ const i = Astro.params.lang === 'en' ? 1 : 0,
 const title = i ? 'Release notes' : '更新日志';
 const notes = [
   [
+    'CLI 1.2.1 与 SDK 1.2.0',
+    'CLI 1.2.1 and SDK 1.2.0',
+    '修复 Go 1.27 下的 CLI 启动警告。基础问答使用 ai.chat，业务工作流经站点代理调用。聊天组件 ai-chat 1.0.0 独立发布。',
+    'Fixes the Go 1.27 startup warning. Configure ai.chat for basic answers and use a site proxy for workflows. The ai-chat widget ships independently at 1.0.0.',
+    'sdk/ai-chat',
+  ],
+  [
+    '模块与受控写入',
+    'Modules and governed writes',
+    '从模块清单核对所需权限和路由。先检查迁移，再按站点选择动作。写入需核对幂等键和审批差异。',
+    'Check permissions, migrations and route bindings before selecting actions. Review idempotency keys and approval differences before writing.',
+    'modules',
+  ],
+  [
     '从 0.x 迁移',
     'Upgrade from 0.x',
-    '暂停旧 Worker，备份工作区、媒体和数据库。恢复到隔离环境，检查是否使用旧交易接口，再将迁移应用到 0018。已有工作区直接诊断，避免再次初始化。',
-    'Pause old workers. Back up the workspace, media and database. Restore into isolation and check for legacy commerce dependencies before migrating to 0018. Diagnose an initialized workspace in place.',
+    '暂停旧 Worker，备份工作区、媒体和数据库。恢复到隔离环境，检查是否使用旧交易接口，再将迁移应用到 0020。已有工作区直接诊断，避免再次初始化。',
+    'Pause old workers. Back up the workspace, media and database. Restore into isolation and check for legacy commerce dependencies before migrating to 0020. Diagnose an initialized workspace in place.',
     'getting-started/upgrade',
   ],
   [
     '交易服务拆分',
     'Commerce moves out of core',
-    '核心移除了订单、库存、支付接口及交易表迁移。将交易服务单独部署并授权。storefront 客户端需配置独立服务地址。',
-    'Core removes order, inventory and payment endpoints and commerce migrations. Deploy the service with separate grants and supply its origin to storefront.',
-    'sdk/storefront',
+    '订单、库存和支付记录由 commerce 模块承载。核对数据迁移和绑定后再授权，外部支付回调仍需独立验签。',
+    'The commerce module handles orders, inventory and payment records. Review migrations and bindings before granting access. External payment callbacks still require signature verification.',
+    'modules',
   ],
   [
     '统一操作发现',
@@ -58,6 +72,6 @@ const notes = [
       </section>
     ))}
     <hr />
-    <a href={'https://github.com/klozon-ai/klozon/blob/' + commit + '/CHANGELOG.md'}>CHANGELOG.md ↗</a>
+    <a href={'https://github.com/klozon-ai/klozon-releases/releases/tag/' + version}>{i ? 'GitHub release' : '发行说明'} ↗</a>
   </main>
 </Shell>

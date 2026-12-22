@@ -3,14 +3,14 @@ import type { templates } from './eco';
 type Item = (typeof templates)[number];
 // Availability is reviewed per release. New versions do not inherit distribution terms.
 const listings: Record<string, { zh: string; version: string; access: 'free' | 'preview' }> = {
-  'agency-services': { zh: '咨询与专业服务', version: '1.0.6', access: 'free' },
-  'corporate-standard': { zh: '企业产品目录', version: '1.1.5', access: 'free' },
-  'docs-blog': { zh: '文档与博客', version: '1.0.6', access: 'free' },
-  'ecommerce-store': { zh: '品牌商城', version: '1.0.7', access: 'free' },
-  'knowledge-commerce': { zh: '知识课程', version: '1.0.6', access: 'free' },
-  'saas-landing': { zh: 'SaaS 产品介绍', version: '1.0.6', access: 'free' },
-  'saas-landing-01': { zh: '开发者工具', version: '1.0.6', access: 'free' },
-  'topic-showcase': { zh: '专题与展览', version: '1.0.6', access: 'free' },
+  'agency-services': { zh: '咨询与专业服务', version: '1.0.8', access: 'free' },
+  'corporate-standard': { zh: '企业产品目录', version: '1.1.7', access: 'free' },
+  'docs-blog': { zh: '文档与博客', version: '1.0.8', access: 'free' },
+  'ecommerce-store': { zh: '品牌商城', version: '1.0.9', access: 'free' },
+  'knowledge-commerce': { zh: '知识课程', version: '1.0.8', access: 'free' },
+  'saas-landing': { zh: 'SaaS 产品介绍', version: '1.0.8', access: 'free' },
+  'saas-landing-01': { zh: '开发者工具', version: '1.0.8', access: 'free' },
+  'topic-showcase': { zh: '专题与展览', version: '1.0.8', access: 'free' },
 };
 export function marketTitle(item: Item, locale: Locale) {
   return locale === 'zh' ? (listings[item.name]?.zh ?? item.title) : item.title;

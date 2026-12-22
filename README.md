@@ -1,6 +1,6 @@
 # Klozon · 官方网站
 
-Klozon 是面向 AI Agent 的产品开发与运营引擎。网站、App 和小程序通过 API 共用后端，Skills 指导外部 Agent 执行开发和运营任务。本站使用 KLZ v1.0.0、Operation Contract 3、Astro SSR 和正式版 Core / Astro SDK。引擎提供数据与治理能力。可编辑模块承载业务逻辑，交易服务独立部署，模型推理与工具调用由外部宿主完成。
+Klozon 是面向 AI Agent 的产品开发与运营引擎。网站、App 和小程序通过 API 共用后端，Skills 指导外部 Agent 执行开发和运营任务。本站使用 KLZ v1.2.1、Operation Contract 3、Astro SSR 和Core / Astro SDK 1.2.0。引擎提供数据与治理能力。可编辑模块承载业务逻辑。涉及身份、支付回调时由受信服务接入。问答、工作流和外部执行宿主按站点授权。
 
 ## 本地运行
 
@@ -46,12 +46,14 @@ python3 scripts/ops-smoke.py
 python3 scripts/receipt-smoke.py
 ```
 
-check:release 包含静态检查、双语/漂移检查、可执行样例、KLZ 发布构建、内部链接、浏览器及断网测试。截图写入 docs/verification/screenshots。独立运行 check:links 时设置 PORTAL_URL 为目标本地服务地址。模板截图需 Python Playwright、Chrome 和 cwebp，在 template/astro 运行 python3 scripts/eco-shot.py。安装源缺少 1.0.0 时核对官方 registry，不要降级到旧 SDK。
+check:release 包含静态检查、双语/漂移检查、可执行样例、KLZ 发布构建、内部链接、浏览器及断网测试。截图写入 docs/verification/screenshots。独立运行 check:links 时设置 PORTAL_URL 为目标本地服务地址。模板截图需 Python Playwright、Chrome 和 cwebp，在 template/astro 运行 python3 scripts/eco-shot.py。安装源缺少 SDK 1.2.0 时核对官方 registry，不要降级到旧 SDK。
 
-正式版隔离变更检查存在已复现的限制。仅在本机受信开发副本对比包含修复的构建，详见问题清单。交付演练不会发布应用。
+使用 template/astro/scripts/versions.mjs 固定 CLI、SDK、独立聊天组件及操作数。刷新时核对引擎的签名或附注标签、提交及双语发行说明。模块测试仅在临时站点应用迁移并预检绑定。若页面模型变更影响活动调度，应先复核在途任务，不要跳过门禁。
 
 ```sh
-KLZ_BIN="$PWD/../klozon/bin/klz" python3 scripts/delivery.py
+# 独立内容副本验证审批、应用和回退。不复制运行队列或原站身份。
+python3 scripts/delivery.py --content-only
+# 另测真实运行态副本时不带该选项，活动调度或在途任务会阻止切换。
 ```
 
 ## 部署

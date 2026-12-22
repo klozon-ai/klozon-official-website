@@ -20,23 +20,38 @@ const validate=['add','module inspect','module check','module test'].map(op=>'kl
 <div>
 <h2>{t('预检与安装','Review and install')}</h2>
 <p>{t('在开发工作区根目录执行，假设已在相邻目录检出可信的 klozon-modules。检查 issues 和目标目录是否被占用。','Run in the development workspace next to a trusted checkout of klozon-modules. Check issues and whether the destination is occupied.')}</p>
+{name==='commerce' && <p>{t('需先核对本站 product 契约。在空白实验站点可采用模块 schemas/product.yaml 样例，不要覆盖已有模型。','Check the site product contract first. An empty lab can use the module’s schemas/product.yaml fixture. Keep existing schemas intact.')}</p>}
 <EcoCode {locale} code={install}/>
 <p>{t('核对源码与归档摘要后，用 module:write 安装，使用 schema:read 检查和运行隔离测试。动作权限单独授予。','Review the source and archive digest. Install with module:write, then inspect and test with schema:read. Grant action permissions separately.')}</p>
 <EcoCode {locale} code={validate}/>
+{item.migrations && <>
+<p>{t('先在开发副本试算迁移。审阅后再确认。按 inspect 的 selection 逐项配置 routes/modules.yaml，运行路由检查并单独授权。','Preview migrations in a development copy. Confirm only after review. Bind selections from inspect in routes/modules.yaml, check routes and grant scoped permissions separately.')}</p>
+<EcoCode {locale} code={'klz module migrate '+name+' --dry-run --format json'}/>
+</>}
 <dl><dt>{t('归档摘要','Archive digest')}</dt><dd>{integrity}</dd></dl>
 <a href={'https://github.com/klozon-ai/klozon-modules/tree/'+modulesRef+'/'+name}>{t('源码与测试','Source and tests')} ↗</a>
 </div>
 <div><h2>{t('运行动作','Run an action')}</h2>
-<p>{t('以下为仓库测试样例。读取类动作会按当前授权查询实际站点，结果可能与测试不同。','These examples use test fixtures. Read actions query the authorized site, so actual results can differ.')}</p>
+<p>{t('脚本示例使用测试输入，读取类动作会查询已授权的站点内容。路由和视图请先检查绑定，隔离测试不修改站点数据。','Script examples use fixture inputs. Reads use authorized site content. Review bindings before using routes and views. Isolated tests leave site data unchanged.')}</p>
 {actions.map(action=>{
-const params=Object.entries(action.params||{}).map(([k,v])=>" -p '"+k+"="+(typeof v==='string'?v:JSON.stringify(v))+"'").join('');
+const bound=action.kind==="route"||action.kind==="view";
+const params=Object.entries(action.params||{}).map(([k,v])=>{
+  const value=typeof v==='string'?v:JSON.stringify(v);
+  return " -p '"+k+"="+value.replaceAll("'", "'\\''")+"'";
+}).join('');
 return <section><h3>{name}.{action.id}</h3>
 <dl><dt>{t('权限','Permission')}</dt><dd>{action.permission}</dd>
 {action.reads.length>0&&<><dt>{t('读取','Read')}</dt><dd>{action.reads.join(', ')}</dd></>}
-<dt>{t('输入 · ? 可选','Inputs · ? optional')}</dt><dd>{action.inputs.join(', ')}</dd></dl>
-<EcoCode {locale} code={'klz run '+name+'.'+action.id+params+(action.id==='propose'?' --dry-run':'')+' --format json'}/>
-<details><summary>{t('测试预期结果','Expected fixture result')}</summary>
-<pre>{JSON.stringify(action.expected,null,2)}</pre></details>
+<dt>{t('输入 · ? 可选','Inputs · ? optional')}</dt><dd>{action.inputs.join(', ')||'—'}</dd></dl>
+{bound ? <>
+<p>{action.view ? 'GET /api/v1/views/'+action.view : action.method+' /api/v1/ext/'+action.route}</p>
+<p>{[action.capability,action.role,action.subject&&t('服务端身份','Verified subject'),action.idempotent&&t('幂等键','Idempotency key'),action.review&&t('差异复核','Review required'),action.approval&&t('独立审批 ','Independent approval ')+action.approval].filter(Boolean).join(' · ')}</p>
+<EcoCode {locale} code={'klz module inspect '+name+' --format json\nklz module test '+name+' --format json'}/>
+<details><summary>{t('绑定示例 · 替换本站摘要、站点和受信代理','Binding example · substitute the installed digest, site and trusted proxy')}</summary>
+<pre>{JSON.stringify({schemaVersion:1,engine:">=1.1.2",moduleActions:[action.binding]},null,2)}</pre></details>
+</> : <EcoCode {locale} code={'klz run '+name+'.'+action.id+params+(action.kind==='draft'?' --dry-run':'')+' --format json'}/>}
+{action.fixture && <details><summary>{t('隔离测试','Isolated test')} · {action.fixture}</summary>
+<pre>{JSON.stringify({params:action.params,expected:action.expected},null,2)}</pre></details>}
 </section>})}</div>
 </div></div>
 </Shell>

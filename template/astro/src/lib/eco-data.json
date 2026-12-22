@@ -4,9 +4,10 @@
       "name": "agency-services",
       "title": "Agency & Advisory Services",
       "description": "Official Klozon B2B Consulting, Agency & Legal Services template with services, case studies, team directory, testimonials, lead intake and SEO",
-      "version": "1.0.6",
+      "version": "1.0.8",
       "industries": [
-        "agency"
+        "agency",
+        "agency-team"
       ],
       "styles": [
         "editorial-light",
@@ -17,18 +18,18 @@
         "auth": false,
         "commerce": false,
         "leadForm": true,
-        "aiSupport": true
+        "aiSupport": false
       },
       "frameworks": {
         "astro": {
-          "version": "1.0.6",
+          "version": "1.0.8",
           "directory": "astro",
           "engine": ">=1.0.0 <2.0.0",
           "sdk": "1.0.0"
         }
       },
-      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/agency-services-1.0.6.tgz",
-      "integrity": "sha256-bMgDEOOSASkSDZVs4XhY0/Ub56URq3GG3gWZZXNvs18=",
+      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/agency-services-1.0.8.tgz",
+      "integrity": "sha256-OReNylYcqtWHrWRIt8/RZUEzZ4sXRbRl3ZWfx/qNBa4=",
       "pages": [
         "cases",
         "index",
@@ -40,9 +41,10 @@
       "name": "corporate-standard",
       "title": "Corporate Standard",
       "description": "Official Klozon Corporate Standard template with capability-driven inquiry conversion, dynamic content pages, pagination and SEO",
-      "version": "1.1.5",
+      "version": "1.1.7",
       "industries": [
-        "corporate"
+        "corporate",
+        "corporate-team"
       ],
       "styles": [
         "editorial-light",
@@ -53,18 +55,18 @@
         "auth": false,
         "commerce": false,
         "leadForm": true,
-        "aiSupport": true
+        "aiSupport": false
       },
       "frameworks": {
         "astro": {
-          "version": "1.1.5",
+          "version": "1.1.7",
           "directory": "astro",
           "engine": ">=1.0.0 <2.0.0",
           "sdk": "1.0.0"
         }
       },
-      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/corporate-standard-1.1.5.tgz",
-      "integrity": "sha256-khZI4bBwQwLZvCKqrOTGUOIsPdLG3DZuPQ/ZYr+B7Ao=",
+      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/corporate-standard-1.1.7.tgz",
+      "integrity": "sha256-2lJ251wXCXwoVYxJawy/DyvNVjlFVko2O47AjTGwwCg=",
       "pages": [
         "index",
         "news",
@@ -75,9 +77,10 @@
       "name": "docs-blog",
       "title": "Docs & Blog",
       "description": "Official Klozon Documentation, Knowledge Base & Blog template with structured doc trees, articles, authors, tags and AI-ready SEO",
-      "version": "1.0.6",
+      "version": "1.0.8",
       "industries": [
-        "docs"
+        "docs",
+        "docs-team"
       ],
       "styles": [
         "editorial-light",
@@ -88,18 +91,18 @@
         "auth": false,
         "commerce": false,
         "leadForm": true,
-        "aiSupport": true
+        "aiSupport": false
       },
       "frameworks": {
         "astro": {
-          "version": "1.0.6",
+          "version": "1.0.8",
           "directory": "astro",
           "engine": ">=1.0.0 <2.0.0",
           "sdk": "1.0.0"
         }
       },
-      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/docs-blog-1.0.6.tgz",
-      "integrity": "sha256-Ur6u25BBW2Ol531qDvY25fO34M6H5eTNMP2p9QAqrt8=",
+      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/docs-blog-1.0.8.tgz",
+      "integrity": "sha256-N+z9NyaNwKLkwmK9OcLZxiunJhAn/OBmwB6iZTFwybY=",
       "pages": [
         "blog",
         "docs",
@@ -110,9 +113,10 @@
       "name": "ecommerce-store",
       "title": "E-Commerce Store",
       "description": "Official Klozon E-Commerce Storefront template with product catalog, categories, collections, shopping cart, order intake, FAQ and SEO",
-      "version": "1.0.7",
+      "version": "1.0.9",
       "industries": [
-        "ecommerce"
+        "ecommerce",
+        "ecommerce-team"
       ],
       "styles": [
         "editorial-light",
@@ -125,18 +129,18 @@
         "commerce": true,
         "wechatPay": false,
         "leadForm": true,
-        "aiSupport": true
+        "aiSupport": false
       },
       "frameworks": {
         "astro": {
-          "version": "1.0.7",
+          "version": "1.0.9",
           "directory": "astro",
           "engine": ">=1.0.0 <2.0.0",
           "sdk": "1.0.0"
         }
       },
-      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/ecommerce-store-1.0.7.tgz",
-      "integrity": "sha256-d959b2TzILAfpq4sqT5quedObN2CvYzPEhdDU5OB7wk=",
+      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/ecommerce-store-1.0.9.tgz",
+      "integrity": "sha256-ViEGxTEPBoYKJs2H7xi9k82cs3TtiJj1yDZT3YVf4iY=",
       "pages": [
         "cart",
         "collections",
@@ -148,9 +152,10 @@
       "name": "knowledge-commerce",
       "title": "Knowledge Commerce",
       "description": "Official Klozon Knowledge Commerce template with paid course catalog, chapter syllabus, membership tiers, instructor profiles, free preview articles, testimonials, FAQ, lead intake, and SEO",
-      "version": "1.0.6",
+      "version": "1.0.8",
       "industries": [
-        "knowledge"
+        "knowledge",
+        "knowledge-team"
       ],
       "styles": [
         "editorial-light",
@@ -162,18 +167,18 @@
         "auth": false,
         "commerce": true,
         "leadForm": true,
-        "aiSupport": true
+        "aiSupport": false
       },
       "frameworks": {
         "astro": {
-          "version": "1.0.6",
+          "version": "1.0.8",
           "directory": "astro",
           "engine": ">=1.0.0 <2.0.0",
           "sdk": "1.0.0"
         }
       },
-      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/knowledge-commerce-1.0.6.tgz",
-      "integrity": "sha256-K9w8cKpQ6iiV/CC7gHQO1HDkmTeWnj+3FtKUOhZ0zJ4=",
+      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/knowledge-commerce-1.0.8.tgz",
+      "integrity": "sha256-bZmTRV00m2pjJjq6O0zICcbUc06ZvvUWb5Ev2Jya6Mw=",
       "pages": [
         "articles",
         "courses",
@@ -185,9 +190,10 @@
       "name": "saas-landing",
       "title": "SaaS Landing",
       "description": "Official Klozon SaaS & AI Product Launch template with features, pricing tiers, changelog, FAQ, waitlist lead intake and SEO",
-      "version": "1.0.6",
+      "version": "1.0.8",
       "industries": [
-        "saas"
+        "saas",
+        "saas-team"
       ],
       "styles": [
         "tech-dark",
@@ -198,18 +204,18 @@
         "auth": false,
         "commerce": false,
         "leadForm": true,
-        "aiSupport": true
+        "aiSupport": false
       },
       "frameworks": {
         "astro": {
-          "version": "1.0.6",
+          "version": "1.0.8",
           "directory": "astro",
           "engine": ">=1.0.0 <2.0.0",
           "sdk": "1.0.0"
         }
       },
-      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/saas-landing-1.0.6.tgz",
-      "integrity": "sha256-z6YwmLIl3GqMzBQHli5ur0H02BjSOQdAFLTwo40bJa8=",
+      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/saas-landing-1.0.8.tgz",
+      "integrity": "sha256-R2k/ci6EafCmWwsYDYdZ3UnpOeT387BbLttQw98Vdio=",
       "pages": [
         "changelog",
         "features",
@@ -221,9 +227,10 @@
       "name": "saas-landing-01",
       "title": "Klozon Dev",
       "description": "Official Klozon SaaS & AI Product Launch template with features, pricing tiers, changelog, FAQ, waitlist lead intake and SEO",
-      "version": "1.0.6",
+      "version": "1.0.8",
       "industries": [
-        "saas"
+        "saas",
+        "saas-team"
       ],
       "styles": [
         "klozon-dark"
@@ -232,18 +239,18 @@
         "auth": false,
         "commerce": false,
         "leadForm": true,
-        "aiSupport": true
+        "aiSupport": false
       },
       "frameworks": {
         "astro": {
-          "version": "1.0.6",
+          "version": "1.0.8",
           "directory": "astro",
           "engine": ">=1.0.0 <2.0.0",
           "sdk": "1.0.0"
         }
       },
-      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/saas-landing-01-1.0.6.tgz",
-      "integrity": "sha256-3bgmhi87CJgVmQOYGD29tYDmySsTeArR3rEvEYthp9Y=",
+      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/saas-landing-01-1.0.8.tgz",
+      "integrity": "sha256-O2IYvbfIfYqFnVDl7xnfvUTPaDrheNdkuGAwlJnh0uY=",
       "pages": [
         "changelog",
         "features",
@@ -255,9 +262,10 @@
       "name": "topic-showcase",
       "title": "Topic Showcase",
       "description": "Official Klozon Topic & Feature Showcase template with full-bleed hero banner, sticky chapter navigation, editorial stories, visual highlights, FAQ, lead intake and SEO",
-      "version": "1.0.6",
+      "version": "1.0.8",
       "industries": [
-        "topic"
+        "topic",
+        "topic-team"
       ],
       "styles": [
         "editorial-light",
@@ -268,18 +276,18 @@
         "auth": false,
         "commerce": false,
         "leadForm": true,
-        "aiSupport": true
+        "aiSupport": false
       },
       "frameworks": {
         "astro": {
-          "version": "1.0.6",
+          "version": "1.0.8",
           "directory": "astro",
           "engine": ">=1.0.0 <2.0.0",
           "sdk": "1.0.0"
         }
       },
-      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/topic-showcase-1.0.6.tgz",
-      "integrity": "sha256-Z+1/YgnDgx2WGL9WSsLf60QcaMzqU65hddePqLEaifw=",
+      "source": "https://raw.githubusercontent.com/klozon-ai/klozon-templates/main/artifacts/web/topic-showcase-1.0.8.tgz",
+      "integrity": "sha256-SrpO9Kx6xfA/tD4KRV6fl5fCvY5xtn4iHaxngd14RR4=",
       "pages": [
         "highlights",
         "index",
@@ -289,14 +297,600 @@
   ],
   "modules": [
     {
-      "name": "analytics",
+      "name": "ai-support",
       "version": "1.0.0",
-      "engine": ">=0.1.0",
-      "integrity": "sha256:e49d9fdbfcd0aaa009f5cd8fe95b02a2bd9fc0f1e0ecc85e5fe6c20262ac16f5",
+      "engine": ">=1.1.2",
+      "integrity": "sha256:acf8c30d668f4649f43a845bd90b14ad9567a393c8d0d7577d43476e620e360a",
       "actions": [
         {
+          "id": "feedbackSubmit",
+          "kind": "route",
+          "permission": "ai_support:feedback:write",
+          "inputs": [
+            "createdAt · int",
+            "feedbackId · string",
+            "rating · int",
+            "sessionId · string",
+            "turnId · string"
+          ],
+          "reads": [],
+          "route": "aiSupportFeedbackSubmit",
+          "view": "",
+          "method": "POST",
+          "capability": "aiSupport",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "ai-support.feedbackSubmit",
+            "digest": "sha256:99cba7902b0d376e565ded6afd7dbe2a5cc8f15b96f8fdea3a38620d424ab8a1"
+          },
+          "binding": {
+            "action": "ai-support.feedbackSubmit",
+            "digest": "sha256:99cba7902b0d376e565ded6afd7dbe2a5cc8f15b96f8fdea3a38620d424ab8a1"
+          },
+          "role": "",
+          "fixture": "integration/feedbackSubmit.json",
+          "params": {
+            "feedbackId": "f1",
+            "sessionId": "s1",
+            "turnId": "t1",
+            "rating": "5",
+            "createdAt": "1"
+          },
+          "expected": {
+            "feedback_id": "f1",
+            "session_id": "s1",
+            "turn_id": "t1",
+            "rating": 5,
+            "created_at": 1
+          }
+        },
+        {
+          "id": "handoffRequest",
+          "kind": "route",
+          "permission": "ai_support:handoff:write",
+          "inputs": [
+            "createdAt · int",
+            "handoffId · string",
+            "reason · string",
+            "sessionId · string"
+          ],
+          "reads": [],
+          "route": "aiSupportHandoffRequest",
+          "view": "",
+          "method": "POST",
+          "capability": "aiSupport",
+          "subject": true,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "ai-support.handoffRequest",
+            "digest": "sha256:99cba7902b0d376e565ded6afd7dbe2a5cc8f15b96f8fdea3a38620d424ab8a1"
+          },
+          "binding": {
+            "action": "ai-support.handoffRequest",
+            "digest": "sha256:99cba7902b0d376e565ded6afd7dbe2a5cc8f15b96f8fdea3a38620d424ab8a1",
+            "delegate": {
+              "site": "demo",
+              "agent": "site-proxy",
+              "permission": "proxy:delegate"
+            }
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "leadSubmit",
+          "kind": "route",
+          "permission": "ai_support:lead:write",
+          "inputs": [
+            "consent · int",
+            "createdAt · int",
+            "email · string",
+            "leadId · string",
+            "sessionId · string",
+            "topic · string"
+          ],
+          "reads": [],
+          "route": "aiSupportLeadSubmit",
+          "view": "",
+          "method": "POST",
+          "capability": "aiSupport",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "ai-support.leadSubmit",
+            "digest": "sha256:99cba7902b0d376e565ded6afd7dbe2a5cc8f15b96f8fdea3a38620d424ab8a1"
+          },
+          "binding": {
+            "action": "ai-support.leadSubmit",
+            "digest": "sha256:99cba7902b0d376e565ded6afd7dbe2a5cc8f15b96f8fdea3a38620d424ab8a1"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "messagePurge",
+          "kind": "route",
+          "permission": "ai_support:history:purge",
+          "inputs": [
+            "turnId · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "aiSupportMessagePurge",
+          "view": "",
+          "method": "POST",
+          "capability": "aiSupportRetention",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "ai_support:history:approve",
+          "selection": {
+            "action": "ai-support.messagePurge",
+            "digest": "sha256:99cba7902b0d376e565ded6afd7dbe2a5cc8f15b96f8fdea3a38620d424ab8a1"
+          },
+          "binding": {
+            "action": "ai-support.messagePurge",
+            "digest": "sha256:99cba7902b0d376e565ded6afd7dbe2a5cc8f15b96f8fdea3a38620d424ab8a1"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "messageRecord",
+          "kind": "route",
+          "permission": "ai_support:history:write",
+          "inputs": [
+            "content · string",
+            "createdAt · int",
+            "role · string",
+            "sessionId · string",
+            "status · string",
+            "turnId · string"
+          ],
+          "reads": [],
+          "route": "aiSupportMessageRecord",
+          "view": "",
+          "method": "POST",
+          "capability": "aiSupportRetention",
+          "subject": true,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "ai-support.messageRecord",
+            "digest": "sha256:99cba7902b0d376e565ded6afd7dbe2a5cc8f15b96f8fdea3a38620d424ab8a1"
+          },
+          "binding": {
+            "action": "ai-support.messageRecord",
+            "digest": "sha256:99cba7902b0d376e565ded6afd7dbe2a5cc8f15b96f8fdea3a38620d424ab8a1",
+            "delegate": {
+              "site": "demo",
+              "agent": "site-proxy",
+              "permission": "proxy:delegate"
+            }
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "sessionHistory",
+          "kind": "route",
+          "permission": "ai_support:history:read",
+          "inputs": [
+            "sessionId · string"
+          ],
+          "reads": [],
+          "route": "aiSupportSessionHistory",
+          "view": "",
+          "method": "GET",
+          "capability": "aiSupportRetention",
+          "subject": true,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "ai-support.sessionHistory",
+            "digest": "sha256:99cba7902b0d376e565ded6afd7dbe2a5cc8f15b96f8fdea3a38620d424ab8a1"
+          },
+          "binding": {
+            "action": "ai-support.sessionHistory",
+            "digest": "sha256:99cba7902b0d376e565ded6afd7dbe2a5cc8f15b96f8fdea3a38620d424ab8a1",
+            "delegate": {
+              "site": "demo",
+              "agent": "site-proxy",
+              "permission": "proxy:delegate"
+            }
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "sessionOpen",
+          "kind": "route",
+          "permission": "ai_support:session:write",
+          "inputs": [
+            "createdAt · int",
+            "expiresAt · int",
+            "lang? · string",
+            "sessionId · string"
+          ],
+          "reads": [],
+          "route": "aiSupportSessionOpen",
+          "view": "",
+          "method": "POST",
+          "capability": "aiSupport",
+          "subject": true,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "ai-support.sessionOpen",
+            "digest": "sha256:99cba7902b0d376e565ded6afd7dbe2a5cc8f15b96f8fdea3a38620d424ab8a1"
+          },
+          "binding": {
+            "action": "ai-support.sessionOpen",
+            "digest": "sha256:99cba7902b0d376e565ded6afd7dbe2a5cc8f15b96f8fdea3a38620d424ab8a1",
+            "delegate": {
+              "site": "demo",
+              "agent": "site-proxy",
+              "permission": "proxy:delegate"
+            }
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "sessionPurge",
+          "kind": "route",
+          "permission": "ai_support:history:purge",
+          "inputs": [
+            "nowUnix · int",
+            "sessionId · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "aiSupportSessionPurge",
+          "view": "",
+          "method": "POST",
+          "capability": "aiSupportRetention",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "ai_support:history:approve",
+          "selection": {
+            "action": "ai-support.sessionPurge",
+            "digest": "sha256:99cba7902b0d376e565ded6afd7dbe2a5cc8f15b96f8fdea3a38620d424ab8a1"
+          },
+          "binding": {
+            "action": "ai-support.sessionPurge",
+            "digest": "sha256:99cba7902b0d376e565ded6afd7dbe2a5cc8f15b96f8fdea3a38620d424ab8a1"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "stats",
+          "kind": "view",
+          "permission": "ai_support:stats",
+          "inputs": [],
+          "reads": [],
+          "route": "",
+          "view": "ai_support_stats",
+          "method": "",
+          "capability": "aiSupport",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "ai-support.stats",
+            "digest": "sha256:99cba7902b0d376e565ded6afd7dbe2a5cc8f15b96f8fdea3a38620d424ab8a1"
+          },
+          "binding": {
+            "action": "ai-support.stats",
+            "digest": "sha256:99cba7902b0d376e565ded6afd7dbe2a5cc8f15b96f8fdea3a38620d424ab8a1"
+          },
+          "role": "auditor",
+          "fixture": "stats.json",
+          "params": {},
+          "expected": []
+        }
+      ],
+      "migrations": true,
+      "fixtures": [
+        "integration/feedbackSubmit.json",
+        "stats.json"
+      ]
+    },
+    {
+      "name": "analytics",
+      "version": "1.1.0",
+      "engine": ">=1.1.2",
+      "integrity": "sha256:79be0905092aca242492478c8da2e70ce82713d33658f8d49d9ade69de50eb1b",
+      "actions": [
+        {
+          "id": "batchStatus",
+          "kind": "view",
+          "permission": "analytics:batchStatus",
+          "inputs": [
+            "batch · string"
+          ],
+          "reads": [],
+          "route": "",
+          "view": "analytics_batchStatus",
+          "method": "",
+          "capability": "analytics",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "analytics.batchStatus",
+            "digest": "sha256:2df51eae2e7979d54179740243aab308e27bd65f2caeb7a7911b973a9e3948b3"
+          },
+          "binding": {
+            "action": "analytics.batchStatus",
+            "digest": "sha256:2df51eae2e7979d54179740243aab308e27bd65f2caeb7a7911b973a9e3948b3"
+          },
+          "role": "reader",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "channels",
+          "kind": "view",
+          "permission": "analytics:channels",
+          "inputs": [
+            "batch · string"
+          ],
+          "reads": [],
+          "route": "",
+          "view": "analytics_channels",
+          "method": "",
+          "capability": "analytics",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "analytics.channels",
+            "digest": "sha256:2df51eae2e7979d54179740243aab308e27bd65f2caeb7a7911b973a9e3948b3"
+          },
+          "binding": {
+            "action": "analytics.channels",
+            "digest": "sha256:2df51eae2e7979d54179740243aab308e27bd65f2caeb7a7911b973a9e3948b3"
+          },
+          "role": "reader",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "convert",
+          "kind": "route",
+          "permission": "analytics:convert",
+          "inputs": [
+            "batch · string",
+            "eventId · string",
+            "id · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "analyticsConvert",
+          "view": "",
+          "method": "POST",
+          "capability": "analytics",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "analytics.convert",
+            "digest": "sha256:2df51eae2e7979d54179740243aab308e27bd65f2caeb7a7911b973a9e3948b3"
+          },
+          "binding": {
+            "action": "analytics.convert",
+            "digest": "sha256:2df51eae2e7979d54179740243aab308e27bd65f2caeb7a7911b973a9e3948b3"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "funnel",
+          "kind": "view",
+          "permission": "analytics:funnel",
+          "inputs": [
+            "batch · string"
+          ],
+          "reads": [],
+          "route": "",
+          "view": "analytics_funnel",
+          "method": "",
+          "capability": "analytics",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "analytics.funnel",
+            "digest": "sha256:2df51eae2e7979d54179740243aab308e27bd65f2caeb7a7911b973a9e3948b3"
+          },
+          "binding": {
+            "action": "analytics.funnel",
+            "digest": "sha256:2df51eae2e7979d54179740243aab308e27bd65f2caeb7a7911b973a9e3948b3"
+          },
+          "role": "reader",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "openBatch",
+          "kind": "route",
+          "permission": "analytics:openBatch",
+          "inputs": [
+            "id · string",
+            "source · string"
+          ],
+          "reads": [],
+          "route": "analyticsOpenBatch",
+          "view": "",
+          "method": "POST",
+          "capability": "analytics",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "analytics.openBatch",
+            "digest": "sha256:2df51eae2e7979d54179740243aab308e27bd65f2caeb7a7911b973a9e3948b3"
+          },
+          "binding": {
+            "action": "analytics.openBatch",
+            "digest": "sha256:2df51eae2e7979d54179740243aab308e27bd65f2caeb7a7911b973a9e3948b3"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "overview",
+          "kind": "view",
+          "permission": "analytics:overview",
+          "inputs": [
+            "batch · string"
+          ],
+          "reads": [],
+          "route": "",
+          "view": "analytics_overview",
+          "method": "",
+          "capability": "analytics",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "analytics.overview",
+            "digest": "sha256:2df51eae2e7979d54179740243aab308e27bd65f2caeb7a7911b973a9e3948b3"
+          },
+          "binding": {
+            "action": "analytics.overview",
+            "digest": "sha256:2df51eae2e7979d54179740243aab308e27bd65f2caeb7a7911b973a9e3948b3"
+          },
+          "role": "reader",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "pageView",
+          "kind": "route",
+          "permission": "analytics:pageView",
+          "inputs": [
+            "batch · string",
+            "eventId · string",
+            "id · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "analyticsPageView",
+          "view": "",
+          "method": "POST",
+          "capability": "analytics",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "analytics.pageView",
+            "digest": "sha256:2df51eae2e7979d54179740243aab308e27bd65f2caeb7a7911b973a9e3948b3"
+          },
+          "binding": {
+            "action": "analytics.pageView",
+            "digest": "sha256:2df51eae2e7979d54179740243aab308e27bd65f2caeb7a7911b973a9e3948b3"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "qualify",
+          "kind": "route",
+          "permission": "analytics:qualify",
+          "inputs": [
+            "batch · string",
+            "eventId · string",
+            "id · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "analyticsQualify",
+          "view": "",
+          "method": "POST",
+          "capability": "analytics",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "analytics.qualify",
+            "digest": "sha256:2df51eae2e7979d54179740243aab308e27bd65f2caeb7a7911b973a9e3948b3"
+          },
+          "binding": {
+            "action": "analytics.qualify",
+            "digest": "sha256:2df51eae2e7979d54179740243aab308e27bd65f2caeb7a7911b973a9e3948b3"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
           "id": "report",
+          "kind": "script",
           "permission": "analytics:report",
+          "inputs": [
+            "sessions · array"
+          ],
+          "reads": [],
+          "route": "",
+          "view": "",
+          "method": "",
+          "capability": "",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": null,
+          "binding": null,
+          "role": "",
+          "fixture": "channels.json",
           "params": {
             "sessions": [
               {
@@ -337,23 +931,77 @@
                 "rate": 1
               }
             ]
-          },
+          }
+        },
+        {
+          "id": "startSession",
+          "kind": "route",
+          "permission": "analytics:startSession",
           "inputs": [
-            "sessions · array"
+            "batch · string",
+            "channel · string",
+            "eventId · string",
+            "id · string",
+            "visitor · string"
           ],
-          "reads": []
+          "reads": [],
+          "route": "analyticsStartSession",
+          "view": "",
+          "method": "POST",
+          "capability": "analytics",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "analytics.startSession",
+            "digest": "sha256:2df51eae2e7979d54179740243aab308e27bd65f2caeb7a7911b973a9e3948b3"
+          },
+          "binding": {
+            "action": "analytics.startSession",
+            "digest": "sha256:2df51eae2e7979d54179740243aab308e27bd65f2caeb7a7911b973a9e3948b3"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
         }
+      ],
+      "migrations": true,
+      "fixtures": [
+        "channels.json",
+        "empty.json"
       ]
     },
     {
       "name": "cmo",
-      "version": "1.0.0",
-      "engine": ">=0.1.0",
-      "integrity": "sha256:414bf91351eb0f51d0a151986145fead1b3092b9fcfb6131ee0197fa8c84de01",
+      "version": "1.1.0",
+      "engine": ">=1.1.2",
+      "integrity": "sha256:0099cbcb41486905049e5441dbd437245e850411e2221563918124e5a0ceeab2",
       "actions": [
         {
           "id": "plan",
+          "kind": "script",
           "permission": "cmo:plan",
+          "inputs": [
+            "budget · integer",
+            "campaigns · array",
+            "currency · string",
+            "minimumSessions · integer"
+          ],
+          "reads": [],
+          "route": "",
+          "view": "",
+          "method": "",
+          "capability": "",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": null,
+          "binding": null,
+          "role": "",
+          "fixture": "budget.json",
           "params": {
             "campaigns": [
               {
@@ -414,26 +1062,1217 @@
                 "decision": "review"
               }
             ]
-          },
+          }
+        },
+        {
+          "id": "reviewPlan",
+          "kind": "script",
+          "permission": "cmo:reviewPlan",
           "inputs": [
-            "budget · integer",
-            "campaigns · array",
-            "currency · string",
-            "minimumSessions · integer"
+            "plan · json"
           ],
-          "reads": []
+          "reads": [],
+          "route": "",
+          "view": "",
+          "method": "",
+          "capability": "",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": null,
+          "binding": null,
+          "role": "",
+          "fixture": "review.json",
+          "params": {
+            "plan": {
+              "currency": "USD",
+              "remaining": 100,
+              "plan": []
+            }
+          },
+          "expected": {
+            "currency": "USD",
+            "remaining": 100,
+            "plan": []
+          }
         }
+      ],
+      "migrations": false,
+      "fixtures": [
+        "budget.json",
+        "no-data.json",
+        "review.json"
+      ]
+    },
+    {
+      "name": "commerce",
+      "version": "1.0.0",
+      "engine": ">=1.1.2",
+      "integrity": "sha256:b09f6ba6abb0c402b020e12d21dcc90707d9a11e1ebc060f548fea06ce4c83ed",
+      "actions": [
+        {
+          "id": "add",
+          "kind": "route",
+          "permission": "commerce:cart:write",
+          "inputs": [
+            "productSlug · string",
+            "quantity · int"
+          ],
+          "reads": [],
+          "route": "commerceCartAdd",
+          "view": "",
+          "method": "POST",
+          "capability": "commerce",
+          "subject": true,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "commerce.add",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.add",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078",
+            "delegate": {
+              "site": "demo",
+              "agent": "site-proxy",
+              "permission": "proxy:delegate"
+            }
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "adjustStock",
+          "kind": "route",
+          "permission": "commerce:inventory:write",
+          "inputs": [
+            "available · int",
+            "productSlug · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "commerceStockAdjust",
+          "view": "",
+          "method": "PATCH",
+          "capability": "commerce",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "commerce:inventory:approve",
+          "selection": {
+            "action": "commerce.adjustStock",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.adjustStock",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "beginClose",
+          "kind": "route",
+          "permission": "commerce:order:manage",
+          "inputs": [
+            "orderNo · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "commerceOrderBeginClose",
+          "view": "",
+          "method": "POST",
+          "capability": "commerce",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "commerce.beginClose",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.beginClose",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "cancel",
+          "kind": "route",
+          "permission": "commerce:order:write",
+          "inputs": [
+            "orderNo · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "commerceOrderCancel",
+          "view": "",
+          "method": "POST",
+          "capability": "commerce",
+          "subject": true,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "commerce.cancel",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.cancel",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078",
+            "delegate": {
+              "site": "demo",
+              "agent": "site-proxy",
+              "permission": "proxy:delegate"
+            }
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "cart",
+          "kind": "route",
+          "permission": "commerce:cart:read",
+          "inputs": [],
+          "reads": [],
+          "route": "commerceCartGet",
+          "view": "",
+          "method": "GET",
+          "capability": "commerce",
+          "subject": true,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "commerce.cart",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.cart",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078",
+            "delegate": {
+              "site": "demo",
+              "agent": "site-proxy",
+              "permission": "proxy:delegate"
+            }
+          },
+          "role": "",
+          "fixture": "integration/cart.json",
+          "params": {},
+          "expected": [
+            {
+              "product_slug": "fixture",
+              "quantity": 2,
+              "version": 1
+            }
+          ]
+        },
+        {
+          "id": "checkout",
+          "kind": "route",
+          "permission": "commerce:order:write",
+          "inputs": [
+            "address · string",
+            "createdAt · int",
+            "currency? · string",
+            "items · array",
+            "orderNo · string",
+            "phone · string",
+            "recipient · string"
+          ],
+          "reads": [],
+          "route": "commerceCheckout",
+          "view": "",
+          "method": "POST",
+          "capability": "commerce",
+          "subject": true,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "commerce.checkout",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.checkout",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078",
+            "delegate": {
+              "site": "demo",
+              "agent": "site-proxy",
+              "permission": "proxy:delegate"
+            }
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "checkoutCart",
+          "kind": "route",
+          "permission": "commerce:order:write",
+          "inputs": [
+            "address · string",
+            "createdAt · int",
+            "currency? · string",
+            "orderNo · string",
+            "phone · string",
+            "recipient · string"
+          ],
+          "reads": [],
+          "route": "commerceCheckoutCart",
+          "view": "",
+          "method": "POST",
+          "capability": "commerce",
+          "subject": true,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "commerce.checkoutCart",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.checkoutCart",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078",
+            "delegate": {
+              "site": "demo",
+              "agent": "site-proxy",
+              "permission": "proxy:delegate"
+            }
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "complete",
+          "kind": "route",
+          "permission": "commerce:fulfillment:write",
+          "inputs": [
+            "orderNo · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "commerceOrderComplete",
+          "view": "",
+          "method": "POST",
+          "capability": "commerce",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "commerce.complete",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.complete",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "confirmClose",
+          "kind": "route",
+          "permission": "commerce:order:manage",
+          "inputs": [
+            "orderNo · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "commerceOrderConfirmClose",
+          "view": "",
+          "method": "POST",
+          "capability": "commerce",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "commerce.confirmClose",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.confirmClose",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "initStock",
+          "kind": "route",
+          "permission": "commerce:inventory:write",
+          "inputs": [
+            "available · int",
+            "productSlug · string"
+          ],
+          "reads": [],
+          "route": "commerceStockInit",
+          "view": "",
+          "method": "POST",
+          "capability": "commerce",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "commerce.initStock",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.initStock",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "role": "",
+          "fixture": "integration/initStock.json",
+          "params": {
+            "productSlug": "sample",
+            "available": "5"
+          },
+          "expected": {
+            "product_slug": "sample",
+            "available": 5,
+            "reserved": 0,
+            "version": 1
+          }
+        },
+        {
+          "id": "order",
+          "kind": "route",
+          "permission": "commerce:order:read",
+          "inputs": [
+            "orderNo · string"
+          ],
+          "reads": [],
+          "route": "commerceOrderDetail",
+          "view": "",
+          "method": "GET",
+          "capability": "commerce",
+          "subject": true,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "commerce.order",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.order",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078",
+            "delegate": {
+              "site": "demo",
+              "agent": "site-proxy",
+              "permission": "proxy:delegate"
+            }
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "orderItems",
+          "kind": "route",
+          "permission": "commerce:order:read",
+          "inputs": [
+            "orderNo · string"
+          ],
+          "reads": [],
+          "route": "commerceOrderItems",
+          "view": "",
+          "method": "GET",
+          "capability": "commerce",
+          "subject": true,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "commerce.orderItems",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.orderItems",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078",
+            "delegate": {
+              "site": "demo",
+              "agent": "site-proxy",
+              "permission": "proxy:delegate"
+            }
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "orders",
+          "kind": "route",
+          "permission": "commerce:order:read",
+          "inputs": [],
+          "reads": [],
+          "route": "commerceOrdersList",
+          "view": "",
+          "method": "GET",
+          "capability": "commerce",
+          "subject": true,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "commerce.orders",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.orders",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078",
+            "delegate": {
+              "site": "demo",
+              "agent": "site-proxy",
+              "permission": "proxy:delegate"
+            }
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "recordAnomaly",
+          "kind": "route",
+          "permission": "commerce:payment:callback",
+          "inputs": [
+            "anomalyId · string",
+            "createdAt · int",
+            "orderNo · string",
+            "paymentId · string",
+            "reason · string"
+          ],
+          "reads": [],
+          "route": "commercePaymentAnomalyRecord",
+          "view": "",
+          "method": "POST",
+          "capability": "commerce",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "commerce.recordAnomaly",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.recordAnomaly",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "recordPayment",
+          "kind": "route",
+          "permission": "commerce:payment:callback",
+          "inputs": [
+            "amountMinor · int",
+            "createdAt · int",
+            "currency · string",
+            "expectedOrderStatus? · string",
+            "orderNo · string",
+            "order_version · int",
+            "paymentId · string",
+            "payment_version · int",
+            "provider · string",
+            "providerTradeNo · string"
+          ],
+          "reads": [],
+          "route": "commercePaymentRecord",
+          "view": "",
+          "method": "POST",
+          "capability": "commerce",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "commerce.recordPayment",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.recordPayment",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "recordRefund",
+          "kind": "route",
+          "permission": "commerce:payment:callback",
+          "inputs": [
+            "amountMinor · int",
+            "createdAt · int",
+            "currency · string",
+            "orderNo · string",
+            "order_version · int",
+            "paymentId · string",
+            "payment_version · int",
+            "provider · string",
+            "providerTradeNo · string"
+          ],
+          "reads": [],
+          "route": "commerceRefundRecord",
+          "view": "",
+          "method": "POST",
+          "capability": "commerce",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "commerce.recordRefund",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.recordRefund",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "recordSession",
+          "kind": "route",
+          "permission": "commerce:payment:callback",
+          "inputs": [
+            "expiresAt · int",
+            "orderNo · string",
+            "paymentId · string",
+            "provider · string",
+            "sessionId · string",
+            "sessionRef · string"
+          ],
+          "reads": [],
+          "route": "commercePaymentSessionRecord",
+          "view": "",
+          "method": "POST",
+          "capability": "commerce",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "commerce.recordSession",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.recordSession",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "remove",
+          "kind": "route",
+          "permission": "commerce:cart:write",
+          "inputs": [
+            "productSlug · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "commerceCartRemove",
+          "view": "",
+          "method": "DELETE",
+          "capability": "commerce",
+          "subject": true,
+          "idempotent": true,
+          "review": true,
+          "approval": "commerce:cart:approve",
+          "selection": {
+            "action": "commerce.remove",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.remove",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078",
+            "delegate": {
+              "site": "demo",
+              "agent": "site-proxy",
+              "permission": "proxy:delegate"
+            }
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "requestPayment",
+          "kind": "route",
+          "permission": "commerce:payment:write",
+          "inputs": [
+            "createdAt · int",
+            "orderNo · string",
+            "paymentId · string",
+            "provider · string"
+          ],
+          "reads": [],
+          "route": "commercePaymentRequest",
+          "view": "",
+          "method": "POST",
+          "capability": "commerce",
+          "subject": true,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "commerce.requestPayment",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.requestPayment",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078",
+            "delegate": {
+              "site": "demo",
+              "agent": "site-proxy",
+              "permission": "proxy:delegate"
+            }
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "requestRefund",
+          "kind": "route",
+          "permission": "commerce:refund:write",
+          "inputs": [
+            "orderNo · string",
+            "order_version · int",
+            "paymentId · string",
+            "payment_version · int"
+          ],
+          "reads": [],
+          "route": "commerceRefundRequest",
+          "view": "",
+          "method": "POST",
+          "capability": "commerce",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "commerce:refund:approve",
+          "selection": {
+            "action": "commerce.requestRefund",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.requestRefund",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "setQuantity",
+          "kind": "route",
+          "permission": "commerce:cart:write",
+          "inputs": [
+            "productSlug · string",
+            "quantity · int",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "commerceCartSetQuantity",
+          "view": "",
+          "method": "PATCH",
+          "capability": "commerce",
+          "subject": true,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "commerce.setQuantity",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.setQuantity",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078",
+            "delegate": {
+              "site": "demo",
+              "agent": "site-proxy",
+              "permission": "proxy:delegate"
+            }
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "ship",
+          "kind": "route",
+          "permission": "commerce:fulfillment:write",
+          "inputs": [
+            "carrier · string",
+            "orderNo · string",
+            "trackingNo · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "commerceOrderShip",
+          "view": "",
+          "method": "POST",
+          "capability": "commerce",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "commerce.ship",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.ship",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "stock",
+          "kind": "route",
+          "permission": "commerce:inventory:read",
+          "inputs": [
+            "productSlug · string"
+          ],
+          "reads": [],
+          "route": "commerceStockGet",
+          "view": "",
+          "method": "GET",
+          "capability": "commerce",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "commerce.stock",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "binding": {
+            "action": "commerce.stock",
+            "digest": "sha256:0ff641fd9d09459c7f24ddcd5ab2f8989e0fd2c14a842b480035e0f446f6d078"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        }
+      ],
+      "migrations": true,
+      "fixtures": [
+        "integration/cart.json",
+        "integration/initStock.json"
       ]
     },
     {
       "name": "crm",
-      "version": "1.0.0",
-      "engine": ">=0.1.0",
-      "integrity": "sha256:70575c1b912422e7fe11d144cb0042c95a52236e79a22003d2033bb36f0a80f6",
+      "version": "1.2.1",
+      "engine": ">=1.1.2",
+      "integrity": "sha256:794d9c77ac7277ac0420dbe41e99bdb9b53a33d0988f6a7d2aa7facab3279223",
       "actions": [
         {
+          "id": "advance",
+          "kind": "route",
+          "permission": "crm:advance",
+          "inputs": [
+            "recordId · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "crmAdvance",
+          "view": "",
+          "method": "POST",
+          "capability": "crm",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "crm.advance",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "binding": {
+            "action": "crm.advance",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "create",
+          "kind": "route",
+          "permission": "crm:create",
+          "inputs": [
+            "owner · string",
+            "recordId · string"
+          ],
+          "reads": [],
+          "route": "crmCreate",
+          "view": "",
+          "method": "POST",
+          "capability": "crm",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "crm.create",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "binding": {
+            "action": "crm.create",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "dueQueue",
+          "kind": "view",
+          "permission": "crm:dueQueue",
+          "inputs": [
+            "day · integer"
+          ],
+          "reads": [],
+          "route": "",
+          "view": "crm_dueQueue",
+          "method": "",
+          "capability": "crmLocal",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "crm.dueQueue",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "binding": {
+            "action": "crm.dueQueue",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "role": "reader",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "eligibleRecipients",
+          "kind": "view",
+          "permission": "crm:eligibleRecipients",
+          "inputs": [
+            "channel · string",
+            "day · integer",
+            "segment · string"
+          ],
+          "reads": [],
+          "route": "",
+          "view": "crm_eligibleRecipients",
+          "method": "",
+          "capability": "crmLocal",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "crm.eligibleRecipients",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "binding": {
+            "action": "crm.eligibleRecipients",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "role": "reader",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "followUp",
+          "kind": "route",
+          "permission": "crm:followUp",
+          "inputs": [
+            "id · string",
+            "nextDay · int",
+            "owner · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "crmFollowUp",
+          "view": "",
+          "method": "POST",
+          "capability": "crmLocal",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "crm.followUp",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "binding": {
+            "action": "crm.followUp",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "get",
+          "kind": "route",
+          "permission": "crm:get",
+          "inputs": [
+            "recordId · string"
+          ],
+          "reads": [],
+          "route": "crmGet",
+          "view": "",
+          "method": "GET",
+          "capability": "crm",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "crm.get",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "binding": {
+            "action": "crm.get",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "ingestLead",
+          "kind": "route",
+          "permission": "crm:ingestLead",
+          "inputs": [
+            "channel · string",
+            "consent · bool",
+            "hasTimeline · bool",
+            "id · string",
+            "lastDay · int",
+            "nextDay · int",
+            "owner · string",
+            "requestedDemo · bool",
+            "requestedQuote · bool",
+            "segment · string",
+            "source · string",
+            "sourceId · string"
+          ],
+          "reads": [],
+          "route": "crmIngestLead",
+          "view": "",
+          "method": "POST",
+          "capability": "crmLocal",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "crm.ingestLead",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "binding": {
+            "action": "crm.ingestLead",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "leadPriority",
+          "kind": "view",
+          "permission": "crm:leadPriority",
+          "inputs": [],
+          "reads": [],
+          "route": "",
+          "view": "crm_leadPriority",
+          "method": "",
+          "capability": "crmLocal",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "crm.leadPriority",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "binding": {
+            "action": "crm.leadPriority",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "role": "reader",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "loseLead",
+          "kind": "route",
+          "permission": "crm:loseLead",
+          "inputs": [
+            "id · string",
+            "stage · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "crmLoseLead",
+          "view": "",
+          "method": "POST",
+          "capability": "crmLocal",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "crm.loseLead",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "binding": {
+            "action": "crm.loseLead",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "proposeLead",
+          "kind": "route",
+          "permission": "crm:proposeLead",
+          "inputs": [
+            "id · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "crmProposeLead",
+          "view": "",
+          "method": "POST",
+          "capability": "crmLocal",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "crm.proposeLead",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "binding": {
+            "action": "crm.proposeLead",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "qualifyLead",
+          "kind": "route",
+          "permission": "crm:qualifyLead",
+          "inputs": [
+            "id · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "crmQualifyLead",
+          "view": "",
+          "method": "POST",
+          "capability": "crmLocal",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "crm.qualifyLead",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "binding": {
+            "action": "crm.qualifyLead",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
           "id": "queue",
+          "kind": "script",
           "permission": "crm:queue",
+          "inputs": [
+            "day · integer",
+            "records · array"
+          ],
+          "reads": [],
+          "route": "",
+          "view": "",
+          "method": "",
+          "capability": "",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": null,
+          "binding": null,
+          "role": "",
+          "fixture": "follow.json",
           "params": {
             "records": [
               {
@@ -482,16 +2321,96 @@
                 "overdueDays": 3
               }
             ]
-          },
+          }
+        },
+        {
+          "id": "recordDelivery",
+          "kind": "route",
+          "permission": "crm:recordDelivery",
           "inputs": [
-            "day · integer",
-            "records · array"
+            "campaign · string",
+            "day · int",
+            "id · string",
+            "receipt · string",
+            "version · int"
           ],
-          "reads": []
+          "reads": [],
+          "route": "crmRecordDelivery",
+          "view": "",
+          "method": "POST",
+          "capability": "crmLocal",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "crm.recordDelivery",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "binding": {
+            "action": "crm.recordDelivery",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "revokeConsent",
+          "kind": "route",
+          "permission": "crm:revokeConsent",
+          "inputs": [
+            "id · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "crmRevokeConsent",
+          "view": "",
+          "method": "POST",
+          "capability": "crmLocal",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "crm.revokeConsent",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "binding": {
+            "action": "crm.revokeConsent",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
         },
         {
           "id": "update",
+          "kind": "script",
           "permission": "crm:update",
+          "inputs": [
+            "consent · boolean",
+            "day · integer",
+            "nextDay · integer",
+            "owner · string",
+            "record · object",
+            "stage · string"
+          ],
+          "reads": [],
+          "route": "",
+          "view": "",
+          "method": "",
+          "capability": "",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": null,
+          "binding": null,
+          "role": "",
+          "fixture": "advance.json",
           "params": {
             "record": {
               "id": "r1",
@@ -516,17 +2435,44 @@
             "updatedDay": 2,
             "nextDay": 4,
             "consent": true
-          },
+          }
+        },
+        {
+          "id": "winLead",
+          "kind": "route",
+          "permission": "crm:winLead",
           "inputs": [
-            "consent · boolean",
-            "day · integer",
-            "nextDay · integer",
-            "owner · string",
-            "record · object",
-            "stage · string"
+            "id · string",
+            "version · int"
           ],
-          "reads": []
+          "reads": [],
+          "route": "crmWinLead",
+          "view": "",
+          "method": "POST",
+          "capability": "crmLocal",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "crm.winLead",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "binding": {
+            "action": "crm.winLead",
+            "digest": "sha256:69c2eecf04323ca29efc443f323f4dea8519744cc4b5c21ddf4bfad617013165"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
         }
+      ],
+      "migrations": true,
+      "fixtures": [
+        "advance.json",
+        "follow.json",
+        "withdraw.json"
       ]
     },
     {
@@ -537,7 +2483,24 @@
       "actions": [
         {
           "id": "analyze",
+          "kind": "script",
           "permission": "funnel:analyze",
+          "inputs": [
+            "stages · array"
+          ],
+          "reads": [],
+          "route": "",
+          "view": "",
+          "method": "",
+          "capability": "",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": null,
+          "binding": null,
+          "role": "",
+          "fixture": "empty.json",
           "params": {
             "stages": [
               {
@@ -559,12 +2522,479 @@
                 "lost": 0
               }
             ]
-          },
-          "inputs": [
-            "stages · array"
-          ],
-          "reads": []
+          }
         }
+      ],
+      "migrations": false,
+      "fixtures": [
+        "empty.json",
+        "sample.json"
+      ]
+    },
+    {
+      "name": "identity",
+      "version": "1.0.0",
+      "engine": ">=1.1.2",
+      "integrity": "sha256:0724fef32f829b2cc41dad0e61c9fdc19a2296171476b5b0f6e59128d916090a",
+      "actions": [
+        {
+          "id": "identityBind",
+          "kind": "route",
+          "permission": "identity:member:write",
+          "inputs": [
+            "createdAt · int",
+            "maskedLabel · string",
+            "memberId · string",
+            "namespace · string",
+            "provider · string",
+            "subjectKey · string"
+          ],
+          "reads": [],
+          "route": "identityBind",
+          "view": "",
+          "method": "POST",
+          "capability": "auth",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "identity.identityBind",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "binding": {
+            "action": "identity.identityBind",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "identityUnbind",
+          "kind": "route",
+          "permission": "identity:member:write",
+          "inputs": [
+            "namespace · string",
+            "provider · string",
+            "subjectKey · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "identityUnbind",
+          "view": "",
+          "method": "DELETE",
+          "capability": "auth",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "identity:member:approve",
+          "selection": {
+            "action": "identity.identityUnbind",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "binding": {
+            "action": "identity.identityUnbind",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "loginEmailOtp",
+          "kind": "route",
+          "permission": "identity:login:email_otp",
+          "inputs": [
+            "authCapVersion · int",
+            "createdAt · int",
+            "expiresAt · int",
+            "namespace · string",
+            "providerCapVersion · int",
+            "sessionRef · string",
+            "subjectKey · string"
+          ],
+          "reads": [],
+          "route": "identityLoginEmailOtp",
+          "view": "",
+          "method": "POST",
+          "capability": "",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "identity.loginEmailOtp",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "binding": {
+            "action": "identity.loginEmailOtp",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "loginGithub",
+          "kind": "route",
+          "permission": "identity:login:github",
+          "inputs": [
+            "authCapVersion · int",
+            "createdAt · int",
+            "expiresAt · int",
+            "namespace · string",
+            "providerCapVersion · int",
+            "sessionRef · string",
+            "subjectKey · string"
+          ],
+          "reads": [],
+          "route": "identityLoginGithub",
+          "view": "",
+          "method": "POST",
+          "capability": "",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "identity.loginGithub",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "binding": {
+            "action": "identity.loginGithub",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "loginGoogle",
+          "kind": "route",
+          "permission": "identity:login:google",
+          "inputs": [
+            "authCapVersion · int",
+            "createdAt · int",
+            "expiresAt · int",
+            "namespace · string",
+            "providerCapVersion · int",
+            "sessionRef · string",
+            "subjectKey · string"
+          ],
+          "reads": [],
+          "route": "identityLoginGoogle",
+          "view": "",
+          "method": "POST",
+          "capability": "",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "identity.loginGoogle",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "binding": {
+            "action": "identity.loginGoogle",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "loginPassword",
+          "kind": "route",
+          "permission": "identity:login:password",
+          "inputs": [
+            "authCapVersion · int",
+            "createdAt · int",
+            "expiresAt · int",
+            "namespace · string",
+            "providerCapVersion · int",
+            "sessionRef · string",
+            "subjectKey · string"
+          ],
+          "reads": [],
+          "route": "identityLoginPassword",
+          "view": "",
+          "method": "POST",
+          "capability": "",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "identity.loginPassword",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "binding": {
+            "action": "identity.loginPassword",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "loginSmsOtp",
+          "kind": "route",
+          "permission": "identity:login:sms_otp",
+          "inputs": [
+            "authCapVersion · int",
+            "createdAt · int",
+            "expiresAt · int",
+            "namespace · string",
+            "providerCapVersion · int",
+            "sessionRef · string",
+            "subjectKey · string"
+          ],
+          "reads": [],
+          "route": "identityLoginSmsOtp",
+          "view": "",
+          "method": "POST",
+          "capability": "",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "identity.loginSmsOtp",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "binding": {
+            "action": "identity.loginSmsOtp",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "loginWechat",
+          "kind": "route",
+          "permission": "identity:login:wechat",
+          "inputs": [
+            "authCapVersion · int",
+            "createdAt · int",
+            "expiresAt · int",
+            "namespace · string",
+            "providerCapVersion · int",
+            "sessionRef · string",
+            "subjectKey · string"
+          ],
+          "reads": [],
+          "route": "identityLoginWechat",
+          "view": "",
+          "method": "POST",
+          "capability": "",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "identity.loginWechat",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "binding": {
+            "action": "identity.loginWechat",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "memberGet",
+          "kind": "route",
+          "permission": "identity:member:read",
+          "inputs": [
+            "memberId · string"
+          ],
+          "reads": [],
+          "route": "identityMemberGet",
+          "view": "",
+          "method": "GET",
+          "capability": "auth",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "identity.memberGet",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "binding": {
+            "action": "identity.memberGet",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "memberRegister",
+          "kind": "route",
+          "permission": "identity:member:write",
+          "inputs": [
+            "authCapVersion · int",
+            "createdAt · int",
+            "displayName · string",
+            "expiresAt · int",
+            "maskedLabel · string",
+            "memberId · string",
+            "namespace · string",
+            "provider · string",
+            "providerCapVersion · int",
+            "sessionRef · string",
+            "subjectKey · string"
+          ],
+          "reads": [],
+          "route": "identityMemberRegister",
+          "view": "",
+          "method": "POST",
+          "capability": "",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "identity.memberRegister",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "binding": {
+            "action": "identity.memberRegister",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "role": "",
+          "fixture": "integration/memberRegister.json",
+          "params": {
+            "memberId": "member",
+            "displayName": "Sample",
+            "provider": "github",
+            "namespace": "fixture",
+            "subjectKey": "subject",
+            "maskedLabel": "sample",
+            "sessionRef": "session",
+            "authCapVersion": "1",
+            "providerCapVersion": "1",
+            "createdAt": "1",
+            "expiresAt": "100"
+          },
+          "expected": {
+            "member_id": "member",
+            "display_name": "Sample",
+            "status": "active",
+            "created_at": 1,
+            "version": 1
+          }
+        },
+        {
+          "id": "memberSuspend",
+          "kind": "route",
+          "permission": "identity:member:write",
+          "inputs": [
+            "memberId · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "identityMemberSuspend",
+          "view": "",
+          "method": "POST",
+          "capability": "auth",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "identity:member:approve",
+          "selection": {
+            "action": "identity.memberSuspend",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "binding": {
+            "action": "identity.memberSuspend",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "sessionRevoke",
+          "kind": "route",
+          "permission": "identity:session:write",
+          "inputs": [
+            "sessionRef · string",
+            "version · int"
+          ],
+          "reads": [],
+          "route": "identitySessionRevoke",
+          "view": "",
+          "method": "POST",
+          "capability": "auth",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "identity.sessionRevoke",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "binding": {
+            "action": "identity.sessionRevoke",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "sessionVerify",
+          "kind": "route",
+          "permission": "identity:session:read",
+          "inputs": [
+            "authCapVersion · int",
+            "nowUnix · int",
+            "providerCapVersion · int",
+            "sessionRef · string"
+          ],
+          "reads": [],
+          "route": "identitySessionVerify",
+          "view": "",
+          "method": "GET",
+          "capability": "auth",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "identity.sessionVerify",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "binding": {
+            "action": "identity.sessionVerify",
+            "digest": "sha256:f6ba2b4761cf9533e2457f32c892fa0929eead805a178443cd429ff912dbb521"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        }
+      ],
+      "migrations": true,
+      "fixtures": [
+        "integration/memberRegister.json"
       ]
     },
     {
@@ -575,7 +3005,27 @@
       "actions": [
         {
           "id": "assess",
+          "kind": "script",
           "permission": "triage:assess",
+          "inputs": [
+            "consent · boolean",
+            "hasTimeline · boolean",
+            "requestedDemo · boolean",
+            "requestedQuote · boolean"
+          ],
+          "reads": [],
+          "route": "",
+          "view": "",
+          "method": "",
+          "capability": "",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": null,
+          "binding": null,
+          "role": "",
+          "fixture": "high.json",
           "params": {
             "consent": true,
             "requestedDemo": true,
@@ -588,15 +3038,15 @@
               "demo",
               "timeline"
             ]
-          },
-          "inputs": [
-            "consent · boolean",
-            "hasTimeline · boolean",
-            "requestedDemo · boolean",
-            "requestedQuote · boolean"
-          ],
-          "reads": []
+          }
         }
+      ],
+      "migrations": false,
+      "fixtures": [
+        "high.json",
+        "hold.json",
+        "low.json",
+        "normal.json"
       ]
     },
     {
@@ -607,7 +3057,31 @@
       "actions": [
         {
           "id": "prepare",
+          "kind": "script",
           "permission": "outreach:prepare",
+          "inputs": [
+            "campaign · string",
+            "candidates · array",
+            "cooldown · integer",
+            "day · integer",
+            "limit · integer",
+            "message · string",
+            "requireRecipients? · boolean",
+            "segment · string"
+          ],
+          "reads": [],
+          "route": "",
+          "view": "",
+          "method": "",
+          "capability": "",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": null,
+          "binding": null,
+          "role": "",
+          "fixture": "eligible.json",
           "params": {
             "campaign": "spring",
             "message": "Join the demo",
@@ -658,30 +3132,45 @@
               "p5"
             ],
             "excluded": 3
-          },
-          "inputs": [
-            "campaign · string",
-            "candidates · array",
-            "cooldown · integer",
-            "day · integer",
-            "limit · integer",
-            "message · string",
-            "requireRecipients? · boolean",
-            "segment · string"
-          ],
-          "reads": []
+          }
         }
+      ],
+      "migrations": false,
+      "fixtures": [
+        "eligible.json",
+        "none.json"
       ]
     },
     {
       "name": "page-review",
-      "version": "1.0.0",
-      "engine": ">=0.1.0",
-      "integrity": "sha256:0cbefe6347c1dfb078570b6d0b143b0c0640e3280a4b4aa5f569ca64c2192c0d",
+      "version": "1.1.0",
+      "engine": ">=1.1.2",
+      "integrity": "sha256:a901216d50aab44fceeda7c7df296c658a3a6570d7a1a1dddaaf82a51c3a6877",
       "actions": [
         {
           "id": "audit",
+          "kind": "script",
           "permission": "content:page:read",
+          "inputs": [
+            "maxTitle? · integer"
+          ],
+          "reads": [
+            "slug",
+            "title",
+            "summary"
+          ],
+          "route": "",
+          "view": "",
+          "method": "",
+          "capability": "",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": null,
+          "binding": null,
+          "role": "",
+          "fixture": "audit.json",
           "params": {
             "maxTitle": 6
           },
@@ -697,19 +3186,30 @@
                 "reason": "long-title"
               }
             ]
-          },
-          "inputs": [
-            "maxTitle? · integer"
-          ],
-          "reads": [
-            "slug",
-            "title",
-            "summary"
-          ]
+          }
         },
         {
           "id": "propose",
+          "kind": "draft",
           "permission": "content:page:write",
+          "inputs": [
+            "slug · string",
+            "summary · string",
+            "title · string"
+          ],
+          "reads": [],
+          "route": "",
+          "view": "",
+          "method": "",
+          "capability": "",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": null,
+          "binding": null,
+          "role": "",
+          "fixture": "propose.json",
           "params": {
             "slug": "example",
             "title": " Example ",
@@ -719,52 +3219,12 @@
             "slug": "example",
             "title": "Example",
             "summary": "Demo"
-          },
-          "inputs": [
-            "slug · string",
-            "summary · string",
-            "title · string"
-          ],
-          "reads": []
-        }
-      ]
-    },
-    {
-      "name": "revenue",
-      "version": "1.0.0",
-      "engine": ">=0.1.0",
-      "integrity": "sha256:bdd0e0b9af74334255b9d54e5c5d8a771a687fc86fe9cf2f896bbc138ec018ae",
-      "actions": [
+          }
+        },
         {
-          "id": "report",
-          "permission": "revenue:report",
-          "params": {
-            "transactions": []
-          },
-          "expected": {
-            "currencies": []
-          },
-          "inputs": [
-            "transactions · array"
-          ],
-          "reads": []
-        }
-      ]
-    },
-    {
-      "name": "seo-audit",
-      "version": "1.0.0",
-      "engine": ">=0.1.0",
-      "integrity": "sha256:7500629d967612964d94f9723b80b4ed8433ea2327ff2894ee22464675da447a",
-      "actions": [
-        {
-          "id": "audit",
+          "id": "seoAudit",
+          "kind": "script",
           "permission": "content:page:read",
-          "params": {},
-          "expected": {
-            "sampled": 0,
-            "findings": []
-          },
           "inputs": [
             "maxDescription? · integer",
             "maxTitle? · integer"
@@ -775,11 +3235,386 @@
             "summary",
             "seoTitle",
             "seoDescription"
-          ]
+          ],
+          "route": "",
+          "view": "",
+          "method": "",
+          "capability": "",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": null,
+          "binding": null,
+          "role": "",
+          "fixture": "seo-empty.json",
+          "params": {},
+          "expected": {
+            "sampled": 0,
+            "findings": []
+          }
         }
+      ],
+      "migrations": false,
+      "fixtures": [
+        "audit.json",
+        "propose.json",
+        "seo-empty.json",
+        "seo-mixed.json"
+      ]
+    },
+    {
+      "name": "receipt",
+      "version": "1.0.0",
+      "engine": ">=1.1.2",
+      "integrity": "sha256:7cfe9bd978a329754097d422289c5704e1be538b437d22e0be14a9cddcc980dd",
+      "actions": [
+        {
+          "id": "get",
+          "kind": "route",
+          "permission": "receipt:read",
+          "inputs": [
+            "receiptId · string"
+          ],
+          "reads": [],
+          "route": "receiptGet",
+          "view": "",
+          "method": "GET",
+          "capability": "",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "receipt.get",
+            "digest": "sha256:673d26a3b5deb1eb82e82e2f017bdda8164458e02b2b98835043bf88a94ae0f8"
+          },
+          "binding": {
+            "action": "receipt.get",
+            "digest": "sha256:673d26a3b5deb1eb82e82e2f017bdda8164458e02b2b98835043bf88a94ae0f8"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "record",
+          "kind": "route",
+          "permission": "receipt:write",
+          "inputs": [
+            "byteSize · int",
+            "payloadSha256 · string",
+            "receiptId · string",
+            "receivedAt · int",
+            "source · string"
+          ],
+          "reads": [],
+          "route": "receiptRecord",
+          "view": "",
+          "method": "POST",
+          "capability": "",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "receipt.record",
+            "digest": "sha256:673d26a3b5deb1eb82e82e2f017bdda8164458e02b2b98835043bf88a94ae0f8"
+          },
+          "binding": {
+            "action": "receipt.record",
+            "digest": "sha256:673d26a3b5deb1eb82e82e2f017bdda8164458e02b2b98835043bf88a94ae0f8"
+          },
+          "role": "",
+          "fixture": "integration/record.json",
+          "params": {
+            "receiptId": "sample",
+            "source": "fixture",
+            "payloadSha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+            "byteSize": "7",
+            "receivedAt": "1"
+          },
+          "expected": {
+            "receipt_id": "sample",
+            "source": "fixture",
+            "payload_sha256": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d",
+            "byte_size": 7,
+            "received_at": 1,
+            "version": 1
+          }
+        }
+      ],
+      "migrations": true,
+      "fixtures": [
+        "integration/record.json"
+      ]
+    },
+    {
+      "name": "revenue",
+      "version": "1.1.0",
+      "engine": ">=1.1.2",
+      "integrity": "sha256:874915319ab48a0657c6ed2b5705a61fd5ace7e8e464dfd1c82b49a6fec3b4e0",
+      "actions": [
+        {
+          "id": "income",
+          "kind": "view",
+          "permission": "revenue:income",
+          "inputs": [
+            "source · string"
+          ],
+          "reads": [],
+          "route": "",
+          "view": "revenue_income",
+          "method": "",
+          "capability": "revenue",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "revenue.income",
+            "digest": "sha256:d57f6d3d9541690cf186a32a853b7f4da2c3a98c0277d2a5650aa1fcec143b3f"
+          },
+          "binding": {
+            "action": "revenue.income",
+            "digest": "sha256:d57f6d3d9541690cf186a32a853b7f4da2c3a98c0277d2a5650aa1fcec143b3f"
+          },
+          "role": "reader",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "incomeByCurrency",
+          "kind": "view",
+          "permission": "revenue:incomeByCurrency",
+          "inputs": [],
+          "reads": [],
+          "route": "",
+          "view": "revenue_incomeByCurrency",
+          "method": "",
+          "capability": "revenue",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "revenue.incomeByCurrency",
+            "digest": "sha256:d57f6d3d9541690cf186a32a853b7f4da2c3a98c0277d2a5650aa1fcec143b3f"
+          },
+          "binding": {
+            "action": "revenue.incomeByCurrency",
+            "digest": "sha256:d57f6d3d9541690cf186a32a853b7f4da2c3a98c0277d2a5650aa1fcec143b3f"
+          },
+          "role": "reader",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "recordVerified",
+          "kind": "route",
+          "permission": "revenue:recordVerified",
+          "inputs": [
+            "amount · int",
+            "currency · string",
+            "day · int",
+            "id · string",
+            "kind · string",
+            "source · string"
+          ],
+          "reads": [],
+          "route": "revenueRecordVerified",
+          "view": "",
+          "method": "POST",
+          "capability": "revenue",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "revenue.recordVerified",
+            "digest": "sha256:d57f6d3d9541690cf186a32a853b7f4da2c3a98c0277d2a5650aa1fcec143b3f"
+          },
+          "binding": {
+            "action": "revenue.recordVerified",
+            "digest": "sha256:d57f6d3d9541690cf186a32a853b7f4da2c3a98c0277d2a5650aa1fcec143b3f"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "recordWatermark",
+          "kind": "route",
+          "permission": "revenue:recordWatermark",
+          "inputs": [
+            "id · string",
+            "version · int",
+            "watermark · int"
+          ],
+          "reads": [],
+          "route": "revenueRecordWatermark",
+          "view": "",
+          "method": "POST",
+          "capability": "revenue",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "revenue.recordWatermark",
+            "digest": "sha256:d57f6d3d9541690cf186a32a853b7f4da2c3a98c0277d2a5650aa1fcec143b3f"
+          },
+          "binding": {
+            "action": "revenue.recordWatermark",
+            "digest": "sha256:d57f6d3d9541690cf186a32a853b7f4da2c3a98c0277d2a5650aa1fcec143b3f"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "registerSource",
+          "kind": "route",
+          "permission": "revenue:registerSource",
+          "inputs": [
+            "currency · string",
+            "id · string"
+          ],
+          "reads": [],
+          "route": "revenueRegisterSource",
+          "view": "",
+          "method": "POST",
+          "capability": "revenue",
+          "subject": false,
+          "idempotent": true,
+          "review": true,
+          "approval": "",
+          "selection": {
+            "action": "revenue.registerSource",
+            "digest": "sha256:d57f6d3d9541690cf186a32a853b7f4da2c3a98c0277d2a5650aa1fcec143b3f"
+          },
+          "binding": {
+            "action": "revenue.registerSource",
+            "digest": "sha256:d57f6d3d9541690cf186a32a853b7f4da2c3a98c0277d2a5650aa1fcec143b3f"
+          },
+          "role": "",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        },
+        {
+          "id": "report",
+          "kind": "script",
+          "permission": "revenue:report",
+          "inputs": [
+            "transactions · array"
+          ],
+          "reads": [],
+          "route": "",
+          "view": "",
+          "method": "",
+          "capability": "",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": null,
+          "binding": null,
+          "role": "",
+          "fixture": "empty.json",
+          "params": {
+            "transactions": []
+          },
+          "expected": {
+            "currencies": []
+          }
+        },
+        {
+          "id": "sources",
+          "kind": "view",
+          "permission": "revenue:sources",
+          "inputs": [],
+          "reads": [],
+          "route": "",
+          "view": "revenue_sources",
+          "method": "",
+          "capability": "revenue",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": {
+            "action": "revenue.sources",
+            "digest": "sha256:d57f6d3d9541690cf186a32a853b7f4da2c3a98c0277d2a5650aa1fcec143b3f"
+          },
+          "binding": {
+            "action": "revenue.sources",
+            "digest": "sha256:d57f6d3d9541690cf186a32a853b7f4da2c3a98c0277d2a5650aa1fcec143b3f"
+          },
+          "role": "reader",
+          "fixture": "",
+          "params": {},
+          "expected": null
+        }
+      ],
+      "migrations": true,
+      "fixtures": [
+        "empty.json",
+        "mixed.json"
+      ]
+    },
+    {
+      "name": "seo-audit",
+      "version": "1.0.0",
+      "engine": ">=0.1.0",
+      "integrity": "sha256:7500629d967612964d94f9723b80b4ed8433ea2327ff2894ee22464675da447a",
+      "actions": [
+        {
+          "id": "audit",
+          "kind": "script",
+          "permission": "content:page:read",
+          "inputs": [
+            "maxDescription? · integer",
+            "maxTitle? · integer"
+          ],
+          "reads": [
+            "slug",
+            "title",
+            "summary",
+            "seoTitle",
+            "seoDescription"
+          ],
+          "route": "",
+          "view": "",
+          "method": "",
+          "capability": "",
+          "subject": false,
+          "idempotent": false,
+          "review": false,
+          "approval": "",
+          "selection": null,
+          "binding": null,
+          "role": "",
+          "fixture": "empty.json",
+          "params": {},
+          "expected": {
+            "sampled": 0,
+            "findings": []
+          }
+        }
+      ],
+      "migrations": false,
+      "fixtures": [
+        "empty.json",
+        "mixed.json"
       ]
     }
   ],
-  "templatesRef": "b5ec2c9f65dfda26709396b65381bea90f376eb3",
-  "modulesRef": "ab51ce1a8d6366a4a54e3af12eeb6b03063e57ba"
+  "templatesRef": "c67ad779d4a9551bddd914104ab6197b2eaa3c6f",
+  "modulesRef": "ac3884b75296efc113f3779304438c24eb8ea56c"
 }

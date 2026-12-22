@@ -222,6 +222,31 @@ CREATE TABLE rbac_roles (
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+CREATE TABLE route_approvals (
+ proof_hash VARCHAR(64) PRIMARY KEY,
+ intent_hash VARCHAR(64) NOT NULL,
+ requester VARCHAR(191) NOT NULL,
+ site VARCHAR(128) NOT NULL,
+ request_key VARCHAR(128) NOT NULL,
+ diff_hash VARCHAR(64) NOT NULL,
+ expires_at BIGINT NOT NULL,
+ approved_by VARCHAR(191) NOT NULL,
+ approved_token VARCHAR(191) NOT NULL
+);
+
+CREATE TABLE route_receipts (
+ scope_hash VARCHAR(64) PRIMARY KEY,
+ intent_hash VARCHAR(64) NOT NULL,
+ review_hash VARCHAR(64) NOT NULL,
+ response TEXT NOT NULL
+);
+
+CREATE TABLE route_reviews (
+ proof_hash VARCHAR(64) PRIMARY KEY,
+ binding_hash VARCHAR(64) NOT NULL,
+ expires_at BIGINT NOT NULL
+);
+
 CREATE TABLE schema_migrations (
 	version VARCHAR(255) PRIMARY KEY,
 	applied_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -411,6 +436,8 @@ CREATE INDEX idx_payments_order_id
     ON payments (order_id);
 
 CREATE INDEX idx_revisions_content ON content_revisions(content_id, created_at);
+
+CREATE INDEX idx_route_reviews_expiry ON route_reviews(expires_at);
 
 CREATE UNIQUE INDEX idx_users_site_email
     ON users (site, email);

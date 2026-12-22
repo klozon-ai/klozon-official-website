@@ -7,11 +7,11 @@ const sub=(slug,...args)=>chapter(group,slug,...args)
 chapter(0,'getting-started','启动第一个项目','Start your first project','网站、App 和小程序可以共用 Klozon 后端。先安装 klz，再选择带前端的项目或纯 API 模式。','Websites, apps and mini programs can share a Klozon backend. Install klz, then choose a frontend or an API-only workspace.')
 add('macOS 与 Linux','macOS & Linux','准备 Git、pnpm 和 Node.js 20.19+。下载并审阅安装脚本，确认目标平台与版本后运行。纯 API 项目无需前端工具链。','Install Git, pnpm and Node.js 20.19+. Inspect the downloaded installer and target before running. Headless projects need no frontend toolchain.',`curl -fsSLo install.sh https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.sh
 cat install.sh
-KLZ_VERSION=v1.0.0 sh install.sh
+KLZ_VERSION=v1.2.1 sh install.sh
 klz version --format json`)
 add('Windows 安装','Windows setup','在 PowerShell 中核对脚本并运行。重新打开终端，确认 PATH 解析到预期位置。','Review the script in PowerShell. Open a new terminal after installation and verify PATH.',`Invoke-WebRequest https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.ps1 -OutFile install.ps1
 Get-Content install.ps1
-$env:KLZ_VERSION="v1.0.0"
+$env:KLZ_VERSION="v1.2.1"
 .\\install.ps1
 Get-Command klz
 klz version --format json`)
@@ -35,7 +35,7 @@ add('先停写','Quiesce writes','暂停调度、核对在途回执并停止旧 
 klz version --format json
 klz db migrate --format json
 klz doctor --intent operate --format json`)
-add('验证与卸载','Verify and uninstall','确认迁移到 0018、内容数量一致、授权满足，再启用调度。使用 new、site attach、change plan 和 status 更新脚本。卸载时停止相关服务，按 version 返回的 executable 删除对应二进制并清理 PATH，保留站点与备份。','Check migration 0018, record counts and grants before restarting schedules. Update scripts to new, site attach, change plan and status. To uninstall, stop services, remove only the executable identified by version and clean PATH. Preserve sites and backups.')
+add('验证与卸载','Verify and uninstall','确认迁移到 0020、内容数量一致、授权满足，再启用调度。使用 new、site attach、change plan 和 status 更新脚本。卸载时停止相关服务，按 version 返回的 executable 删除对应二进制并清理 PATH，保留站点与备份。','Check migration 0020, record counts and grants before restarting schedules. Update scripts to new, site attach, change plan and status. To uninstall, stop services, remove only the executable identified by version and clean PATH. Preserve sites and backups.')
 chapter(1,'architecture','运行边界','Runtime boundaries','Agent 宿主负责推理。站点定义契约。KLZ 负责授权、执行和证据。','Hosts reason, sites define contracts and KLZ authorizes, executes and records actions.')
 add('工作区','Workspace','klozon.yaml 定义站点、端口、公开地址与路径。首先查看目录映射。模板可以放在非默认位置。内容扩展字段存入 contents.payload，强事务使用自有表或独立服务。','klozon.yaml defines site, ports, public URLs and paths. Read its mapping before assuming a frontend path. Flexible fields live in contents.payload. Use site tables or dedicated services for strong transactions.',`schemas/    → content contracts
 views/      → named reads
@@ -81,6 +81,19 @@ curl -g 'http://127.0.0.1:8080/api/v1/contents/page?site=demo&filter[slug]=hello
 curl 'http://127.0.0.1:8080/api/v1/search?site=demo&q=hello&types=page'`)
 add('鉴权与缓存','Authentication & cache','受保护接口使用服务端 Authorization Bearer。401 检查令牌，403 检查权限、范围和能力。公开命名视图按 cacheTtl 缓存；写请求与身份数据禁止共享缓存。','Send Authorization Bearer from the server for protected routes. For 401 check the token, for 403 check grants, scope and capability. Cache public views by cacheTtl. Never share writes or identity-specific responses.')
 add('提交与媒体','Intake & media','公开收集需要 publicIntake 和已启用的 intakeCapability。验证提交后进入待审流程。媒体上传需授权，大文件先 presign 再 confirm。路由使用固定 ext 前缀，未声明参数会被拒绝。','Public intake requires publicIntake and an enabled intakeCapability. Verify the pending record. Authorize uploads and presign then confirm large files. The fixed ext prefix accepts only declared parameters.')
+sub('api/ai','问答、知识与工作流','Chat, knowledge and workflows','在站点根目录显式配置问答。浏览器只调用同源入口，不持有模型密钥或执行令牌。','Configure chat in the site workspace. Browsers call same-origin endpoints without model keys or runner tokens.')
+add('基础问答','Basic answers','把下面的配置合并到 klozon.yaml。发布的 site_config 需要开启 aiChat，在后端设置 KLZ_LLM_ENDPOINT、KLZ_LLM_MODEL 和托管模型使用的 KLZ_LLM_API_KEY。仅使用已发布的 page 即可开始。','Merge this block into klozon.yaml. Enable aiChat in the published site configuration. Set KLZ_LLM_ENDPOINT and KLZ_LLM_MODEL on the backend and KLZ_LLM_API_KEY for hosted models. Published pages are sufficient.',`ai:
+  chat:
+    capability: aiChat
+    model: default
+    types: [page]
+  context:
+    capability: aiChat`)
+add('流式请求','Stream an answer','接收 sources 和 delta 事件。只有 done 才表示完成。空来源可能返回澄清提示。','Read sources and delta events. Only done marks completion. Empty sources may produce a clarification.',`curl -N http://127.0.0.1:8080/api/v1/ai/chat -H 'Content-Type: application/json' -H 'Accept: text/event-stream' -d '{"message":"How do I start?","lang":"en"}'`)
+add('文档来源','Document sources','添加 knowledge 模型与 knowledge.sources，按需将 knowledge 添加到 chat.types。核对将要归档的片段后再确认同步。禁用文件来源后重启服务和常驻处理进程。','Add a knowledge schema and knowledge.sources. Include knowledge in chat.types if needed. Review proposed archival before confirming sync. Restart the API and workers after disabling a file source.',`klz knowledge sync --dry-run --format json
+klz knowledge status --format json`)
+add('业务操作','Business actions','在 ai.workflows 中逐项选择 sync 工作流。服务端验证访客身份，使用授权凭证请求 POST /api/v1/workflows/stream。留资和转人工需单独选择动作。旧版 support/chat 请求由站点代理适配，不得把私有消息转为公开问答。','Select sync workflows explicitly in ai.workflows. Verify the visitor on the server and call POST /api/v1/workflows/stream with a scoped token. Select lead and handoff actions separately. Adapt legacy support/chat requests at the proxy and keep private messages out of public answers.',`klz workflow list --format json
+klz module inspect ai-support --format json`)
 chapter(6,'sdk','选择客户端','Choose a client','选择下方框架查看安装命令、可复制示例、导出清单与完整类型。','Select a framework for installation, a copyable example, export list and full declarations.')
 add('服务端读取','Server rendering','在服务端实例化客户端。为每个站点与语言隔离缓存。预览地址只在隔离进程使用。请求失败时保留可观测错误，禁止返回虚构内容。','Instantiate clients on the server. Partition cache by site and locale. Reserve preview endpoints for isolated processes. Surface request failures without synthetic content.')
 chapter(7,'templates','起点与发布','Starters and releases','base 提供最小示例，blank 提供空白起点。行业模板来自摘要锁定的发布目录。','Base supplies a minimal example and blank a clean starting point. Industry templates come from a digest-pinned catalog.')
@@ -90,6 +103,7 @@ klz template check --dir ./studio/template
 klz template style preview --help
 klz site upgrade-template --help`)
 add('打包与分发','Package and distribute','在 template.yaml 声明各框架目录和兼容范围，清单中列出依赖模型。用模板仓库打包脚本生成归档和目录，核对 SHA-256 后在空目录安装复验。','Declare framework directories and supported ranges in template.yaml and required models in the manifest. Use the templates repository packaging scripts, check SHA-256 and repeat installation in an empty directory.')
+add('可选协作契约','Optional collaboration contracts','默认行业包省略项目协作模型。选择对应的 -team 版本可增加 task、feedback、goal、task_board 和 audit_trail，授权仍须单独管理。','Default industries omit project collaboration contracts. Select the matching -team variant for task, feedback, goal, task_board and audit_trail. Grant permissions separately.',`klz new demo --template corporate-standard --industry corporate-team`)
 chapter(8,'modules','可编辑模块','Editable modules','模块安装在站点内。klozon.lock 记录来源和初始摘要，Git 记录后续修改。','Modules live in the site. klozon.lock records provenance and initial digest. Git tracks subsequent edits.')
 add('检查来源与权限','Review provenance & grants','将 KLZ_MODULE_REGISTRY 绑定到可信 dist 目录。先审阅来源和权限。安装不会自动迁移、授权、运行测试或发送请求。遇到同名模块先对比本地改动，禁止直接覆盖。','Set KLZ_MODULE_REGISTRY to a trusted dist directory. Review source and actions first. Installation neither migrates nor grants, tests or sends requests. Diff existing modules before resolving name collisions.',`klz module search review
 klz add page-review --dry-run
@@ -99,7 +113,9 @@ klz module test page-review`)
 add('组合包与连接器','Packages and connectors','组合包产生候选变更。检查依赖、摘要、迁移和站点适配，再走变更集审批。外部连接器只绑定受控地址，在 worker 注入凭证，离线检查不会向外发送请求。','Packages stage candidate changes. Check dependencies, digests, migrations and local adaptations before change approval. Bind connectors to controlled endpoints. Inject credentials in workers. Offline checks make no delivery.',`klz connector check
 klz module check
 klz change plan --format json`)
-add('独立交易服务','Independent commerce','涉及签名、支付回调或私有表时独立部署服务。klz-shop 使用 storefront.json 和独立会员会话。验证协议摘要后还要核对渠道、订单状态和回调幂等。','Deploy independently for signing, payment callbacks or private tables. klz-shop uses storefront.json and separate member sessions. After protocol verification test the channel, order states and callback idempotency.')
+add('模块路由与命名视图','Module routes and named views','先检查模块归档、动作权限、站点模型和本地迁移。按 inspect 的 selection 在 routes/modules.yaml 逐项绑定。写入先试算，同一业务请求保留幂等键，按契约复核后确认。私有交易数据和支付密钥只在服务端处理。','Review archives, permissions, schemas and migrations. Bind individual selections from inspect in routes/modules.yaml. Preview writes, retain the request key and review the result before confirming. Keep payment secrets and private records on the server.',`klz module inspect receipt --format json
+klz module migrate receipt --dry-run
+klz route check --format json`)
 chapter(9,'agents','让 Agent 接手站点','Give an agent site access','宿主运行模型与工具，Skills 提供操作知识，KLZ 验证真实身份和授权。','The host runs models and tools. Skills provide operating knowledge. KLZ verifies identity and permissions.')
 add('安装与更新','Install and update','核对来源后安装四个 Skills。klozon 路由任务，fullstack 管工程，growth 管内容，orchestrator 管协作。更新前核对兼容性并复验操作契约。','Verify the source. Install the router, fullstack for engineering, growth for content and orchestrator for governance. Check compatibility before updating and verify the operation contract again.',`npx skills add klozon-ai/klozon-skills --list
 npx skills add klozon-ai/klozon-skills --all
@@ -229,23 +245,18 @@ klz route check
 klz serve
 curl 'http://127.0.0.1:8080/api/v1/ext/echo?message=hello'`)
 lab('module','06 分发自有模块','06 Distribute a module','使用 module:write 身份生成本地模块。','Generate a local module with module:write.')
-add('测试与打包','Test and package','核对 echo 输出。打包后将 REGISTRY 设为 distribution 的绝对路径，在另一工作区试装。','Verify the echo output. After packing set REGISTRY to the absolute distribution path and preview installation in another workspace.',`klz module init local-tools
+add('测试与打包','Test and package','核对 echo 输出。打包后将 REGISTRY 设为 distribution 的绝对路径，在另一工作区试装。','Verify the echo output. After packing set REGISTRY to the absolute distribution path and preview installation in another workspace.',`klz module init local-tools --template script
 klz run local-tools.echo -p value=hello
 klz module test local-tools
 mkdir distribution
 klz module pack local-tools --test --out ./distribution/local-tools.tgz
 klz module index ./distribution
 klz add local-tools --registry "$REGISTRY" --dry-run`)
-lab('service','07 接入回执服务','07 Attach a receipt service','并列检出引擎和模块仓库。设置 SITE 为迁移后的实验站点绝对路径。','Check out engine and modules side by side. Set SITE to an absolute migrated lab path.')
-add('独立构建','Independent build','在 klozon-modules/services/receipt 执行。迁移用 db:migrate，运行用 receipt:serve 并注入至少 32 字节的 RECEIPT_SECRET。','Run inside klozon-modules/services/receipt. Use db:migrate for migrations, then receipt:serve with a RECEIPT_SECRET of at least 32 bytes.',`go test ./...
-go build -o ./receipt-server .
-mkdir -p "$SITE/services"
-cp receipt.json "$SITE/services/"
-./receipt-server --dir "$SITE" migrate
-./receipt-server --dir "$SITE" serve`)
-add('探测','Probe','另开终端核对协议、站点、版本和摘要。健康通过只证明服务就绪。','Use another terminal to compare protocol, site, version and digest. Passing health proves readiness only.',`cd "$SITE"
-export KLZ_SERVICE_RECEIPT_URL=http://127.0.0.1:8182
-klz doctor --intent services --format json`)
+lab('service','07 验证回执模块','07 Verify the receipt module','在隔离站点验证声明式 receipt 模块。原独立 Go 服务已退役。','Use an isolated site to verify the declarative receipt module. The standalone Go service is retired.')
+add('预检和安装','Preview and install','从可信的本地发布目录安装，先复核摘要与目标目录。安装不会授予权限或启用写入。','Review the digest and destination before installing from a trusted local registry. Installation grants no permissions.',`export KLZ_MODULE_REGISTRY=../klozon-modules/dist
+klz add receipt --dry-run
+klz add receipt
+klz module inspect receipt --format json`)
 lab('agent','08 只读巡检','08 Read-only agent','使用 Agent 章节的 MCP 配置，注入 reader 凭证。','Use the MCP configuration in Agents with a reader token.')
 add('交叉验证','Cross-check','发送提示词后用同一身份核对返回记录。如工具不可见，先检查 tools/list 和允许清单。','After prompting, verify records under the same identity. For missing tools inspect tools/list and the allowlist.',`Inspect page with schema_show, then call content_list for page.
 Report slugs and missing titles. Do not modify anything.
@@ -283,7 +294,7 @@ add('复核文档','Review documentation','在官网根目录核对工作区。�
 cd template/astro
 node scripts/docs.mjs --check`)
 chapter(15,'reference','配置与排障','Configuration & troubleshooting','以安装版本和操作契约为准。检查站点、身份、依赖和迁移后再排查业务契约。','Start with the installed version and operation contract. Check site, identity, dependencies and migrations before debugging business contracts.')
-add('兼容性','Compatibility','CLI 1.0.0 与操作契约 3 配套。SDK 六包与 Starter 使用 1.0.0。模板版本独立，以模板清单为准。服务协议 1 与工作流能力 4 独立演进。','CLI 1.0.0 targets operation contract 3. Use SDK and Starter 1.0.0. Template versions vary by manifest. Service protocol 1 and workflow capability 4 evolve independently.')
+add('兼容性','Compatibility','CLI 1.2.1 使用操作契约 3。六个 SDK 包为 1.2.0，ai-chat 独立发布为 1.0.0。模板与模块分别按发布清单锁定。','CLI 1.2.1 uses operation contract 3. Six SDK packages ship at 1.2.0 and ai-chat at 1.0.0. Pin template and module versions from their catalogs.',`klz version --format json`)
 add('术语','Glossary','工作区是站点文件与配置的根目录。修订是已发布记录的候选版本。租约是限时任务认领凭据。摘要绑定已审阅输入。交付物是有权限边界的版本化输出。','Workspace means the site root. Revision means a candidate for a published record. A lease limits task ownership in time. A digest binds reviewed inputs. An artifact is a versioned, scoped output.')
 add('诊断未通过怎么办？','Why is doctor failing?','检查 data.issues。DEPENDENCIES_MISSING 时检查前端依赖和类型工具。MIGRATIONS_PENDING 时先恢复副本再迁移。AUDIT_UNAVAILABLE 时检查审计表和写入权限，恢复前暂停写入。','Inspect data.issues. For DEPENDENCIES_MISSING check frontend dependencies and type tooling. For MIGRATIONS_PENDING migrate a restored copy first. For AUDIT_UNAVAILABLE inspect audit tables and write access. Suspend writes until resolved.','klz doctor --format json')
 function more(i,...args){group=i;sub(...args)}
@@ -333,18 +344,17 @@ add('模板契约','Template contract','示例节选。每个框架给出实际�
   astro:
     directory: astro
     engine: ">=1.0.0"
-    sdk: "^1.0.0"
+    sdk: "^1.2.0"
 capabilities:
   leadForm: false`)
 add('打包与复测','Pack and retest','在模板仓库的临时分支运行。检查清单中目录和归档摘要，只在所有发布约束满足后交给维护者。','Run on a temporary templates branch. Inspect manifest paths and archive digests. Hand off for publication only after release checks.',`node scripts/pack.ts corporate-standard --platform web
 node scripts/pack.ts --manifest-only
 pnpm test`)
-more(8,'modules/manifest','动作清单','Action manifest','module init 生成的模块包含入口脚本、输入输出契约和测试。','A generated module includes an entry script, input and output declarations and tests.')
-add('检查权限','Inspect permissions','下面的 echo 动作要求调用者已有 schema:read。修改输入或输出后，检查所有绑定该动作的工作流及调度摘要。','This echo action expects the caller to hold schema:read. After changing inputs or outputs, check every dependent workflow and schedule fingerprint.',`schemaVersion: 1
+more(8,'modules/manifest','动作清单','Action manifest','module init 默认为 business。下面用 --template script 生成带入口脚本和测试的模块。','The default template is business. Use --template script for an entry script and tests.')
+add('检查权限','Inspect permissions','下面的 echo 动作要求调用者已有 schema:read。修改输入或输出后，检查所有绑定该动作的工作流及调度摘要。','This echo action expects the caller to hold schema:read. After changing inputs or outputs, check every dependent workflow and schedule fingerprint.',`schemaVersion: 2
 name: local-tools
 version: 1.0.0
-engine: ">=0.1.0"
-description: Editable local action
+engine: ">=1.1.2"
 actions:
   echo:
     permission: schema:read
@@ -446,7 +456,7 @@ getting.splice(0,2,
 type -a klz || true
 curl -fsSLo install-klz.sh https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.sh
 less install-klz.sh
-KLZ_VERSION=v1.0.0 sh install-klz.sh
+KLZ_VERSION=v1.2.1 sh install-klz.sh
 export PATH="$HOME/.local/bin:$PATH"
 command -v klz
 klz version --format json`),
@@ -454,18 +464,18 @@ klz version --format json`),
 command -v curl
 curl -fsSLo install-klz.sh https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.sh
 cat install-klz.sh
-KLZ_VERSION=v1.0.0 KLZ_INSTALL_DIR="$HOME/.local/bin" sh install-klz.sh
+KLZ_VERSION=v1.2.1 KLZ_INSTALL_DIR="$HOME/.local/bin" sh install-klz.sh
 export PATH="$HOME/.local/bin:$PATH"
 "$HOME/.local/bin/klz" version --format json
 klz version --format json`),
  step('Windows · PowerShell','Windows · PowerShell','适用于 AMD64 或 ARM64。在 PowerShell 中审阅脚本，再由符合组织执行策略的会话运行。默认目录是用户本地 Programs 下的 klz。安装后打开新窗口执行最后两行，检查多个版本是否冲突。','Use AMD64 or ARM64 PowerShell. Inspect the script and use a session permitted by your organization’s execution policy. The default directory is the user’s local Programs folder under klz. Open a new window for the last two commands and check for conflicting versions.',`$env:PROCESSOR_ARCHITECTURE
 Invoke-WebRequest https://raw.githubusercontent.com/klozon-ai/klozon-releases/main/install.ps1 -OutFile install-klz.ps1
 Get-Content .\\install-klz.ps1
-$env:KLZ_VERSION="v1.0.0"
+$env:KLZ_VERSION="v1.2.1"
 .\\install-klz.ps1
 Get-Command klz -All
 klz version --format json`),
- verify('version 应显示 v1.0.0、operationContract 3 和预期 executable。比较宿主和终端路径。校验失败时停止安装，确认发行标签、网络代理和下载来源，不跳过摘要验证。以下命令检查前端工具链与建站入口。','Expect v1.0.0, operationContract 3 and the intended executable. Compare host and terminal paths. Stop on a checksum mismatch and verify the release tag, proxy and download origin. Preserve checksum validation. Check frontend tools and inspect the creation command.',`git --version
+ verify('version 应显示 v1.2.1、operationContract 3 和预期 executable。比较宿主和终端路径。校验失败时停止安装，确认发行标签、网络代理和下载来源，不跳过摘要验证。以下命令检查前端工具链与建站入口。','Expect v1.2.1, operationContract 3 and the intended executable. Compare host and terminal paths. Stop on a checksum mismatch and verify the release tag, proxy and download origin. Preserve checksum validation. Check frontend tools and inspect the creation command.',`git --version
 node --version
 pnpm --version
 klz help new --format json`))
@@ -545,28 +555,12 @@ klz module check local-tools
 klz module test local-tools
 klz run local-tools.echo -p value=hello`),
  recover('冲突时比对初始摘要和当前源码。测试不通过时恢复保留的两个文件并再次检查。需要分发定制版本时更新版本号，在新的目录重新生成归档和目录索引。','Resolve conflicts by comparing initial integrity and current source. On failures restore both saved files and rerun tests. To distribute the customization, bump its version and generate a fresh archive and catalog in a new directory.'))
-before('service','需要 Go 工具链、两个独立进程环境和空闲的 8182 端口。另建用于诊断的终端，避免复用迁移凭证。','Use the Go toolchain, independent process environments and port 8182. Keep a separate diagnostic shell so migration credentials stay isolated.')
+before('service','准备一个已初始化的开发站点和同级的 klozon-modules 仓库。仅使用合成数据。','Use a development workspace beside klozon-modules. Use synthetic inputs only.')
 extend('service',
- step('检查服务声明','Inspect the descriptor','探测端点不需要 Agent 令牌。比对工作区清单的 protocol、name、version 与返回站点标识。receipt 的权限为 receipt:serve，事件为 receipt.recorded，服务迁移为 0001_service_receipt。','Discovery requires no Agent token. Compare protocol, name, version and the returned site with the workspace pin. Receipt declares receipt:serve, receipt.recorded and migration 0001_service_receipt.',`cat services/receipt.json
-curl -i http://127.0.0.1:8182/.well-known/klz-service`),
- verify('以下 Python 脚本在隔离实验环境执行。将服务测试密钥注入该进程；切勿粘贴到命令历史。第一次提交和原样重试应返回相同回执。相同键不同字节应返回 409。','Run this Python script only in the isolated lab. Inject the service test secret into the process without pasting it into shell history. Exact retries should return the same receipt. Changed bytes under the same key should yield 409.',`python3 - <<'PY'
-import os, json, urllib.request, urllib.error, uuid
-key = uuid.uuid4().hex
-def submit(body):
-    req = urllib.request.Request('http://127.0.0.1:8182/receive', data=body,
-        headers={'Authorization':'Bearer '+os.environ['RECEIPT_SECRET'],
-                 'Idempotency-Key':key, 'Content-Type':'application/json'})
-    with urllib.request.urlopen(req, timeout=5) as res:
-        return json.load(res)
-assert submit(b'{"lab":1}') == submit(b'{"lab":1}')
-try:
-    submit(b'{"lab":2}')
-except urllib.error.HTTPError as e:
-    assert e.code == 409
-else:
-    raise AssertionError('missing conflict')
-PY`),
- recover('401 检查测试密钥绑定。超时时使用原键和原字节核对，不能用新键盲目重试。协议摘要不符时检查进程目录和清单顺序。接收回执不能证明外部投递或支付成功。','For 401 inspect test credential binding. After timeout reconcile with identical key and bytes. If the protocol digest differs, inspect the process directory and manifest order. A receipt proves neither external delivery nor payment.'))
+ step('检查契约','Check contracts','检查 record 和 get 的权限与 selection，审阅迁移计划。','Check the permissions and selections for record and get, then inspect the migration plan.',`klz module check receipt
+klz module migrate receipt --dry-run`),
+ verify('隔离测试应通过 tests/integration/record.json。该样例核对回执编号、来源、字节数和摘要。真实接入时由受信服务验签和计算摘要。','Expect tests/integration/record.json to pass. The fixture checks the ID, source, byte count and digest. In production, verify signatures and compute digests on a trusted server.',`klz module test receipt --format json`),
+ recover('正式绑定后，同一逻辑请求复用同一幂等键，参数变化时停止并核对原回执。','After binding, reuse the key for the same operation. If parameters change, stop and reconcile the original receipt.'))
 before('agent','目标工作区须有 page 模型，宿主只持有独立 reader 的本站限时令牌。先在相同进程环境中核对当前身份。','The target must declare page. Give the host only a site-scoped, time-limited reader token. Verify the identity in the same process environment first.')
 extend('agent',
  step('复现工具发现','Reproduce tool discovery','在工作区根目录向 stdio 服务逐行发送 JSON-RPC。notifications/initialized 不应有响应。检查 tools/list 只含 schema_show 和 content_list，确认返回的 inputSchema。','Send newline-delimited JSON-RPC to the stdio process at the workspace root. The initialized notification has no response. Verify that tools/list exposes only schema_show and content_list and inspect inputSchema.',`klz mcp serve --dir . --tools schema_show,content_list <<'RPC'
@@ -662,7 +656,7 @@ add('更新前留存证据','Before updating','记录 executable、commit 和 op
 klz upgrade --help
 klz doctor --format json`)
 add('安装源缺少版本','Registry lag','若 npm 返回 ETARGET，检查当前 registry，再比较官方 registry 返回的版本和完整性。仅为本次命令指定来源，保留现有项目的锁文件与包管理器。','On npm ETARGET compare your registry against the version and integrity reported by npm upstream. Override the registry per command and keep the project package manager and lockfile.',`npm config get registry
-npm view @klozon-ai/astro@1.0.0 version dist.integrity --registry=https://registry.npmjs.org/`)
+npm view @klozon-ai/astro@1.2.0 version dist.integrity --registry=https://registry.npmjs.org/`)
 add('回退与卸载','Revert or uninstall','先停掉引用旧路径的服务和 MCP 客户端，再用原安装方式移除程序或将已确认的单文件移至备份目录。检查 PATH 中是否仍有其他副本。不要删除站点目录、媒体或数据库。回退二进制前验证旧版本能否读取新迁移；不兼容时在隔离环境恢复配套快照。','Stop services and MCP clients using the old path. Use the original installer to remove it or move the verified standalone binary into backup storage. Look for additional copies on PATH. Preserve site directories, media and data. Before reverting, check migration compatibility and restore a matching snapshot in isolation if required.',`# macOS / Linux
 command -v klz
 # PowerShell
@@ -697,10 +691,7 @@ add('处理失败','Handle failures','400 先检查字段白名单、参数位�
 add('缓存与会话','Caching and sessions','公共缓存键区分站点、语言和查询参数。将用户会话留给独立交互组件。带有身份的运行历史、私有交付物、预览和写入均绕过共享缓存。发布后检查源站和边缘节点的同一 URL。','Partition shared cache entries by site, language and query. Keep user sessions in separate interactive components. Bypass shared caches for authenticated history, private artifacts, previews and writes. Compare the same URL at origin and edge after release.')
 
 chapter(11,'changes/attached','已有前端的隔离交付','Delivery for attached frontends','核对嵌套目录、模板清单与输入数据，避免验证了另一份站点。','Check nested paths, the manifest and published inputs to verify the intended site.')
-add('定位 1.0.0 的已知限制','Identify a 1.0.0 limitation','正式构建 d93688e 的隔离检查会使用默认 Headless 种子。自定义 page 结构可能在 content apply 时被额外字段阻断。嵌套前端还可能缺少独立清单或出现目录摘要不一致。保留失败证据，不要为了通过而修改业务模型。','The d93688e isolated check uses default headless seed data. Extra fields can block content apply on a custom page schema. Nested frontends can also lose an external manifest or trigger a tree digest mismatch. Preserve evidence and keep the intended model.')
-add('复现与验证修复','Reproduce and verify the fix','官网脚本仅在受信任的本地开发工作区运行。它备份 SQLite 至临时目录，用独立审核者检查新增字段，完成两次冻结导出，最后验证回退。引擎本地提交 e52eee4 包含修复，尚未发布。','Run the portal script only on a trusted local development checkout. It copies SQLite into a temporary workspace, adds a field, requires a separate review identity, verifies both frozen exports and checks rollback. Local engine commit e52eee4 contains the unreleased fix.',`python3 scripts/delivery.py
-# Local source build for comparison
-KLZ_BIN="$PWD/../klozon/bin/klz" python3 scripts/delivery.py`)
+add('工作流影响','Workflow impact','即使只新增可选字段，也可能改变工作流指纹。若 runtimeRisk 为真，核对在途任务和生效调度，再重新预检。','Even optional fields can change workflow fingerprints. If runtimeRisk is true, reconcile outstanding runs and active schedules before checking again.',`klz change plan metadata --gate --format json`)
 
 chapter(13,'deployment/operations','部署清单与恢复演练','Deployment and restore checklist','在相同版本的隔离环境演练构建、启动、探测和恢复。','Rehearse build, startup, probing and recovery on matching versions in isolation.')
 add('启动顺序','Startup order','首先恢复独立数据库和媒体，验证迁移版本，再启动回环 API 和 SSR 进程。将 KLOZON_BASE_URL 指向 API。正式构建核对站点域名与媒体地址。反向代理只向外暴露必要的公开路径。','Restore the site database and media first. Check the migration ledger and start the loopback API and SSR server. Set KLOZON_BASE_URL to the API. Check canonical and media origins during build. Expose only intended public paths at the proxy.',`klz doctor --intent build --format json

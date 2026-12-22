@@ -1,6 +1,7 @@
 {
-  "version": "v1.0.0",
-  "commit": "d93688e",
+  "version": "v1.2.1",
+  "commit": "25d7868",
   "operationContract": 3,
-  "changelog": "73a2cca033c7d24cc66d5ead87620ac8e065f46d473b70a42fa90d95b56c0e4a"
+  "revision": "25d7868f0c079455d26bfa6fd55e341c2a3bc59c",
+  "changelog": "80da68ee1d1973a47c87252734606e9cbefe2a1796340279a5802e726f02d782"
 }

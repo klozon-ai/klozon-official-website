@@ -1,10 +1,10 @@
-# Klozon v1.0.0 产品能力与证据
+# Klozon v1.2.1 产品能力与证据
 
 Phase associations are documentation groupings. P0–P2 and P4 numbering is inferred from chronology, not release metadata.
 Permission is the CLI baseline. Runtime target, role denials, credentials, dependencies, external configuration and scope still apply. Null means no documented mapping.
 Implemented describes shipped code, not completion of every scenario. Examples include writes. Review the named guides before execution.
 
-[完整机器清单](./matrix.json) 覆盖 150 个操作、11 个模块动作、8 个模板及 6 个 SDK 包。
+[完整机器清单](./matrix.json) 覆盖 157 个操作、89 个模块动作、8 个模板及 7 个 SDK 包。
 
 | 阶段 | 能力 | 用户价值 | 示例入口 | 文档 | 证据 |
 |---|---|---|---|---|---|
@@ -32,5 +32,5 @@ Implemented describes shipped code, not completion of every scenario. Examples i
 |P21|目标复盘|比较可比观测窗口并记录下一轮建议|`klz runs report`|/docs/workflows/metrics|klozon/docs/operations-control.md|
 |P22|资源与告警|限制用量并控制故障影响|`klz events alerts`|/docs/workflows/incidents|klozon/docs/operations-control.md|
 |P23|运行连续性|隔离恢复工作流并归档终态记录|`klz deploy backup`|/docs/workflows|klozon/docs/continuity.md|
-|P24|服务协议|核对独立服务版本与站点绑定|`klz doctor`|/docs/tutorials/service|klozon/docs/continuity.md|
+|P24|回执模块|验证回执与幂等记录|`klz module test`|/docs/tutorials/service|klozon/docs/continuity.md|
 |P25|首次交付|按当前凭证检查交付证据和失效项|`klz doctor`|/docs/agents|klozon/docs/continuity.md|

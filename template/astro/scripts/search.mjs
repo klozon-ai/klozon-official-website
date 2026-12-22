@@ -1,3 +1,4 @@
+import {operationCount} from './versions.mjs';
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
@@ -22,7 +23,7 @@ try {
     const destinations = entries.map((e) => e.href);
     assert.equal(new Set(destinations).size, entries.length);
     assert.deepEqual(new Set(destinations.map((h) => h.split('#')[0])), new Set(expected));
-    assert.equal(entries.filter((e) => e.group === 'cli').length, 150);
+    assert.equal(entries.filter((e) => e.group === 'cli').length, operationCount);
     for (const group of categories) assert(entries.some((e) => e.group === group));
     console.log(
       prefix || 'zh',

@@ -1,6 +1,7 @@
 import { isFreeRelease, marketTitle } from '../src/lib/market.ts';
 import { mergeIndex, prepareIndex, results } from '../src/lib/site-search.ts';
 import { test } from 'node:test';
+import {operationCount} from './versions.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { highlight } from '../src/lib/highlight.ts';
@@ -34,7 +35,7 @@ test('translations and command references are complete', () => {
     for (const pair of [p.title, p.desc, ...p.blocks.flatMap((x) => x.slice(0, 2))])
       assert(pair[0]?.trim() && pair[1]?.trim(), p.slug);
   }
-  assert.equal(pages.filter((p) => p.slug.startsWith('cli/')).length, 150);
+  assert.equal(pages.filter((p) => p.slug.startsWith('cli/')).length, operationCount);
 });
 
 test('site search ranks commands, handles separators, matches full text and preserves locale', () => {
@@ -77,4 +78,19 @@ test('marketplace releases have reviewed terms and localized names', () => {
     assert.equal(isFreeRelease({ ...item, version: 'unreviewed' }), false);
   }
   assert.equal(isFreeRelease({ name: 'unknown', version: '1.0.0' }), false);
+});
+
+test('published actions have verified samples or explicit binding instructions', () => {
+  const { modules } = read('src/lib/eco-data.json');
+  for (const mod of modules) {
+    assert(mod.fixtures.length, mod.name);
+    for (const a of mod.actions) {
+      assert(a.permission && a.inputs.every((s) => !s.includes('undefined')), a.id);
+      if (a.kind === 'route' || a.kind === 'view') {
+        assert.equal(a.binding.action, mod.name + '.' + a.id);
+        assert.match(a.binding.digest, /^sha256:[a-f0-9]{64}$/);
+        if (a.subject) assert(a.binding.delegate?.agent && a.binding.delegate.permission !== a.permission);
+      } else assert(mod.fixtures.includes(a.fixture), a.id);
+    }
+  }
 });

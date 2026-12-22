@@ -55,3 +55,10 @@ klz token init --secret-file "$PRIVATE_FILE"
 klz token revoke --id "$TOKEN_ID"
 klz upgrade --check
 klz workflow list --format json
+klz site disable-capability --site demo --feature aiSupport --dry-run
+klz knowledge import ./manual --source manual --dry-run
+klz knowledge sync --dry-run
+klz knowledge status --format json
+klz deploy -e prod --dry-run
+klz deploy env sync --provider cloudflare --env prod --worker demo-api --dry-run
+klz runs host --state ./private-state --once -- ./adapter

@@ -31,14 +31,6 @@ deploy:
             webPort: 4321
             outDir: ./deploy-out-test
 paths:
-    schemas: ./schemas
-    presets: ./presets
-    views: ./views
-    content: ./content
-    data: ./data
-    media: ./media
-    backups: ./backups
-    logs: ./.logs
     template: ./template/astro
     webDist: ./template/astro/dist
     manifest: ./template/template.manifest.json

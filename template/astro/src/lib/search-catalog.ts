@@ -45,8 +45,8 @@ export function catalog(locale: Locale): Entry[] {
     'product',
     '/services',
     t('独立服务', 'Services'),
-    t('接入独立交易与回执服务', 'Connect commerce and receipt services'),
-    'klz-shop receipt',
+    t('接入交易、回执模块与独立服务', 'Commerce, receipts and independent services'),
+    'commerce receipt',
   );
   add(
     'product',
